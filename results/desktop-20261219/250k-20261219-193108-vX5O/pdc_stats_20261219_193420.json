@@ -1,0 +1,106 @@
+{
+  "source": {
+    "corpus": "wdcproducts_corpus_with_url.json.gz",
+    "categories": "WDC_Corpus_LargeScaleExperiment_WithoutMajorityVoting.json.gz",
+    "corpus_lines": 21929210,
+    "unparsable": 0,
+    "n_total_assumed": 21929210
+  },
+  "subsets": {
+    "250k": {
+      "offers": 250224,
+      "clusters": 234801,
+      "clusters_with_duplicates": 10179,
+      "true_pairs_overall": 27947,
+      "categories": {
+        "Clothing": 42206,
+        "Home_and_Garden": 33488,
+        "Sports_and_Outdoors": 21955,
+        "Office_Products": 15314,
+        "Jewelry": 15098,
+        "Tools_and_Home_Improvement": 14022,
+        "Health_and_Beauty": 11771,
+        "Toys_and_Games": 10815,
+        "Automotive": 10460,
+        "Books": 9829,
+        "Shoes": 9430,
+        "Grocery_and_Gourmet_Food": 8901,
+        "Other_Electronics": 6889,
+        "Computers_and_Accessories": 6805,
+        "Pet_Supplies": 5541,
+        "Musical_Instruments": 4888,
+        "Luggage_and_Travel_Gear": 4876,
+        "Baby": 3873,
+        "Cell_Phones_and_Accessories": 3734,
+        "CDs_and_Vinyl": 3645,
+        "Camera_and_Photo": 2967,
+        "Others": 2082,
+        "Video_Games": 1036,
+        "Movies_and_TV": 599
+      },
+      "with_brand": 53834,
+      "keys": {
+        "brand": {
+          "file": "pdc_250k_brand.tsv",
+          "partitions": 68616,
+          "candidate_pairs": 16059380,
+          "largest_partitions": [
+            2368,
+            1290,
+            1138,
+            1038,
+            1023,
+            943,
+            870,
+            830,
+            813,
+            807
+          ],
+          "singleton_partitions": 43640,
+          "true_pairs_within_blocks": 11227,
+          "blocking_recall": 0.40172469316921317
+        },
+        "catbrand": {
+          "file": "pdc_250k_catbrand.tsv",
+          "partitions": 111698,
+          "candidate_pairs": 4230435,
+          "largest_partitions": [
+            892,
+            809,
+            671,
+            624,
+            548,
+            518,
+            489,
+            472,
+            389,
+            350
+          ],
+          "singleton_partitions": 80381,
+          "true_pairs_within_blocks": 9453,
+          "blocking_recall": 0.338247396858339
+        },
+        "catprice": {
+          "file": "pdc_250k_catprice.tsv",
+          "partitions": 564,
+          "candidate_pairs": 309028239,
+          "largest_partitions": [
+            11909,
+            8993,
+            5406,
+            4336,
+            4259,
+            4067,
+            4038,
+            3472,
+            3327,
+            3317
+          ],
+          "singleton_partitions": 52,
+          "true_pairs_within_blocks": 11774,
+          "blocking_recall": 0.42129745589866535
+        }
+      }
+    }
+  }
+}

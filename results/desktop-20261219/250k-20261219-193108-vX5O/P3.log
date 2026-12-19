@@ -1,0 +1,45 @@
+== CAPE-ER PDC2020-C run 20261219_193110 on DESKTOP-PJKJHSJ
+Model name:                              AMD Ryzen 5 5600X 6-Core Processor
+threads=12
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           0           7
+NVIDIA GeForce RTX 4070, 12282 MiB
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+GPU build: 1
+repo commit: e7ccde670a2d2939bab2e174c2c18da6f9271973
+d930a11443108c3c379bf8aeaed6f36e  src/cape.cpp
+0e28f106f3e52e32a55eafceb78dde33  src/cape_gpu.cu
+378d5208648afd4c6c8fe54c5e4c01ba  src/cape_mpi.cpp
+== P3: GPU
+>>> P3 250k catbrand W1
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu       29.4     136.7     166.1       17868401       825885      0 
+fixed    gpu        7.6       9.5      17.1       17868401       825885      0 OK
+global   cpu       25.9      35.6      61.5        9726012       825885      0 
+global   gpu       26.1       2.8      28.9        9726012       825885      0 OK
+perpart  cpu    33027.7      39.8   33067.5        9701857       825885   3815 
+perpart  gpu    33140.0      34.1   33174.1        9682897       825885   5737 OK
+cape     cpu       28.1      35.3      63.4        9726012       825885      0 
+cape     gpu       19.2       2.9      22.1        9726012       825885      0 OK
+>>> P3 250k catbrand W2
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu       15.6     377.6     393.2       22643175       182620      0 
+fixed    gpu        6.1      37.0      43.1       22643175       182620      0 OK
+global   cpu       21.9     379.4     401.2       10329904       182620      0 
+global   gpu       22.8      37.1      59.9       22643175       182620      0 OK
+perpart  cpu    26424.1     344.5   26768.6       10262379       182620   5881 
+perpart  gpu    26886.5      40.2   26926.6       10266100       182620  31317 OK
+cape     cpu       51.3     345.6     396.9       10329904       182620      0 
+cape     gpu       17.5      37.3      54.7       20572169       182620      4 OK
+>>> P3 250k catbrand W3
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu       15.4      93.0     108.4        8816956        76950      0 
+fixed    gpu        6.1       3.6       9.7        8816956        76950      0 OK
+global   cpu       21.3      51.1      72.4        9615949        76950      0 
+global   gpu       21.1       3.3      24.4        9615949        76950      0 OK
+perpart  cpu    26287.4      51.6   26339.0        9454588        76950   7953 
+perpart  gpu    26768.0      43.9   26811.9        9585934        76950   8384 OK
+cape     cpu       29.7      51.0      80.7        9610223        76950      1 
+cape     gpu       16.4       3.8      20.1        9615949        76950      0 OK
+hash mismatches in log: 0  failed: 0  skipped over cap: 0
+>>> done: results in /home/muhib/cape-pdc-250k.dJpcfdIQ/source/results/pdc/  (commit + push)

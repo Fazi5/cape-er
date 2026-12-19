@@ -1,0 +1,41 @@
+== P3: GPU
+>>> P3 500k catbrand W1
+GPU NVIDIA GeForce RTX 4070 (46 SMs), 501078 records, 183017 partitions, 16748978 pairs, uploaded 115.1 MB in 289.3 ms; CPU threads=12
+  ns/unit  CPU: brand_eq=4.056 cat_eq=2.745 price_close=5.651 title_jac=4.309 desc_jac=3.056 model_ed=1.966 title_ed=0.895
+  ns/unit  GPU: brand_eq=0.2843 cat_eq=0.0358 price_close=0.0282 title_jac=0.0104 desc_jac=0.0210 model_ed=0.0131 title_ed=0.0129
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu       47.8     511.3     559.2       70832181      3262003      0 
+fixed    gpu       12.5      32.1      44.7       70832181      3262003      0 OK
+global   cpu       31.7     146.1     177.8       38578748      3262003      0 
+global   gpu       32.5       7.6      40.0       38578748      3262003      0 OK
+perpart  cpu    64930.6     153.1   65083.7       38487584      3262003   7732 
+perpart  gpu    62016.8       8.8   62025.6       38491251      3262003   8048 OK
+cape     cpu       46.4     142.6     188.9       38578748      3262003      0 
+cape     gpu       21.8       8.6      30.4       38578748      3262003      0 OK
+>>> P3 500k catbrand W2
+GPU NVIDIA GeForce RTX 4070 (46 SMs), 501078 records, 183017 partitions, 16748978 pairs, uploaded 115.1 MB in 197.7 ms; CPU threads=12
+  ns/unit  CPU: brand_eq=3.683 cat_eq=2.682 price_close=5.526 title_jac=4.095 desc_jac=2.939 model_ed=1.972 title_ed=0.903
+  ns/unit  GPU: brand_eq=0.0282 cat_eq=0.0230 price_close=0.0282 title_jac=0.0109 desc_jac=0.0211 model_ed=0.0130 title_ed=0.0129
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu       42.4    1559.1    1601.4       89724790       708705      0 
+fixed    gpu       10.4     149.8     160.2       89724790       708705      0 OK
+global   cpu       27.3    1436.5    1463.8       40939508       708705      0 
+global   gpu       27.4     150.1     177.5       89724790       708705      0 OK
+perpart  cpu    50586.3    1487.5   52073.7       40711040       708705  11253 
+perpart  gpu    49771.2     150.0   49921.2       40723954       708705  58102 OK
+cape     cpu       99.8    1503.3    1603.0       40939508       708705      0 
+cape     gpu       21.4     160.9     182.3       75078123       708705     21 OK
+>>> P3 500k catbrand W3
+GPU NVIDIA GeForce RTX 4070 (46 SMs), 501078 records, 183017 partitions, 16748978 pairs, uploaded 115.1 MB in 189.4 ms; CPU threads=12
+  ns/unit  CPU: brand_eq=9.457 cat_eq=3.258 price_close=5.601 title_jac=7.114 desc_jac=3.851 model_ed=2.980 title_ed=0.921
+  ns/unit  GPU: brand_eq=0.0282 cat_eq=0.0275 price_close=0.0278 title_jac=0.0104 desc_jac=0.0211 model_ed=0.0131 title_ed=0.0130
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu       37.1     335.8     372.9       34869176       291477      0 
+fixed    gpu       10.0      13.7      23.8       34869176       291477      0 OK
+global   cpu       27.6     190.9     218.5       37990687       291477      0 
+global   gpu       26.7      11.6      38.3       37990687       291477      0 OK
+perpart  cpu    51813.0     198.7   52011.6       37893451       291477  13973 
+perpart  gpu    52061.9      12.7   52074.6       38031889       291477  15415 OK
+cape     cpu       62.5     207.3     269.7       37950048       291477      8 
+cape     gpu       18.2      13.5      31.7       37990687       291477      0 OK
+hash mismatches in log: 0  failed: 0  skipped over cap: 0

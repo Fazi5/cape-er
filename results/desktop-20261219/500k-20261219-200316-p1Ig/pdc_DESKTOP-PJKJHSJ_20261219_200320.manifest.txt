@@ -1,0 +1,125 @@
+== CAPE-ER PDC2020-C run 20261219_200320 on DESKTOP-PJKJHSJ
+Model name:                              AMD Ryzen 5 5600X 6-Core Processor
+threads=12
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           5           0           1           7
+NVIDIA GeForce RTX 4070, 12282 MiB
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+GPU build: 1
+repo commit: e7ccde670a2d2939bab2e174c2c18da6f9271973
+d930a11443108c3c379bf8aeaed6f36e  src/cape.cpp
+0e28f106f3e52e32a55eafceb78dde33  src/cape_gpu.cu
+378d5208648afd4c6c8fe54c5e4c01ba  src/cape_mpi.cpp
+pair cap: 4000000000
+subsets: 500k | keys: brand catbrand catprice
+-- data
+0d2691dacd0076a80e4562fbe0655cb5  pdc_500k_brand.tsv
+a477754ce089d48f44c4e21c3d0992f7  pdc_500k_catbrand.tsv
+65889cb5d78b618e13c929c85497e8ec  pdc_500k_catprice.tsv
+-- stats.json
+{
+  "source": {
+    "corpus": "wdcproducts_corpus_with_url.json.gz",
+    "categories": "WDC_Corpus_LargeScaleExperiment_WithoutMajorityVoting.json.gz",
+    "corpus_lines": 21929210,
+    "unparsable": 0,
+    "n_total_assumed": 21929210
+  },
+  "subsets": {
+    "500k": {
+      "offers": 501078,
+      "clusters": 470383,
+      "clusters_with_duplicates": 20297,
+      "true_pairs_overall": 56399,
+      "categories": {
+        "Clothing": 84288,
+        "Home_and_Garden": 66902,
+        "Sports_and_Outdoors": 43664,
+        "Office_Products": 30651,
+        "Jewelry": 30191,
+        "Tools_and_Home_Improvement": 28092,
+        "Health_and_Beauty": 23809,
+        "Toys_and_Games": 21669,
+        "Automotive": 21094,
+        "Books": 19670,
+        "Shoes": 18799,
+        "Grocery_and_Gourmet_Food": 17915,
+        "Other_Electronics": 13849,
+        "Computers_and_Accessories": 13684,
+        "Pet_Supplies": 11010,
+        "Luggage_and_Travel_Gear": 9938,
+        "Musical_Instruments": 9727,
+        "Baby": 7843,
+        "Cell_Phones_and_Accessories": 7548,
+        "CDs_and_Vinyl": 7178,
+        "Camera_and_Photo": 5832,
+        "Others": 4334,
+        "Video_Games": 2179,
+        "Movies_and_TV": 1212
+      },
+      "with_brand": 107560,
+      "keys": {
+        "brand": {
+          "file": "pdc_500k_brand.tsv",
+          "partitions": 106253,
+          "candidate_pairs": 63859163,
+          "largest_partitions": [
+            4641,
+            2509,
+            2320,
+            2072,
+            2070,
+            1935,
+            1725,
+            1661,
+            1641,
+            1594
+          ],
+          "singleton_partitions": 64391,
+          "true_pairs_within_blocks": 22205,
+          "blocking_recall": 0.39371265447968934
+        },
+        "catbrand": {
+          "file": "pdc_500k_catbrand.tsv",
+          "partitions": 183017,
+          "candidate_pairs": 16748978,
+          "largest_partitions": [
+            1698,
+            1565,
+            1385,
+            1258,
+            1117,
+            1032,
+            1008,
+            946,
+            817,
+            719
+          ],
+          "singleton_partitions": 124915,
+          "true_pairs_within_blocks": 18727,
+          "blocking_recall": 0.3320448944130215
+        },
+        "catprice": {
+          "file": "pdc_500k_catprice.tsv",
+          "partitions": 595,
+          "candidate_pairs": 1234478939,
+          "largest_partitions": [
+            23750,
+            18001,
+            10821,
+            8738,
+            8538,
+            8178,
+            8040,
+            6883,
+            6655,
+            6601
+          ],
+          "singleton_partitions": 42,
+          "true_pairs_within_blocks": 23647,
+          "blocking_recall": 0.41928048369651943
+        }
+      }
+    }
+  }
+}

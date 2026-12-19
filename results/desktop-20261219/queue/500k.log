@@ -1,0 +1,343 @@
+/mnt/c/Work/PDC/PDC-desktop/500k-20261219-200316-p1Ig
+/home/muhib/cape-pdc-500k.w6LePeX6
+e7ccde670a2d2939bab2e174c2c18da6f9271973
+Verified pdc_500k_brand.tsv f912bc9ec83f5b411be1851315041d6780853596e7926fe7064baeb55c0d39a6
+Verified pdc_500k_catbrand.tsv a0e3eed22845bc5dcefa9c6fe727fc80d7bc693f1fa55b9fee63f94d58e88ae9
+Verified pdc_500k_catprice.tsv 22587b144ad47e0e19781701baa4e7ac175d46a8ed8acbb84ac942e4879ba63a
+/usr/local/cuda/bin/nvcc
+2026-12-19T20:03:20+05:00 Starting P3
+== CAPE-ER PDC2020-C run 20261219_200320 on DESKTOP-PJKJHSJ
+Model name:                              AMD Ryzen 5 5600X 6-Core Processor
+threads=12
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           5           0           1           7
+NVIDIA GeForce RTX 4070, 12282 MiB
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+GPU build: 1
+repo commit: e7ccde670a2d2939bab2e174c2c18da6f9271973
+d930a11443108c3c379bf8aeaed6f36e  src/cape.cpp
+0e28f106f3e52e32a55eafceb78dde33  src/cape_gpu.cu
+378d5208648afd4c6c8fe54c5e4c01ba  src/cape_mpi.cpp
+== P3: GPU
+>>> P3 500k catbrand W1
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu       47.8     511.3     559.2       70832181      3262003      0 
+fixed    gpu       12.5      32.1      44.7       70832181      3262003      0 OK
+global   cpu       31.7     146.1     177.8       38578748      3262003      0 
+global   gpu       32.5       7.6      40.0       38578748      3262003      0 OK
+perpart  cpu    64930.6     153.1   65083.7       38487584      3262003   7732 
+perpart  gpu    62016.8       8.8   62025.6       38491251      3262003   8048 OK
+cape     cpu       46.4     142.6     188.9       38578748      3262003      0 
+cape     gpu       21.8       8.6      30.4       38578748      3262003      0 OK
+>>> P3 500k catbrand W2
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu       42.4    1559.1    1601.4       89724790       708705      0 
+fixed    gpu       10.4     149.8     160.2       89724790       708705      0 OK
+global   cpu       27.3    1436.5    1463.8       40939508       708705      0 
+global   gpu       27.4     150.1     177.5       89724790       708705      0 OK
+perpart  cpu    50586.3    1487.5   52073.7       40711040       708705  11253 
+perpart  gpu    49771.2     150.0   49921.2       40723954       708705  58102 OK
+cape     cpu       99.8    1503.3    1603.0       40939508       708705      0 
+cape     gpu       21.4     160.9     182.3       75078123       708705     21 OK
+>>> P3 500k catbrand W3
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu       37.1     335.8     372.9       34869176       291477      0 
+fixed    gpu       10.0      13.7      23.8       34869176       291477      0 OK
+global   cpu       27.6     190.9     218.5       37990687       291477      0 
+global   gpu       26.7      11.6      38.3       37990687       291477      0 OK
+perpart  cpu    51813.0     198.7   52011.6       37893451       291477  13973 
+perpart  gpu    52061.9      12.7   52074.6       38031889       291477  15415 OK
+cape     cpu       62.5     207.3     269.7       37950048       291477      8 
+cape     gpu       18.2      13.5      31.7       37990687       291477      0 OK
+hash mismatches in log: 0  failed: 0  skipped over cap: 0
+>>> done: results in /home/muhib/cape-pdc-500k.w6LePeX6/source/results/pdc/  (commit + push)
+Verified groups Counter({'P3': 3}) matching hash/count/completeness for 3 workload-input combinations
+2026-12-19T20:09:23+05:00 Starting P1
+== CAPE-ER PDC2020-C run 20261219_200923 on DESKTOP-PJKJHSJ
+Model name:                              AMD Ryzen 5 5600X 6-Core Processor
+threads=12
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           5           0           1           7
+NVIDIA GeForce RTX 4070, 12282 MiB
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+GPU build: 1
+repo commit: e7ccde670a2d2939bab2e174c2c18da6f9271973
+d930a11443108c3c379bf8aeaed6f36e  src/cape.cpp
+0e28f106f3e52e32a55eafceb78dde33  src/cape_gpu.cu
+378d5208648afd4c6c8fe54c5e4c01ba  src/cape_mpi.cpp
+== P1: CPU
+>>> P1 500k brand W1 rep=1 (63859163 pairs)
+loaded 501078 records, 106253 partitions, 63859163 pairs in 1538 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart     41610.2      603.3    42213.5      178074462      3345797  36617  0.721  OK
+global         48.0      564.7      612.7      205087335      3345797      0  0.721  OK
+capeH          77.5      573.9      651.4      205087335      3345797      0  0.721  OK
+size          624.5      577.6     1202.1      205083436      3345797      1  0.721  OK
+cape           71.3      567.0      638.3      205087335      3345797      0  0.721  OK
+pilot        2708.1      561.4     3269.4      205025350      3345797   4744  0.721  OK
+fixed           9.6     1515.5     1525.1      279756599      3345797      0  0.721  OK
+>>> P1 500k brand W2 rep=1 (63859163 pairs)
+loaded 501078 records, 106253 partitions, 63859163 pairs in 1522 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot        2309.2     5842.2     8151.3      284649748       734389  29486  0.459  OK
+global         34.8     5568.2     5603.0      298416276       734389      0  0.459  OK
+fixed           8.3     5574.6     5582.9      298416276       734389      0  0.459  OK
+capeH         143.0     5577.0     5720.0      288358191       734389    402  0.459  OK
+size         1487.7     5683.4     7171.1      285811545       734389    642  0.459  OK
+perpart     35178.8     5675.3    40854.1      232676937       734389  41681  0.459  OK
+cape          146.8     5632.3     5779.1      285969895       734389    534  0.459  OK
+>>> P1 500k brand W3 rep=1 (63859163 pairs)
+loaded 501078 records, 106253 partitions, 63859163 pairs in 1657 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed          28.4     1301.6     1330.0      130047325       347999      0  0.509  OK
+capeH         100.5      642.7      743.2      149075972       347999     53  0.509  OK
+global         26.6      682.7      709.3      144070134       347999      0  0.509  OK
+perpart     34961.7      627.8    35589.6      171412819       347999  19008  0.509  OK
+size          604.7      683.3     1288.0      166212135       347999    124  0.509  OK
+cape           88.9      666.1      755.0      154128131       347999     79  0.509  OK
+pilot        2194.2      592.3     2786.5      158899285       347999  11935  0.509  OK
+>>> P1 500k brand W1 rep=2 (63859163 pairs)
+loaded 501078 records, 106253 partitions, 63859163 pairs in 1645 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          719.4      570.0     1289.4      205083436      3345797      1  0.721  OK
+fixed          15.5     1489.6     1505.2      279756599      3345797      0  0.721  OK
+pilot        2675.1      565.7     3240.8      205052666      3345797   1561  0.721  OK
+cape           74.3      563.8      638.2      205087335      3345797      0  0.721  OK
+capeH          70.6      577.9      648.5      205087335      3345797      0  0.721  OK
+perpart     43063.4      557.7    43621.1      179536951      3345797  36025  0.721  OK
+global         31.2      571.4      602.7      205087335      3345797      0  0.721  OK
+>>> P1 500k brand W2 rep=2 (63859163 pairs)
+loaded 501078 records, 106253 partitions, 63859163 pairs in 1604 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot        2180.4     5573.6     7754.0      269230082       734389  38059  0.459  OK
+global         33.0     5570.7     5603.8      298416276       734389      0  0.459  OK
+perpart     34240.5     5713.5    39954.1      226123159       734389  41682  0.459  OK
+capeH         151.0     5633.6     5784.5      274487665       734389    908  0.459  OK
+fixed          11.5     5765.1     5776.5      298416276       734389      0  0.459  OK
+size         1565.9     5653.3     7219.2      272141256       734389   1377  0.459  OK
+cape          142.7     5693.5     5836.2      272318675       734389   1196  0.459  OK
+>>> P1 500k brand W3 rep=2 (63859163 pairs)
+loaded 501078 records, 106253 partitions, 63859163 pairs in 1567 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed          21.5     1104.6     1126.1      130047325       347999      0  0.509  OK
+capeH          65.2      552.1      617.3      145515161       347999     17  0.509  OK
+perpart     35578.0      568.0    36145.9      149011658       347999  17502  0.509  OK
+global         28.5      573.8      602.4      144070134       347999      0  0.509  OK
+cape           63.4      546.0      609.4      145301524       347999     28  0.509  OK
+size          528.4      550.8     1079.1      146834710       347999     48  0.509  OK
+pilot        2180.6      551.1     2731.7      147089787       347999   9837  0.509  OK
+>>> P1 500k brand W1 rep=3 (63859163 pairs)
+loaded 501078 records, 106253 partitions, 63859163 pairs in 1576 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot        2663.9      569.4     3233.4      205034972      3345797   4398  0.721  OK
+cape           68.1      560.2      628.3      205087335      3345797      0  0.721  OK
+fixed          18.1     1489.2     1507.3      279756599      3345797      0  0.721  OK
+size          607.7      558.3     1165.9      205083436      3345797      1  0.721  OK
+perpart     41604.7      567.8    42172.5      178301323      3345797  36366  0.721  OK
+global         30.5      584.0      614.4      205087335      3345797      0  0.721  OK
+capeH          73.3      683.2      756.5      205087335      3345797      0  0.721  OK
+>>> P1 500k brand W2 rep=3 (63859163 pairs)
+loaded 501078 records, 106253 partitions, 63859163 pairs in 1603 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size         1538.5     5566.7     7105.2      279875834       734389   1103  0.459  OK
+global         35.8     5556.6     5592.5      298416276       734389      0  0.459  OK
+perpart     34084.0     5961.1    40045.1      234634686       734389  41682  0.459  OK
+cape          147.9     5658.8     5806.7      277046638       734389    940  0.459  OK
+capeH         148.6     5648.1     5796.6      280279807       734389    743  0.459  OK
+pilot        2157.7     5566.1     7723.8      275041057       734389  36284  0.459  OK
+fixed          12.5     5610.0     5622.4      298416276       734389      0  0.459  OK
+>>> P1 500k brand W3 rep=3 (63859163 pairs)
+loaded 501078 records, 106253 partitions, 63859163 pairs in 1554 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           71.7      583.5      655.2      145532292       347999     33  0.509  OK
+perpart     36745.2      541.5    37286.6      149552405       347999  17798  0.509  OK
+fixed          17.0     1064.2     1081.1      130047325       347999      0  0.509  OK
+global         24.7      607.4      632.1      144070134       347999      0  0.509  OK
+pilot        2171.3      541.8     2713.1      147233396       347999  10189  0.509  OK
+size          515.8      548.7     1064.5      147026740       347999     59  0.509  OK
+capeH          60.6      546.1      606.7      147293368       347999     22  0.509  OK
+>>> P1 500k catbrand W1 rep=1 (16748978 pairs)
+loaded 501078 records, 183017 partitions, 16748978 pairs in 1599 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed          44.6      485.5      530.1       70832181      3262003      0  0.741  OK
+size          378.5      131.4      509.9       38578748      3262003      0  0.741  OK
+capeH          42.4      128.3      170.7       38578748      3262003      0  0.741  OK
+global         35.1      127.8      162.9       38578748      3262003      0  0.741  OK
+cape           43.4      127.5      170.9       38578748      3262003      0  0.741  OK
+perpart     61576.5      152.3    61728.9       38491285      3262003   7535  0.741  OK
+pilot        4354.7      169.6     4524.2       38567028      3262003   1702  0.741  OK
+>>> P1 500k catbrand W2 rep=1 (16748978 pairs)
+loaded 501078 records, 183017 partitions, 16748978 pairs in 1639 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         47.6     1601.6     1649.3       40939508       708705      0  0.490  OK
+size         1320.9     2018.9     3339.8       40938977       708705      2  0.490  OK
+capeH         123.9     1846.5     1970.4       40939508       708705      0  0.490  OK
+cape           93.5     1600.6     1694.1       40939508       708705      0  0.490  OK
+perpart     52284.1     1373.3    53657.4       40698665       708705  11292  0.490  OK
+fixed          29.6     1423.0     1452.5       89724790       708705      0  0.490  OK
+pilot        3048.9     1323.2     4372.1       40937771       708705    605  0.490  OK
+>>> P1 500k catbrand W3 rep=1 (16748978 pairs)
+loaded 501078 records, 183017 partitions, 16748978 pairs in 1558 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         49.8      179.1      228.9       37990687       291477      0  0.561  OK
+pilot        3107.3      192.6     3300.0       37992984       291477   5699  0.561  OK
+cape           44.4      188.0      232.4       37959155       291477      8  0.561  OK
+capeH          43.6      181.6      225.2       37964638       291477      3  0.561  OK
+size          385.3      182.7      568.0       37974506       291477     24  0.561  OK
+fixed          22.7      328.4      351.1       34869176       291477      0  0.561  OK
+perpart     48949.1      198.1    49147.1       37993469       291477  14363  0.561  OK
+>>> P1 500k catbrand W1 rep=2 (16748978 pairs)
+loaded 501078 records, 183017 partitions, 16748978 pairs in 1491 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         56.0      131.9      187.9       38578748      3262003      0  0.741  OK
+size          397.7      130.9      528.6       38578748      3262003      0  0.741  OK
+capeH          46.1      127.7      173.8       38578748      3262003      0  0.741  OK
+pilot        3790.7      134.7     3925.4       38562114      3262003   2898  0.741  OK
+perpart     58976.1      141.6    59117.7       38487450      3262003   7758  0.741  OK
+fixed          42.4      546.8      589.1       70832181      3262003      0  0.741  OK
+cape           46.0      138.1      184.1       38578748      3262003      0  0.741  OK
+>>> P1 500k catbrand W2 rep=2 (16748978 pairs)
+loaded 501078 records, 183017 partitions, 16748978 pairs in 1493 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH         105.7     1415.8     1521.5       40939508       708705      0  0.490  OK
+cape           87.4     1369.3     1456.7       40939508       708705      0  0.490  OK
+size         1085.9     1306.9     2392.8       40939508       708705      0  0.490  OK
+fixed          27.0     1441.3     1468.3       89724790       708705      0  0.490  OK
+perpart     47586.0     1325.9    48911.9       40717502       708705  11261  0.490  OK
+global         54.0     1322.5     1376.6       40939508       708705      0  0.490  OK
+pilot        2998.3     1320.5     4318.8       40938787       708705    435  0.490  OK
+>>> P1 500k catbrand W3 rep=2 (16748978 pairs)
+loaded 501078 records, 183017 partitions, 16748978 pairs in 1531 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot        3125.9      180.7     3306.6       37993461       291477   5794  0.561  OK
+global         47.1      182.8      229.8       37990687       291477      0  0.561  OK
+perpart     49066.0      185.0    49250.9       37998718       291477  14404  0.561  OK
+fixed          32.4      318.2      350.6       34869176       291477      0  0.561  OK
+size          389.2      199.5      588.7       37990686       291477     29  0.561  OK
+cape           42.0      182.3      224.4       37964268       291477      9  0.561  OK
+capeH          42.8      187.2      230.0       37960625       291477      4  0.561  OK
+>>> P1 500k catbrand W1 rep=3 (16748978 pairs)
+loaded 501078 records, 183017 partitions, 16748978 pairs in 1499 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           62.0      129.0      191.0       38578748      3262003      0  0.741  OK
+capeH          43.9      133.1      177.0       38578748      3262003      0  0.741  OK
+pilot        3713.2      129.3     3842.5       38563789      3262003   2122  0.741  OK
+perpart     62913.8      146.4    63060.1       38488289      3262003   7706  0.741  OK
+size          422.2      137.4      559.6       38578748      3262003      0  0.741  OK
+global         59.4      149.7      209.1       38578748      3262003      0  0.741  OK
+fixed          29.6      505.9      535.5       70832181      3262003      0  0.741  OK
+>>> P1 500k catbrand W2 rep=3 (16748978 pairs)
+loaded 501078 records, 183017 partitions, 16748978 pairs in 1584 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed          31.7     1542.4     1574.1       89724790       708705      0  0.490  OK
+capeH         102.7     1461.5     1564.3       40939508       708705      0  0.490  OK
+size         1177.2     1439.0     2616.2       40939186       708705      1  0.490  OK
+cape           92.3     1414.1     1506.4       40939508       708705      0  0.490  OK
+pilot        3190.7     1414.0     4604.8       40938638       708705    466  0.490  OK
+perpart     49466.2     1326.8    50792.9       40718810       708705  11276  0.490  OK
+global         31.9     1307.9     1339.8       40939508       708705      0  0.490  OK
+>>> P1 500k catbrand W3 rep=3 (16748978 pairs)
+loaded 501078 records, 183017 partitions, 16748978 pairs in 1488 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart     50766.0      193.5    50959.6       37945856       291477  14373  0.561  OK
+global         51.7      191.5      243.2       37990687       291477      0  0.561  OK
+size          383.8      183.6      567.4       37974506       291477     24  0.561  OK
+cape           41.8      184.2      226.0       37959213       291477      8  0.561  OK
+pilot        3152.1      187.9     3340.0       37992985       291477   5688  0.561  OK
+fixed          26.4      319.8      346.2       34869176       291477      0  0.561  OK
+capeH          43.7      188.0      231.7       37964638       291477      3  0.561  OK
+>>> P1 500k catprice W1 rep=1 (1234478939 pairs)
+loaded 501078 records, 595 partitions, 1234478939 pairs in 2389 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         17.8    12240.1    12257.9     3968270884    285155888      0  0.733  OK
+pilot          59.4    11798.8    11858.2     3976957698    285155888     70  0.733  OK
+perpart       639.1    11660.8    12299.8     3522838163    285155888    339  0.733  OK
+cape          135.1    11799.0    11934.1     3970116842    285155888     26  0.733  OK
+size          399.1    11705.4    12104.5     3970375460    285155888     35  0.733  OK
+fixed           0.7    27735.0    27735.6     5275744012    285155888      0  0.733  OK
+capeH         120.0    11732.4    11852.4     3967918181    285155888     19  0.733  OK
+>>> P1 500k catprice W2 rep=1 (1234478939 pairs)
+loaded 501078 records, 595 partitions, 1234478939 pairs in 1583 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.5   107831.1   107831.6     6005882933     13390238      0  0.529  OK
+capeH         163.5   108230.5   108394.0     5875329191     13390238    145  0.529  OK
+size          350.7   107630.6   107981.3     5851331652     13390238    181  0.529  OK
+cape          150.0   107677.5   107827.6     5849343399     13390238    166  0.529  OK
+perpart       483.3   108114.8   108598.1     4494582053     13390238    552  0.529  OK
+global         16.2   108640.4   108656.6     6005882933     13390238      0  0.529  OK
+pilot          48.9   107392.1   107441.0     5810670478     13390238    350  0.529  OK
+>>> P1 500k catprice W3 rep=1 (1234478939 pairs)
+loaded 501078 records, 595 partitions, 1234478939 pairs in 1611 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          310.6    13040.5    13351.1     3161627722      5833149      2  0.558  OK
+cape           66.9    13344.4    13411.3     3161435739      5833149      3  0.558  OK
+perpart       493.7    12834.8    13328.4     3065462168      5833149    205  0.558  OK
+pilot          45.5    13159.5    13205.1     3162225967      5833149     45  0.558  OK
+fixed           0.5    21857.5    21858.1     2504639322      5833149      0  0.558  OK
+capeH          45.0    13032.8    13077.8     3161674662      5833149      2  0.558  OK
+global         15.7    13389.0    13404.7     3163949347      5833149      0  0.558  OK
+>>> P1 500k catprice W1 rep=2 (1234478939 pairs)
+loaded 501078 records, 595 partitions, 1234478939 pairs in 1578 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          390.4    11876.8    12267.2     3967582009    285155888     19  0.733  OK
+capeH          99.6    12330.9    12430.5     3967627754    285155888      5  0.733  OK
+fixed           0.6    26695.4    26696.0     5275744012    285155888      0  0.733  OK
+global         18.9    11614.3    11633.2     3968270884    285155888      0  0.733  OK
+pilot          56.6    11894.2    11950.9     3968121794    285155888     38  0.733  OK
+cape          108.9    11620.5    11729.4     3968022870    285155888     11  0.733  OK
+perpart       622.3    11452.3    12074.6     3472818635    285155888    308  0.733  OK
+>>> P1 500k catprice W2 rep=2 (1234478939 pairs)
+loaded 501078 records, 595 partitions, 1234478939 pairs in 1580 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          353.1   107143.7   107496.9     5884928809     13390238    158  0.529  OK
+perpart       484.9   110125.8   110610.8     4518986268     13390238    552  0.529  OK
+fixed           0.7   108181.2   108181.9     6005882933     13390238      0  0.529  OK
+pilot          45.7   108901.2   108946.9     5835975234     13390238    325  0.529  OK
+cape          163.3   110553.4   110716.7     5889320062     13390238    145  0.529  OK
+global         18.9   107777.8   107796.7     6005882933     13390238      0  0.529  OK
+capeH         158.2   107558.0   107716.2     5907040966     13390238    127  0.529  OK
+>>> P1 500k catprice W3 rep=2 (1234478939 pairs)
+loaded 501078 records, 595 partitions, 1234478939 pairs in 2384 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          311.7    12974.8    13286.5     3161627722      5833149      2  0.558  OK
+fixed           0.5    21793.9    21794.4     2504639322      5833149      0  0.558  OK
+perpart       476.0    12729.5    13205.5     3025520698      5833149    214  0.558  OK
+pilot          45.6    12942.3    12987.8     3161987035      5833149     47  0.558  OK
+capeH          48.6    12945.6    12994.2     3161674662      5833149      2  0.558  OK
+cape           72.3    13315.8    13388.1     3161435739      5833149      3  0.558  OK
+global         15.4    13274.6    13290.0     3163949347      5833149      0  0.558  OK
+>>> P1 500k catprice W1 rep=3 (1234478939 pairs)
+loaded 501078 records, 595 partitions, 1234478939 pairs in 1596 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       617.8    11492.0    12109.7     3472806201    285155888    306  0.733  OK
+capeH          98.2    11476.1    11574.3     3967627754    285155888      5  0.733  OK
+cape          108.6    11569.9    11678.5     3968022870    285155888     11  0.733  OK
+size          384.5    11468.0    11852.5     3967582009    285155888     19  0.733  OK
+fixed           0.7    27483.2    27483.9     5275744012    285155888      0  0.733  OK
+global         20.0    11519.4    11539.3     3968270884    285155888      0  0.733  OK
+pilot          58.0    11518.3    11576.3     3968121794    285155888     38  0.733  OK
+>>> P1 500k catprice W2 rep=3 (1234478939 pairs)
+loaded 501078 records, 595 partitions, 1234478939 pairs in 1595 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH         156.6   107540.2   107696.9     5882954610     13390238    139  0.529  OK
+perpart       484.7   106760.4   107245.1     4498363659     13390238    552  0.529  OK
+size          349.7   107073.4   107423.1     5836587416     13390238    186  0.529  OK
+global         16.6   107278.9   107295.5     6005882933     13390238      0  0.529  OK
+pilot          47.0   107064.0   107111.0     5368430281     13390238    361  0.529  OK
+cape          152.2   107169.8   107322.0     5847504026     13390238    166  0.529  OK
+fixed           0.8   107840.8   107841.5     6005882933     13390238      0  0.529  OK
+>>> P1 500k catprice W3 rep=3 (1234478939 pairs)
+loaded 501078 records, 595 partitions, 1234478939 pairs in 2379 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          312.3    12947.2    13259.5     3161627722      5833149      2  0.558  OK
+fixed           0.4    21821.4    21821.8     2504639322      5833149      0  0.558  OK
+global         15.3    13737.5    13752.9     3163949347      5833149      0  0.558  OK
+capeH          50.2    12938.0    12988.2     3161674662      5833149      2  0.558  OK
+cape           65.6    13000.3    13065.9     3161435739      5833149      3  0.558  OK
+perpart       486.2    12683.2    13169.3     3066635605      5833149    207  0.558  OK
+pilot          44.4    12891.2    12935.6     3165146995      5833149     47  0.558  OK
+== P3 not selected
+hash mismatches in log: 0  failed: 0  skipped over cap: 0
+>>> done: results in /home/muhib/cape-pdc-500k.w6LePeX6/source/results/pdc/  (commit + push)
+Verified groups Counter({'P1': 27, 'P3': 3}) matching hash/count/completeness for 9 workload-input combinations
+2026-12-19T21:16:16+05:00

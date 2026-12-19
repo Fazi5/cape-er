@@ -1,0 +1,69 @@
+["g++", "--version"]
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+["lscpu"]
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  12
+On-line CPU(s) list:                     0-11
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 5 5600X 6-Core Processor
+CPU family:                              25
+Model:                                   33
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+Stepping:                                2
+BogoMIPS:                                7386.18
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm
+Virtualization:                          AMD-V
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               192 KiB (6 instances)
+L1i cache:                               192 KiB (6 instances)
+L2 cache:                                3 MiB (6 instances)
+L3 cache:                                32 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-11
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Mitigation; Clear CPU buffers
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+["bash", "build.sh", "cpu"]
+binary 5f0c57180c5d0c346a0d49a505fac780e899b4b3c2687e4df830e9dadf58effd
+pdc_250k_catbrand.tsv 26f9a6c59caf9e92925b75bf035bd723e4408ad92a182654c1235def03402139
+["/mnt/c/Work/PDC/cape-er-repo/CAPE-Cost/runs/diagnostic-20261219-230013-kj9q1ffn/snapshot/cape_cost", "--data", "/tmp/cape-cost-9pmwy5no/pdc_250k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeCost,costPoint,globalSparse,cape,capeAdmission,capeBudget,capePoint,capeMatched,global,capeH,fixed", "--label", "pdc_250k_catbrand_W2_s1_r1", "--csv", "/mnt/c/Work/PDC/cape-er-repo/CAPE-Cost/runs/diagnostic-20261219-230013-kj9q1ffn/pdc_250k_catbrand_W2_s1_r1.csv", "--seed", "1", "--threads", "12", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--trace", "/mnt/c/Work/PDC/cape-er-repo/CAPE-Cost/runs/diagnostic-20261219-230013-kj9q1ffn/decisions.csv", "--audit", "/mnt/c/Work/PDC/cape-er-repo/CAPE-Cost/runs/diagnostic-20261219-230013-kj9q1ffn/audit.csv"]
+loaded 250224 records, 111698 partitions, 4230435 pairs in 748 ms; threads=12
+audit written to /mnt/c/Work/PDC/cape-er-repo/CAPE-Cost/runs/diagnostic-20261219-230013-kj9q1ffn/audit.csv (1038 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeCost       22.6      326.4      349.0       10329904       182620      0  0.498  OK
+costPoint       22.0      339.0      361.0       10329904       182620      0  0.498  OK
+globalSparse       20.0      331.8      351.8       10329904       182620      0  0.498  OK
+cape           50.7      328.6      379.4       10329904       182620      0  0.498  OK
+capeAdmission       23.5      331.5      355.0       10329904       182620      0  0.498  OK
+capeBudget       23.0      331.0      353.9       10329904       182620      0  0.498  OK
+capePoint       44.3      328.7      373.0       10329752       182620      1  0.498  OK
+capeMatched       68.9      331.5      400.3       10329904       182620      0  0.498  OK
+global         39.7      329.3      369.0       10329904       182620      0  0.498  OK
+capeH          41.8      329.5      371.2       10329904       182620      0  0.498  OK
+fixed           8.8      351.6      360.5       22643175       182620      0  0.498  OK

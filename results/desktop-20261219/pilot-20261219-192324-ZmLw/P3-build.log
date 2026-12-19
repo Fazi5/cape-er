@@ -1,0 +1,6 @@
+src/cape.cpp(371): warning #550-D: variable "n" was set but never used
+      Sample A; int n = p.hi - p.lo;
+                    ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
