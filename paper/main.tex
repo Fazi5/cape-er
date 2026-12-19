@@ -1,0 +1,220 @@
+\documentclass[5p,times,twocolumn]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\graphicspath{{figures/}}
+\journal{CS-426 Parallel and Distributed Computing, Air University, Islamabad}
+
+\newcommand{\cape}{\textsc{CAPE-ER}}
+\newcommand{\hb}{\textsc{HyperBlocker}}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Confidence-Gated Partition-Adaptive Execution Planning for Parallel Rule-Based Entity Blocking on CPUs, Clusters and GPUs}
+
+\author{M.~Muhib Khan (231567)}
+\author{M.~Faizan Mahdi (231594)}
+\address{Department of Computer Science, Air University, Islamabad, Pakistan}
+
+\begin{abstract}
+Rule-based blocking prunes the quadratic comparison space of entity resolution (ER) by evaluating a disjunction of conjunctive similarity rules on candidate pairs. Because evaluation short-circuits, the order in which rules and predicates are evaluated determines cost but not output. State-of-the-art systems such as \hb{} optimise one execution plan and apply it to every data partition, although partitions can differ sharply in which predicates are selective. Planning every partition separately, on the other hand, spends sampling effort where it cannot pay off. We present \cape{}, which decides per partition \emph{whether} a partition-specific plan is worth its planning cost: a cheap pre-gate skips partitions that cannot repay a pilot sample, and a sequential paired-sampling test adopts a local plan only when the lower confidence bound of its per-pair saving exceeds a minimum gain. We implement \cape{} with OpenMP inside a node, MPI across processes (with cost-aware longest-processing-time assignment and splitting of giant partitions) and a CUDA executor with a device-specific cost model. On a 20-thread Intel i7-13650HX and an RTX~4050 laptop GPU, over more than 900 strategy runs that all produce identical candidate sets, \cape{} is up to 22\% faster than a single global plan on heterogeneous data, 42--85\% faster than per-partition planning at moderate scale, and close to the global plan where specialisation cannot help (within 4\% on homogeneous synthetic data and typically within 5\%, at most 15\%, on the real WDC Products benchmark). Splitting giant partitions reduces the MPI makespan of a 20-rank run by $5.5\times$, and a GPU-calibrated cost model makes the gate back off automatically when execution becomes 10$\times$ cheaper.
+\end{abstract}
+
+\begin{keyword}
+Entity resolution \sep blocking \sep predicate ordering \sep adaptive query processing \sep OpenMP \sep MPI \sep CUDA \sep load balancing
+\end{keyword}
+\end{frontmatter}
+
+%======================================================================
+\section{Introduction}
+Entity resolution identifies records that refer to the same real-world entity. Comparing every pair of $n$ records is quadratic, so practical pipelines first apply \emph{blocking}, which keeps only candidate pairs that satisfy cheap necessary conditions \cite{christen2012survey,papadakis2020survey}. In \emph{rule-based} blocking a pair is kept if any rule in a disjunction $R_1 \vee \dots \vee R_m$ holds, where each rule is a conjunction of similarity predicates such as ``same brand'' or ``title Jaccard $\geq 0.5$''. Evaluation short-circuits: a conjunction stops at its first false predicate and the disjunction stops at its first true rule. The result is fixed by the rules, but the \emph{cost} depends on the evaluation order, because predicates differ in cost by orders of magnitude (an equality test versus an edit distance) and in selectivity.
+
+\hb{} \cite{zhu2024hyperblocker} showed that a data- and rule-aware execution plan, combined with GPU parallelism, accelerates rule-based blocking substantially. It builds one plan and applies it everywhere. Real data, however, is partitioned (by brand, category or another blocking key), and partitions differ: in a single-brand store ``same brand'' is always true and useless as a filter, while in a marketplace it rejects 95\% of pairs. One global plan is a compromise; one plan per partition costs sampling time in every partition, including the many small ones that cannot repay it.
+
+This project asks: \emph{when is partition-specific planning worthwhile, and can a confidence-based decision avoid unnecessary optimisation?} Our contributions are:
+\begin{itemize}
+\item \textbf{\cape{}}, a confidence-gated planner that adopts a partition-specific plan only when a paired, sequentially grown sample shows a statistically reliable saving larger than a minimum gain, and that skips partitions whose total cost cannot repay a pilot sample (Section~\ref{sec:method}).
+\item A parallel implementation on three levels: OpenMP with pair-balanced chunking, MPI with cost-aware longest-processing-time (LPT) assignment and \emph{partition splitting}, and a CUDA executor whose plans come from a GPU-calibrated cost model (Section~\ref{sec:impl}).
+\item An evaluation with a synthetic generator whose heterogeneity is controlled, the real WDC Products benchmark \cite{peeters2024wdc}, scale-up to 1.16 billion candidate pairs, parameter sensitivity, thread scaling, MPI configurations and GPU execution (Sections~\ref{sec:setup}--\ref{sec:results}). Every run verifies that all strategies produce the same candidate set.
+\end{itemize}
+
+%======================================================================
+\section{Background and related work}\label{sec:related}
+\paragraph{Blocking} Surveys by Christen \cite{christen2012survey} and Papadakis et al.\ \cite{papadakis2020survey} classify blocking into standard (key-based), sorted-neighbourhood, similarity-join and learned approaches. Recent work studies the trade-off between blocking effectiveness and resource use \cite{karapiperis2026resource} and approximate-nearest-neighbour blocking \cite{strojny2026blockingpy}. We focus on the efficiency of rule-based blocking \emph{within} given blocks and leave rule design to the user.
+
+\paragraph{Execution plans for rules} \hb{} \cite{zhu2024hyperblocker} generates an execution plan on the CPU and evaluates rules on GPUs with hardware-aware optimisations. Our global-plan baseline mirrors its ``one plan for all partitions'' design on our engine; we do not reimplement its GPU pipeline.
+
+\paragraph{Ordering expensive predicates} Ordering conjunctive filters by $c/(1-p)$, where $c$ is cost and $p$ the pass probability, is optimal for independent filters and underlies classic work on expensive predicates \cite{hellerstein1998expensive}. Adaptive query processing re-orders operators at run time, e.g.\ Eddies \cite{avnur2000eddies} and adaptive filter ordering for streams \cite{babu2004adaptive}. \cape{} applies the same idea at partition granularity, but treats re-planning as an investment that must be statistically justified.
+
+\paragraph{Load balancing} Skewed block sizes are the main obstacle to parallel ER; Kolb et al.\ split large blocks for MapReduce \cite{kolb2012loadbalancing}. We use Graham's LPT rule \cite{graham1969bounds} on estimated partition costs and split giant partitions into row ranges for MPI.
+
+%======================================================================
+\section{Problem formulation}\label{sec:problem}
+Records are grouped into partitions $P_1,\dots,P_q$ by a blocking key; candidate pairs are all $(a,b)$, $a<b$, inside a partition, so $|P|(|P|-1)/2$ pairs per partition. A workload is a set of rules $R_1,\dots,R_m$, each a set of predicate identifiers. A \emph{plan} $\pi$ is an order of the rules and, inside each rule, an order of its predicates. For a pair $x$ the executor walks the plan; a predicate already evaluated for $x$ by an earlier rule is reused (memoisation). With $c_k(x)$ the cost of predicate $k$ on $x$, the cost of a plan on a pair is
+\begin{equation}
+C(\pi, x) = \sum_{k} c_k(x)\, \mathbb{1}\!\left[k \text{ is evaluated for } x \text{ under } \pi\right].
+\end{equation}
+All plans return the same decision for every pair. The goal is to choose, for every partition $P$, a plan that minimises total time, \emph{including} the time spent choosing it:
+\begin{equation}
+T = \sum_{P}\Big(T_{\text{plan}}(P) + \sum_{x\in P} C(\pi_P, x)\Big).
+\end{equation}
+
+\paragraph{Cost model} Predicate costs are modelled as $c_k(x)=u_k\cdot w_k(x)$ with a work proxy $w_k$: 1 for equality and numeric tests, $|A|+|B|$ for token Jaccard, and $|a|\cdot|b|$ for Levenshtein similarity \cite{levenshtein1966}. The unit costs $u_k$ (ns per unit) are calibrated once per run by timing each predicate on 30{,}000 neighbouring pairs, in the same access pattern as execution. Because $w_k$ is computed exactly per sampled pair, plan costs on a sample are deterministic, and in our measurements predicted per-pair cost was within about 10\% of measured cost.
+
+\paragraph{Plan search} For a sample $S$ we enumerate all orders of the rules (at most $6!$ orders for $m\le 6$); within each rule, predicates are ordered greedily by incremental cost over $1-$pass rate among the sampled pairs that still reach that predicate, with memoised predicates costing zero. The plan with the lowest simulated sample cost wins, and the declared plan is always a candidate, so search is never worse than the declared order \emph{on the sample}.
+
+%======================================================================
+\section{The \cape{} method}\label{sec:method}
+\cape{} first builds a \emph{global plan} $\pi_g$ from a sample of $4096$ pairs drawn across partitions in proportion to their pair counts; $\pi_g$ replaces the declared plan only if its estimated cost is at least $\mu$ (default 5\%) lower. Then each partition $P$ with $N$ pairs is processed by Algorithm~\ref{alg:cape}, in parallel over partitions.
+
+\begin{algorithm}[t]
+\caption{Confidence gate for one partition $P$}\label{alg:cape}
+\KwIn{$N$ pairs; global plan $\pi_g$ with estimated per-pair cost $\bar C_g$; full-evaluation cost $c_{\text{full}}$ per sampled pair (CPU ns); parameters $s_0,s_{\max},z,\mu,\gamma$}
+\lIf{$0.9\, N \bar C_g < \gamma\, s_0\, c_{\text{full}}$}{\Return $\pi_g$ \tcp*{pre-gate}}
+$s\leftarrow 0$; $S\leftarrow\emptyset$\;
+\Repeat{false}{
+  $s'\leftarrow s=0\;?\;s_0 : \min(2s, s_{\max})$; add $s'-s$ random pairs of $P$ to $S$; $s\leftarrow s'$\;
+  $\pi_\ell\leftarrow$ \textsc{PlanSearch}$(S)$\;
+  $d_i \leftarrow C(\pi_g,x_i) - C(\pi_\ell,x_i)$ for $x_i\in S$ \tcp*{paired}
+  $\bar d,\ \mathrm{SE}\leftarrow$ mean and standard error of $d$\;
+  \lIf{$\bar d - z\,\mathrm{SE} > \mu \cdot \overline{C(\pi_g,\cdot)}$}{\Return $\pi_\ell$}
+  \lIf{$N(\bar d + z\,\mathrm{SE}) < \gamma\, s\, c_{\text{full}}$ \textbf{or} $s = s_{\max}$}{\Return $\pi_g$}
+}
+\end{algorithm}
+
+The design has three safeguards. (i) The \emph{pre-gate} uses only quantities already known from the global sample, so small partitions are never sampled. (ii) Differences are \emph{paired}: both plans are costed on the same sampled pairs, which removes most sampling variance from the comparison. (iii) The \emph{stopping rule} doubles the sample only while the optimistic saving $N(\bar d + z\,\mathrm{SE})$ could still repay the next sampling round; otherwise it keeps the global plan. Defaults are $s_0=128$, $s_{\max}=2048$, $z=1.645$ (one-sided 95\%), $\mu=0.05$ and $\gamma=1$. The baselines are \textbf{fixed} (declared order), \textbf{global} (one plan, \hb{}-style) and \textbf{per-partition} (a sample of $s_{\max}$ pairs in every partition and its locally optimal plan whenever its sample cost is lower).
+
+%======================================================================
+\section{Parallel implementation}\label{sec:impl}
+The engine is about 700 lines of C++17, MPI and CUDA code. All three back-ends share loading, calibration and planning, and all report an order-independent hash of the candidate set (the sum of a 64-bit mix of each pair's record identifiers) so that any difference between strategies or devices is detected.
+
+\paragraph{OpenMP} Using OpenMP \cite{dagum1998openmp}, planning is parallel over partitions (\texttt{schedule(dynamic,1)}). Execution splits every partition into \emph{row chunks} of roughly equal pair counts (target: total pairs$/(64T)$ for $T$ threads), sorts chunks largest first and distributes them dynamically, so one giant partition is shared by all threads. Records of a partition are stored contiguously. An early version kept per-thread predicate counters in a shared array; adjacent counters shared cache lines and \emph{false sharing} made identical plans up to 50\% slower depending on heap layout. Counters now live on each thread's stack and are merged once.
+
+\paragraph{MPI} In the MPI \cite{mpi40} version, each rank loads the data; rank~0 calibrates the cost model and broadcasts the unit costs, so every rank derives \emph{the same} global plan and the same per-partition decisions without further communication. Partitions are assigned to ranks before planning by one of four policies: \texttt{block}, \texttt{cyclic}, \texttt{lpt} (LPT on pair counts) and \texttt{lptcost} (LPT on pairs $\times$ estimated per-pair cost from a 32-pair probe). LPT divides load by rank capacity (threads per rank), so ranks of different sizes model heterogeneous nodes. The \texttt{+split} variants first cut any partition holding more than total$/(4\cdot\text{ranks})$ pairs into row ranges. Candidate counts, hashes and predicate counters are combined with \texttt{MPI\_Reduce}; wall time is the maximum over ranks.
+
+\paragraph{CUDA} Planning stays on the CPU; the GPU evaluates pairs with one thread per pair in a grid-stride loop. A thread finds its partition by binary search over prefix sums of pair counts and its row $i$ in the upper triangle in closed form, $i=\lfloor((2n-1)-\sqrt{(2n-1)^2-8k})/2\rfloor$ with integer correction. Records are flattened into structure-of-arrays (token arrays in CSR form), plans are encoded as a small table per partition, and the predicates and memoisation are identical to the CPU code; compilation with \texttt{-fmad=false} keeps floating-point decisions identical. With the \texttt{--gpu-cost} option, unit costs are re-calibrated \emph{on the GPU} (each predicate alone over 400{,}000 pairs at full occupancy) and used for plan search, while the gate still prices sampling in CPU nanoseconds, because sampling runs on the CPU.
+
+%======================================================================
+\section{Experimental setup}\label{sec:setup}
+\paragraph{Platform} A Lenovo laptop with an Intel Core i7-13650HX (6 performance + 8 efficiency cores, 20 hardware threads), 24~GB RAM and an NVIDIA GeForce RTX~4050 Laptop GPU (6~GB, 20 SMs, sm\_89). Experiments ran in Ubuntu under WSL2 with 20 virtual CPUs and 16~GB RAM, GCC~15.2 (\texttt{-O3 -march=native}), Open~MPI with \texttt{--bind-to none}, and the CUDA toolkit for WSL. Threads were not pinned to cores.
+
+\paragraph{Predicates and workloads} Seven predicates: brand equality, category equality, price within 10\%, title Jaccard $\ge 0.5$, description Jaccard $\ge 0.3$, model-number edit similarity $\ge 0.75$ and title edit similarity $\ge 0.7$. Three workloads (Table~\ref{tab:workloads}) mix them so that the declared order is good (W2) or poor (W1, W3).
+
+\begin{table}[t]\centering\small
+\caption{Workloads (rules separated by $\vee$, predicates in declared order).}\label{tab:workloads}
+\begin{tabular}{@{}ll@{}}\toprule
+W1 & (brand $\wedge$ t-jac) $\vee$ (price $\wedge$ m-ed $\wedge$ cat) $\vee$ \\ & (t-jac $\wedge$ d-jac $\wedge$ m-ed) $\vee$ (d-jac $\wedge$ t-ed $\wedge$ price)\\
+W2 & (t-jac $\wedge$ d-jac $\wedge$ m-ed) $\vee$ (brand $\wedge$ cat $\wedge$ d-jac) $\vee$ \\ & (price $\wedge$ m-ed $\wedge$ t-ed)\\
+W3 & (t-jac $\wedge$ d-jac $\wedge$ m-ed $\wedge$ brand) $\vee$ (d-jac $\wedge$ m-ed $\wedge$ price) $\vee$\\ & (t-jac $\wedge$ t-ed $\wedge$ cat)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Synthetic data} The generator draws partition sizes from a Zipf-like law (1000 partitions, largest 8000 records, exponent 0.8: 123{,}254 records, 72.2 million pairs) and inserts noisy duplicates of 30\% of entities. Each partition follows a base profile or, with probability $h$, one of five \emph{archetypes} that make one predicate unselective: homogeneous titles (T), templated descriptions (D), a single brand and category (B), a narrow price band (P) and one model-number family (M). $h=0$ gives identical partitions; $h=1$ makes every partition an archetype.
+
+\paragraph{Real data} WDC Products \cite{peeters2024wdc}: the union of the multi-class splits gives 10{,}422 offers from e-shops with brand, title, description, price and a cluster label. We block by normalised brand (title head word if missing), giving 1{,}151 partitions (largest 272) and 355{,}182 pairs. For timing at larger scale we add noisy copies ($\times5$, $\times10$: 104{,}220 offers, 36.0 million pairs), keeping the real distributions of block sizes and text lengths.
+
+\paragraph{Protocol} Unless stated otherwise: 20 threads, three seeds (seed changes sampling only), mean total time = planning + execution. Every invocation runs all four strategies on the same data and checks that their candidate hashes agree; GPU runs are additionally checked against the CPU hash and predicate-evaluation counts.
+
+%======================================================================
+\section{Results}\label{sec:results}
+\subsection{Correctness}
+Across all batches (216 heterogeneity and thread-scaling runs, 210 scale and sensitivity runs, 240 MPI runs, 112 GPU and CPU-reference runs, and 148 real-data runs) every strategy produced an identical candidate set; every GPU run matched the CPU hash and the exact number of predicate evaluations.
+
+\subsection{Effect of heterogeneity}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{fig1_time_vs_heterogeneity.png}
+\caption{Total time (planning + execution) versus partition heterogeneity $h$; error bars show min/max over three seeds. 72.2M candidate pairs, 20 threads.}\label{fig:het}
+\end{figure*}
+Figure~\ref{fig:het} shows the main result. Optimising the plan at all matters most: on W1 and W3 the global plan is 2.4--5.9$\times$ faster than the declared order. Per-partition planning executes faster than the global plan but spends 700--860~ms sampling every partition, more than it saves; \cape{} is 42--75\% faster than it everywhere. \cape{} matches or beats the global plan whenever partitions differ: on W2 it is 5.8--6.4\% faster for $0.25\le h\le0.75$ and 18.9\% faster at $h=1$; on W1 it is 9.0\% faster at $h=1$. At $h=0$ its overhead is 2.0--3.9\%. On W3 a partition-specific order barely changes execution time, and \cape{} stays within $-4.9\%$ to $+3.0\%$ of the global plan. Figure~\ref{fig:breakdown} separates planning from execution at $h=1$: \cape{} reaches per-partition execution time with 38--54~ms of planning instead of about 700--860~ms.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{fig2_plan_vs_exec.png}
+\caption{Planning versus execution time at $h=1$ (mean of three seeds).}\label{fig:breakdown}
+\end{figure*}
+
+\subsection{Scale}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig4_scale.png}
+\caption{Total time relative to the global plan at $h=1$ (W2). Left: larger partitions (72M to 1.16B pairs). Right: more, smaller partitions at a fixed 72M pairs.}\label{fig:scale}
+\end{figure}
+Per-partition planning has a fixed sampling cost, so it should improve as partitions grow. Figure~\ref{fig:scale} (left) confirms this: as pairs grow from 72 million to 1.16 billion it goes from 59\% slower than the global plan to 18\% faster. \cape{} is 16--22\% faster than the global plan at every size; at the largest size per-partition planning only ties with it ($-1.2\%$). When the same number of pairs is spread over more partitions (right), per-partition planning degrades to $3.8\times$ the global plan with 4000 partitions, while \cape{} stays 4--17\% ahead because the pre-gate skips small partitions.
+
+\subsection{Parameter sensitivity}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{fig5_sensitivity.png}
+\caption{\cape{} total time relative to the global plan when one parameter is varied (W2, three seeds).}\label{fig:sens}
+\end{figure*}
+Figure~\ref{fig:sens} varies one parameter at a time. At $h=1$ every setting yields a 15--19\% gain, so the method does not depend on tuning. At $h=0$ the overhead ranges from $-1.5\%$ to $+5.9\%$; small pilots ($s_0=32$), small maximum samples ($s_{\max}=512$), $\mu=0$ or a strict $z=3$ bring it to about zero, whereas a lenient $z=1.0$ samples more and costs most.
+
+\subsection{Thread scaling}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig3_thread_scaling.png}
+\caption{Strong scaling with OpenMP threads (W2, $h=0.5$).}\label{fig:threads}
+\end{figure}
+All strategies scale almost linearly up to 6 threads and reach $14.1\times$ at 20 threads (Figure~\ref{fig:threads}). The flatter slope above 6 threads is consistent with the processor's 6 performance and 8 efficiency cores plus hyper-threading, but because threads were not pinned we cannot attribute it to core types with certainty. Per-partition planning scales worse ($12.4\times$) because planning work is proportional to partition count, not size, and partitions are uneven.
+
+\subsection{Distributed execution with MPI}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig6_mpi_hybrid.png}
+\caption{MPI ranks $\times$ OpenMP threads with 20 threads in total, with whole and split partitions ($h=1$, two seeds).}\label{fig:mpi}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig7_mpi_assignment.png}
+\caption{Partition-to-rank assignment with four ranks of equal and unequal capacity (\cape{}, $h=1$).}\label{fig:assign}
+\end{figure}
+With whole partitions, imbalance grows with the number of ranks because the largest partition holds about 44\% of all pairs and cannot be divided: at 20 ranks $\times$ 1 thread the slowest rank works $7.6\times$ the mean and \cape{} takes 5{,}358~ms (Figure~\ref{fig:mpi}). Splitting giant partitions into row ranges reduces imbalance to 1.34 and time to 980~ms ($5.5\times$ faster); up to 10 ranks $\times$ 2 threads the MPI version is within 17\% of a single 20-thread process. Under unequal rank capacities (12:4:2:2 and 8:8:2:2 threads), \texttt{block} and \texttt{cyclic} assignment are 1.4--2.6$\times$ slower than the split LPT policies (Figure~\ref{fig:assign}); once partitions are split, LPT on pair counts and on estimated costs perform alike. \cape{} is the fastest strategy in every one of the 18 assignment/capacity combinations.
+
+\subsection{GPU execution}
+\begin{table}[t]\centering\small
+\caption{Total time (ms) on the CPU (20 threads) and on the RTX~4050 with plans from the CPU or the GPU cost model ($h=1$). 72M pairs unless noted.}\label{tab:gpu}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Data & Strategy & CPU & \shortstack{GPU\\CPU model} & \shortstack{GPU\\GPU model}\\\midrule
+\multirow{4}{*}{W2} & fixed & 698 & 72.3 & 87.4\\
+ & global & 685 & 91.3 & 92.3\\
+ & per-part. & 1306 & 783.3 & 779.3\\
+ & \cape{} & 642 & 117.7 & 97.2\\\midrule
+\multirow{4}{*}{W1} & fixed & 2182 & 110.0 & 109.5\\
+ & global & 728 & 83.4 & 80.5\\
+ & per-part. & 1467 & 936.7 & 911.7\\
+ & \cape{} & 653 & 110.9 & 80.6\\\midrule
+\multirow{4}{*}{\shortstack[l]{W2\\1.16B}} & fixed & 18582 & 1500.7 & 1501.1\\
+ & global & 20481 & 1902.3 & 1521.0\\
+ & per-part. & 15107 & 2152.5 & 2150.8\\
+ & \cape{} & 14741 & 1640.9 & 1563.5\\\bottomrule
+\end{tabular}
+\end{table}
+The GPU executes pairs 6--20$\times$ faster than all 20 CPU threads (Table~\ref{tab:gpu}). Two effects follow. First, plans tuned with \emph{CPU} costs can be worse on the GPU: at 1.16B pairs the CPU-tuned global plan takes 1{,}902~ms against 1{,}501~ms for the declared order, although it evaluates 9\% fewer predicates. The GPU's relative costs differ: our calibration measured equality tests as 108--162$\times$, Jaccard as 156--230$\times$ and edit distance as 97--145$\times$ cheaper than on the CPU, and threads of a warp wait for the slowest lane, which a per-pair cost model ignores. Second, CPU planning becomes comparable to GPU execution. With the GPU-calibrated cost model the global plan recovers (1{,}521~ms), and the gate adopts far fewer local plans (at most 46 instead of up to 788) with about half the planning time (21--27~ms instead of 41--95~ms), cutting \cape{}'s GPU total by 17--27\% on W2 and W1. The gate thus adapts to the device purely through its cost model. On W2 the declared order is already near-optimal on the GPU, so no planner beats it there; and repeated runs of identical plans on the laptop GPU varied by up to about 30\%, so differences below that should not be over-interpreted.
+
+\subsection{Real data: WDC Products}
+\begin{figure*}[t]\centering
+\includegraphics[width=0.85\textwidth]{fig8_real_data.png}
+\caption{WDC Products with brand blocking ($\times10$ expansion, 36.0M pairs). Solid: execution; light: planning.}\label{fig:wdc}
+\end{figure*}
+On WDC Products (Figure~\ref{fig:wdc}) brand partitions are small and internally homogeneous, so the data behaves like the low-heterogeneity synthetic case. \cape{} ranges from 5\% faster to 15\% slower than the global plan (about 5\% slower at $\times10$), because it samples 18--196 partitions but adopts only 0--55 local plans, and 69--94\% faster than per-partition planning, which spends 0.5--1.0~s sampling 1{,}151 partitions. On the GPU \cape{} adopts no local plan and falls back to the global plan (46.9--56.5~ms against 46.1--52.0~ms). Four MPI ranks reach the speed of one process (366~ms against 365~ms for \cape{}); with no giant partition, splitting brings no further gain. The hand-written thresholds recover only 10--45\% of true matching pairs on WDC, which does not affect the timing comparison but shows that rule design for real data is a separate problem.
+
+%======================================================================
+\section{Discussion}\label{sec:discussion}
+\paragraph{When does partition-specific planning pay?} It pays when (a) partitions differ in which predicates are selective, (b) the rules contain several predicates of comparable cost whose order can flip, and (c) partitions are large enough to repay sampling. If any condition fails (homogeneous data, a near-optimal declared order, small blocks, or cheap GPU execution), the best achievable gain is small and a non-gated planner loses heavily. \cape{} behaves like an insurance policy: it captures 6--22\% where partition-specific plans help and bounds the loss to a few percent where they do not, whereas per-partition planning ranges from 18\% faster to $3.8\times$ slower than the global plan.
+
+\paragraph{Parallel-computing lessons} Three implementation details mattered as much as the planner: false sharing of counters (up to 50\% slowdown), static partition-to-rank assignment with skewed partition sizes ($7.6\times$ imbalance, solved by splitting), and the mismatch between CPU-calibrated costs and GPU execution (solved by device calibration).
+
+\paragraph{Threats to validity} Most results use synthetic data whose archetypes we designed; the real data shows a weaker effect. All experiments ran on one laptop under WSL2 without thread pinning; MPI ran as processes on one machine, so network costs are not measured and heterogeneous nodes are emulated by thread counts. The cost model ignores memory effects and warp divergence. Laptop GPU clocks vary between runs. Our global baseline follows \hb{}'s one-plan design on our own engine and is not a reimplementation of \hb{}.
+
+%======================================================================
+\section{Conclusion}
+\cape{} decides per partition whether a specialised execution plan for rule-based blocking is worth its planning cost, using a pre-gate and a paired sequential confidence test. Across CPU, MPI and GPU back-ends with identical outputs, it is the only strategy that is never far from the best: up to 22\% faster than a single global plan on heterogeneous data, much faster than planning every partition, and close to the global plan when specialisation cannot help. Future work includes a warp-aware GPU cost model, running planning on the GPU, real multi-node experiments, and learned rules for real data.
+
+\section*{Code and data availability}
+Source code (C++/OpenMP, MPI, CUDA), generators, run scripts, raw CSV results and plotting scripts are in the project folder \texttt{cape-er/}.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+\end{document}

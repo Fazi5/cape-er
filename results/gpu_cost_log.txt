@@ -1,0 +1,85 @@
+>>> E10: GPU-calibrated cost model
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 27.5 MB in 184.9 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=3.847 cat_eq=3.315 price_close=4.965 title_jac=4.990 desc_jac=4.605 model_ed=1.149 title_ed=1.178
+  ns/unit  GPU: brand_eq=0.0307 cat_eq=0.0307 price_close=0.0307 title_jac=0.0217 desc_jac=0.0295 model_ed=0.0079 title_ed=0.0122
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.3     463.1     463.4      225234844        75330      0 
+fixed    gpu        0.2      57.8      58.0      225234844        75330      0 OK
+global   cpu       17.6     433.4     451.0      225234844        75330      0 
+global   gpu       23.2      42.4      65.7      225234844        75330      0 OK
+perpart  cpu      703.3     434.9    1138.2      225274861        75330    996 
+perpart  gpu      702.0      42.1     744.2      225215005        75330    996 OK
+cape     cpu       35.7     436.6     472.4      225234844        75330      0 
+cape     gpu       25.5      42.4      67.9      225234844        75330      0 OK
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 28.2 MB in 116.4 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.222 cat_eq=2.585 price_close=4.980 title_jac=5.217 desc_jac=4.428 model_ed=1.130 title_ed=1.181
+  ns/unit  GPU: brand_eq=0.0256 cat_eq=0.0256 price_close=0.0256 title_jac=0.0160 desc_jac=0.0235 model_ed=0.0064 title_ed=0.0092
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.5     584.0     584.5      240195038        95773      0 
+fixed    gpu        0.2      49.0      49.2      240195038        95773      0 OK
+global   cpu       18.6     568.9     587.5      240195038        95773      0 
+global   gpu       26.4      49.2      75.6      240195038        95773      0 OK
+perpart  cpu      733.5     536.2    1269.7      226344143        95773   1000 
+perpart  gpu      716.4      64.0     780.4      216248413        95773    994 OK
+cape     cpu       48.4     520.4     568.8      217219711        95773     52 
+cape     gpu       21.2      48.2      69.4      223662021        95773      1 OK
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 28.7 MB in 117.4 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=3.728 cat_eq=3.337 price_close=5.718 title_jac=5.450 desc_jac=4.239 model_ed=1.188 title_ed=1.183
+  ns/unit  GPU: brand_eq=0.0331 cat_eq=0.0307 price_close=0.0307 title_jac=0.0221 desc_jac=0.0296 model_ed=0.0088 title_ed=0.0122
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.4     677.6     678.0      243981982       100993      0 
+fixed    gpu        0.2      87.2      87.4      243981982       100993      0 OK
+global   cpu       23.3     737.0     760.4      243981982       100993      0 
+global   gpu       20.3      72.0      92.3      243981982       100993      0 OK
+perpart  cpu      714.6     580.1    1294.7      211385714       100993    999 
+perpart  gpu      707.3      72.0     779.3      213633785       100993    999 OK
+cape     cpu       37.0     590.9     627.9      211964816       100993    121 
+cape     gpu       26.6      70.6      97.2      222967644       100993      4 OK
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 28.7 MB in 116.7 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=3.927 cat_eq=2.901 price_close=4.663 title_jac=5.107 desc_jac=4.165 model_ed=1.132 title_ed=1.178
+  ns/unit  GPU: brand_eq=0.0768 cat_eq=0.0788 price_close=0.0768 title_jac=0.0165 desc_jac=0.0227 model_ed=0.0066 title_ed=0.0093
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.5    2170.6    2171.1      305533610       145177      0 
+fixed    gpu        0.3     109.2     109.5      305533610       145177      0 OK
+global   cpu       22.4     641.6     664.0      177805347       145177      0 
+global   gpu       24.0      56.5      80.5      177720390       145177      0 OK
+perpart  cpu      855.8     594.5    1450.3      182031380       145177    959 
+perpart  gpu      847.0      64.7     911.7      167564318       145177    434 OK
+cape     cpu       50.5     599.6     650.1      172991709       145177     68 
+cape     gpu       24.5      56.0      80.6      170265843       145177      3 OK
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 28.7 MB in 101.4 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=3.687 cat_eq=3.296 price_close=3.965 title_jac=5.593 desc_jac=4.303 model_ed=1.157 title_ed=1.183
+  ns/unit  GPU: brand_eq=0.0256 cat_eq=0.0302 price_close=0.0257 title_jac=0.0165 desc_jac=0.0225 model_ed=0.0066 title_ed=0.0092
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.3    1451.0    1451.3      147122005        74471      0 
+fixed    gpu        0.2     107.4     107.6      147122005        74471      0 OK
+global   cpu       19.7     399.6     419.3      252238279        74471      0 
+global   gpu       20.0      55.4      75.4      252238279        74471      0 OK
+perpart  cpu      725.2     349.8    1075.1      229448732        74471    901 
+perpart  gpu      719.4      52.7     772.1      225784342        74471    901 OK
+cape     cpu       41.2     355.5     396.6      232868755        74471     61 
+cape     gpu       21.6      54.3      75.9      247241233        74471      2 OK
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 247014 records, 1000 partitions, 288954498 pairs, uploaded 57.5 MB in 131.5 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.369 cat_eq=2.714 price_close=4.720 title_jac=5.052 desc_jac=4.158 model_ed=1.144 title_ed=1.190
+  ns/unit  GPU: brand_eq=0.0307 cat_eq=0.0307 price_close=0.0307 title_jac=0.0222 desc_jac=0.0297 model_ed=0.0086 title_ed=0.0121
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.5    4243.6    4244.2     1147537876       254249      0 
+fixed    gpu        0.2     223.8     224.0     1147537876       254249      0 OK
+global   cpu       18.9    4045.6    4064.5     1001533762       254249      0 
+global   gpu       20.0     223.6     243.6     1147537876       254249      0 OK
+perpart  cpu      773.5    3169.7    3943.3      704101857       254249    957 
+perpart  gpu      708.6     203.8     912.4      659088735       254249    998 OK
+cape     cpu       73.1    3245.3    3318.4      900791743       254249    600 
+cape     gpu       26.4     204.6     231.0      674213856       254249     21 OK
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 494540 records, 1000 partitions, 1156318268 pairs, uploaded 115.1 MB in 129.4 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.959 cat_eq=3.404 price_close=6.264 title_jac=5.922 desc_jac=4.451 model_ed=1.138 title_ed=1.179
+  ns/unit  GPU: brand_eq=0.0307 cat_eq=0.0305 price_close=0.0332 title_jac=0.0218 desc_jac=0.0299 model_ed=0.0087 title_ed=0.0121
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.5   18543.9   18544.4     4672062213       728785      0 
+fixed    gpu        0.2    1500.9    1501.1     4672062213       728785      0 OK
+global   cpu       19.4   20434.2   20453.7     4236008723       728785      0 
+global   gpu       20.8    1500.2    1521.0     4672062213       728785      0 OK
+perpart  cpu      720.8   14476.0   15196.8     2796656184       728785    989 
+perpart  gpu      720.6    1430.2    2150.8     2664308361       728785    995 OK
+cape     cpu      100.0   14589.3   14689.3     3463299544       728785    772 
+cape     gpu       26.1    1537.4    1563.5     3315767793       728785     46 OK
