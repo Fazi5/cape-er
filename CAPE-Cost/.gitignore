@@ -1,0 +1,5 @@
+/runs/
+/cape_cost
+/cape_cost_gpu
+__pycache__/
+*.pyc
