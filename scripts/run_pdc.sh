@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # CAPE-ER on real WDC PDC2020-C subsets (run in Ubuntu on the PC that holds the data):
 #   bash scripts/run_pdc.sh <pdc_data_dir> [pair_cap]
+# PHASES="P1 P2 P3" (default) selects phases, e.g.  PHASES=P3 bash scripts/run_pdc.sh <dir>  for GPU only.
 # <pdc_data_dir> = output folder of gen/pdc_build.py (TSVs + stats.json).
 # P1 CPU: every subset x blocking key x workload, all 7 strategies, strategy order shuffled,
 #         3 repeats up to 500K offers and 2 repeats for 1M/2M.  Subsets whose candidate pairs
@@ -8,6 +9,7 @@
 # P2 decision audit (cape vs capeH vs simple baselines) on 250K and 1M.
 # P3 GPU (if nvcc): GPU cost model, 5 timed kernels, catbrand key, every size.
 set -uo pipefail
+PHASES=${PHASES:-P1 P2 P3}
 REPO=$(cd "$(dirname "$0")/.." && pwd); PD=$(cd "${1:?usage: run_pdc.sh <pdc_data_dir> [pair_cap]}" && pwd); CAP=${2:-4000000000}
 WORK=~/cape-er-pdc; mkdir -p $WORK/results; cd $WORK
 TS=$(date +%Y%m%d_%H%M%S); HOST=$(hostname); T=$(nproc)
@@ -31,6 +33,7 @@ run(){ local label=$1; shift; echo ">>> $label" | tee -a $LOG
 shuf_s(){ echo "$ALL" | tr ',' '\n' | shuf | paste -sd, -; }
 sync_out(){ mkdir -p $REPO/results/pdc && cp results/*$TS* $REPO/results/pdc/ 2>/dev/null; }
 
+if [[ " $PHASES " == *" P1 "* ]]; then
 echo "== P1: CPU" | tee -a $LOG
 for tag in $TAGS; do
   case $tag in 1m|2m) REPS=2;; *) REPS=3;; esac
@@ -44,7 +47,9 @@ for tag in $TAGS; do
     sync_out
   done
 done
+fi
 
+if [[ " $PHASES " == *" P2 "* ]]; then
 echo "== P2: decision audit" | tee -a $LOG
 for tag in 250k 1m; do for key in $KEYS; do
   f=$PD/pdc_${tag}_${key}.tsv; [ -f $f ] || continue; np=$(pairs $tag $key); [ "$np" -gt "$CAP" ] && continue
@@ -53,8 +58,10 @@ for tag in 250k 1m; do for key in $KEYS; do
         --audit $AUD --label "P2,$w,pdc_${tag}_${key},$tag"
   done; done; done
 sync_out
+fi
 
-if [ $HAVE_GPU = 1 ]; then
+if [[ " $PHASES " != *" P3 "* ]]; then echo "== P3 not selected" | tee -a $LOG
+elif [ $HAVE_GPU = 1 ]; then
   echo "== P3: GPU" | tee -a $LOG
   for tag in $TAGS; do f=$PD/pdc_${tag}_catbrand.tsv; [ -f $f ] || continue; np=$(pairs $tag catbrand); [ "$np" -gt "$CAP" ] && continue
     for w in W1 W2 W3; do run "P3 $tag catbrand $w" ./cape_gpu --gpu-cost --data $f --rules "${!w}" --threads $T --reps 5 --csv $GOUT --label "P3,$w,pdc_${tag}_catbrand,$tag"; done
