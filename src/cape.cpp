@@ -8,6 +8,8 @@
 //   fixed   : declared order
 //   global  : one plan optimised on a global sample (HyperBlocker-style)
 //   perpart : every partition sampled and given its own plan
+//   pilot   : ablation - one s0-pair sample per partition, point-estimate decision
+//   size    : ablation - CAPE's size pre-gate, then one smax sample, point-estimate decision
 //   capeH   : as cape, but the saving is estimated on a held-out half of the sample and
 //             z is Bonferroni-corrected for the repeated looks (see make_plans)
 //   cape    : confidence-gated -- sample only where it can pay off, grow the
@@ -272,6 +274,18 @@ static vector<Plan> make_plans(const string& strat, const Cfg& cfg, const vector
           for (size_t s = 0; s < S.pass.size(); s++) { cl += sim_cost(lp, S.pass[s], S.cost[s]); cg += sim_cost(gp, S.pass[s], S.cost[s]); }
           res.cplan[q] = lp; res.dec[q] = 0;
           if (cl < cg) { plan[q] = lp; loc++; res.dec[q] = 1; }
+        } else if (strat == "pilot" || strat == "size") {
+          // Ablation baselines for the confidence gate:
+          //  pilot: every partition, one fixed sample of s0 pairs, adopt if the point-estimate
+          //         saving exceeds min_gain (no pre-gate, no confidence bound, no growth)
+          //  size : CAPE's size pre-gate only, then one sample of smax pairs and the same
+          //         point-estimate rule (no confidence bound, no sequential growth)
+          if (strat == "size" && N * g_per_pair * 0.9 < cfg.gamma * cfg.s0 * full) continue;
+          Sample S; add_samples(S, p, strat == "pilot" ? cfg.s0 : cfg.smax, st2); smp++; sp += S.pass.size();
+          Plan lp = optimise(S); double cl = 0, cg = 0;
+          for (size_t s = 0; s < S.pass.size(); s++) { cl += sim_cost(lp, S.pass[s], S.cost[s]); cg += sim_cost(gp, S.pass[s], S.cost[s]); }
+          res.cplan[q] = lp; res.dec[q] = 0;
+          if (cg - cl > cfg.min_gain * cg) { plan[q] = lp; loc++; res.dec[q] = 1; }
         } else {  // cape / capeH: confidence gate
           double pilot_cost = cfg.s0 * full;  // ns to sample s0 pairs
           if (N * g_per_pair * 0.9 < cfg.gamma * pilot_cost) continue;  // cannot pay back even the pilot
@@ -345,7 +359,11 @@ static Result run(const string& strat, const Cfg& cfg, u64 total_true, const vec
 // model, which predicts measured time within ~10%.
 struct AuditRow { int adopted = 0, true_adopt = 0, false_adopt = 0, missed = 0, correct_keep = 0, not_sampled = 0; double realized = 0, fa_loss = 0; };
 static void run_audit(const vector<pair<string, Result>>& rs, const Cfg& cfg, FILE* out) {
-  int np = P.size(), ns = rs.size(); const Plan& gp = rs[0].second.gplan;
+  int np = P.size(), ns = rs.size();
+  // baseline = the global plan of the first strategy that built one (fixed builds none)
+  int gi = -1; for (int r = 0; r < ns; r++) if (!rs[r].second.gplan.rules.empty()) { gi = r; break; }
+  if (gi < 0) { fprintf(stderr, "audit: no strategy built a global plan (include global/perpart/cape/capeH)\n"); return; }
+  const Plan& gp = rs[gi].second.gplan;
   vector<double> cg(np, 0), co(np, 0), full(np, 0); vector<vector<double>> cc(ns, vector<double>(np, 0)); vector<double> N(np, 0);
   #pragma omp parallel for schedule(dynamic, 1)
   for (int q = 0; q < np; q++) {
@@ -391,8 +409,13 @@ int main(int argc, char** argv) {
     else if (a == "-v") cfg.verbose = true; else if (a == "--audit") cfg.audit = nx();
     else { fprintf(stderr, "unknown arg %s\n", a.c_str()); return 1; }
   }
-  if (cfg.data.empty()) { fprintf(stderr, "usage: cape --data file.tsv [--strategy fixed|global|perpart|cape|all] [--threads N] [--s0 128 --smax 2048 --z 1.645 --gamma 1 --min-gain 0.05] [--csv out.csv --label L] [--audit audit.csv] [-v]   (strategies: comma list of fixed,global,perpart,cape,capeH)\n"); return 1; }
+  if (cfg.data.empty()) { fprintf(stderr, "usage: cape --data file.tsv [--strategy fixed|global|perpart|cape|all] [--threads N] [--s0 128 --smax 2048 --z 1.645 --gamma 1 --min-gain 0.05] [--csv out.csv --label L] [--audit audit.csv] [-v]   (strategies: comma list of fixed,global,perpart,pilot,size,cape,capeH)\n"); return 1; }
   { stringstream ss(rules); string r; while (getline(ss, r, ';')) { vector<int> v; stringstream rs(r); string k; while (getline(rs, k, ',')) v.push_back(stoi(k)); RULES.push_back(v); } }
+  // input validation
+  for (auto& rl : RULES) { if (rl.empty() || rl.size() > 8) { fprintf(stderr, "each rule needs 1-8 predicates\n"); return 1; } for (int k : rl) if (k < 0 || k >= NPRED) { fprintf(stderr, "predicate id %d out of range 0-%d\n", k, NPRED - 1); return 1; } }
+  if (RULES.empty() || RULES.size() > 8) { fprintf(stderr, "need 1-8 rules\n"); return 1; }
+  if (cfg.s0 < 2 || cfg.smax < cfg.s0 || cfg.gsample < 1 || cfg.z <= 0 || cfg.min_gain < 0) { fprintf(stderr, "invalid --s0/--smax/--gsample/--z/--min-gain\n"); return 1; }
+  { stringstream ss(cfg.strategy == "all" ? string("fixed") : cfg.strategy); string t; while (getline(ss, t, ',')) if (t != "fixed" && t != "global" && t != "perpart" && t != "pilot" && t != "size" && t != "cape" && t != "capeH") { fprintf(stderr, "unknown strategy %s\n", t.c_str()); return 1; } }
   if (cfg.threads > 0) omp_set_num_threads(cfg.threads);
   double t0 = now_ms(); load(cfg.data);
   u64 pairs = 0; for (auto& p : P) pairs += p.pairs();

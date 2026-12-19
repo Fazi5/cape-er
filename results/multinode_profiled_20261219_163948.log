@@ -1,0 +1,266 @@
+profiled weights laptop:partner = 115:100 (from E14 standalone runs); code md5: 65291485594e
+>>> [1] syn_h1_s1 two-PC lpt+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lpt+split (0 ms), load 412 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.3     410.5     411.1      1.19       100993      0 OK
+global        18.6     401.6     420.7      1.19       100993      0 OK
+perpart      397.7     354.6     752.5      1.17       100993   1001 OK
+cape          28.2     349.5     377.9      1.16       100993    119 OK
+capeH         29.7     338.8     368.7      1.14       100993    119 OK
+>>> [1] syn_h1_s1 two-PC lptcost+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lptcost+split (133 ms), load 406 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.3     400.9     401.6      1.15       100993      0 OK
+global        20.2     374.5     395.0      1.12       100993      0 OK
+perpart      395.8     332.2     728.3      1.11       100993   1000 OK
+cape          30.3     340.5     371.2      1.13       100993    118 OK
+capeH         30.8     338.1     369.2      1.11       100993    118 OK
+>>> [1] scale_m16000_h1_s1 two-PC lpt+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lpt+split (0 ms), load 849 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.4    2360.6    2361.3      1.04       254249      0 OK
+global        17.4    2380.3    2395.8      1.05       254249      0 OK
+perpart      397.2    1882.8    2280.2      1.06       254249    909 OK
+cape          51.0    1930.5    1969.6      1.07       254249    600 OK
+capeH         49.8    1908.5    1947.9      1.06       254249    578 OK
+>>> [1] scale_m16000_h1_s1 two-PC lptcost+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lptcost+split (139 ms), load 804 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.3    2330.7    2331.5      1.02       254249      0 OK
+global        21.2    2402.2    2415.5      1.04       254249      0 OK
+perpart      400.5    1983.0    2383.7      1.09       254249    958 OK
+cape          51.7    1917.3    1966.0      1.05       254249    590 OK
+capeH         38.2    1839.9    1877.6      1.04       254249    585 OK
+>>> [1] syn_h0_s1 two-PC lpt+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lpt+split (0 ms), load 393 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.3     261.3     262.1      1.11        75330      0 OK
+global        22.4     228.0     251.0      1.04        75330      0 OK
+perpart      390.7     217.1     607.5      1.02        75330    997 OK
+cape          29.6     216.9     246.9      1.01        75330      0 OK
+capeH         32.9     216.4     249.6      1.01        75330      0 OK
+>>> [1] syn_h0_s1 two-PC lptcost+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lptcost+split (133 ms), load 376 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.4     234.7     235.4      1.03        75330      0 OK
+global        20.1     221.2     235.1      1.02        75330      0 OK
+perpart      393.6     223.8     617.6      1.00        75330   1002 OK
+cape          32.5     220.2     245.7      1.02        75330      0 OK
+capeH         25.0     216.6     239.5      1.01        75330      0 OK
+>>> [1] wdc_x10 two-PC lpt+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lpt+split (0 ms), load 365 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.2     196.1     196.7      1.06      1659604      0 OK
+global        21.6     187.0     202.1      1.02      1659604      0 OK
+perpart      510.8     201.6     712.8      1.08      1659604    387 OK
+cape          31.2     194.3     225.8      1.03      1659604     41 OK
+capeH         33.2     197.0     230.5      1.03      1659604     31 OK
+>>> [1] wdc_x10 two-PC lptcost+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lptcost+split (156 ms), load 352 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.2     223.2     223.8      1.13      1659604      0 OK
+global        20.6     199.7     220.8      1.05      1659604      0 OK
+perpart      503.0     191.1     679.4      1.08      1659604    394 OK
+cape          34.2     191.4     225.9      1.07      1659604     46 OK
+capeH         37.0     191.2     228.5      1.07      1659604     33 OK
+>>> [2] syn_h1_s1 two-PC lpt+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lpt+split (0 ms), load 392 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.3     422.5     423.3      1.21       100993      0 OK
+global        20.3     379.7     400.5      1.16       100993      0 OK
+perpart      393.7     334.4     728.4      1.12       100993   1002 OK
+cape          38.3     335.0     373.5      1.12       100993    116 OK
+capeH         38.6     334.0     372.9      1.14       100993    116 OK
+>>> [2] syn_h1_s1 two-PC lptcost+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lptcost+split (135 ms), load 402 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.3     381.2     381.9      1.11       100993      0 OK
+global        20.0     357.1     377.5      1.08       100993      0 OK
+perpart      394.8     324.8     715.4      1.08       100993   1001 OK
+cape          37.5     326.3     364.1      1.09       100993    120 OK
+capeH         37.3     357.7     398.6      1.14       100993    120 OK
+>>> [2] scale_m16000_h1_s1 two-PC lpt+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lpt+split (0 ms), load 815 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.4    2447.2    2448.0      1.05       254249      0 OK
+global        19.9    2456.5    2473.9      1.06       254249      0 OK
+perpart      401.2    1878.2    2278.8      1.06       254249    936 OK
+cape          52.1    1911.0    1949.6      1.07       254249    590 OK
+capeH         43.4    1914.0    1952.6      1.07       254249    579 OK
+>>> [2] scale_m16000_h1_s1 two-PC lptcost+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lptcost+split (135 ms), load 780 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.4    2291.4    2292.2      1.01       254249      0 OK
+global        19.1    2366.8    2380.5      1.03       254249      0 OK
+perpart      401.5    1806.7    2205.4      1.03       254249    938 OK
+cape          47.3    1864.1    1907.3      1.05       254249    590 OK
+capeH         42.5    1838.3    1878.3      1.04       254249    577 OK
+>>> [2] syn_h0_s1 two-PC lpt+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lpt+split (0 ms), load 378 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.3     268.8     269.5      1.11        75330      0 OK
+global        19.6     241.5     261.7      1.07        75330      0 OK
+perpart      397.2     227.4     620.0      1.01        75330   1002 OK
+cape          34.2     229.6     262.6      1.00        75330      0 OK
+capeH         32.1     223.8     256.2      1.03        75330      0 OK
+>>> [2] syn_h0_s1 two-PC lptcost+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lptcost+split (131 ms), load 375 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.4     248.1     248.8      1.06        75330      0 OK
+global        19.9     239.9     252.9      1.06        75330      0 OK
+perpart      438.3     230.3     668.8      1.03        75330   1002 OK
+cape          28.8     222.1     248.4      1.01        75330      0 OK
+capeH         26.5     253.8     280.5      1.07        75330      0 OK
+>>> [2] wdc_x10 two-PC lpt+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lpt+split (0 ms), load 351 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.2     211.1     211.6      1.10      1659604      0 OK
+global        21.6     190.0     212.0      1.01      1659604      0 OK
+perpart      515.0     185.3     700.8      1.04      1659604    387 OK
+cape          33.3     184.7     218.3      1.00      1659604     42 OK
+capeH         38.0     195.7     234.4      1.03      1659604     31 OK
+>>> [2] wdc_x10 two-PC lptcost+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lptcost+split (156 ms), load 358 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.2     293.0     293.5      1.31      1659604      0 OK
+global        23.5     220.7     244.6      1.08      1659604      0 OK
+perpart      542.1     219.5     721.0      1.10      1659604    380 OK
+cape          35.6     213.4     249.4      1.13      1659604     41 OK
+capeH         41.5     199.6     241.4      1.03      1659604     30 OK
+>>> [3] syn_h1_s1 two-PC lpt+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lpt+split (0 ms), load 392 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.3     436.7     438.6      1.20       100993      0 OK
+global        18.8     412.1     431.3      1.14       100993      0 OK
+perpart      447.0     354.7     768.4      1.11       100993   1001 OK
+cape          38.1     373.8     412.2      1.17       100993    120 OK
+capeH         36.1     348.5     384.9      1.14       100993    120 OK
+>>> [3] syn_h1_s1 two-PC lptcost+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lptcost+split (132 ms), load 395 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.3     435.6     436.4      1.19       100993      0 OK
+global        22.4     416.4     439.2      1.18       100993      0 OK
+perpart      426.7     361.9     788.9      1.08       100993   1000 OK
+cape          37.7     358.0     396.7      1.13       100993    118 OK
+capeH         30.2     327.7     358.2      1.09       100993    118 OK
+>>> [3] scale_m16000_h1_s1 two-PC lpt+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lpt+split (0 ms), load 785 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.4    2508.3    2509.0      1.09       254249      0 OK
+global        18.4    2366.4    2381.6      1.04       254249      0 OK
+perpart      392.2    1969.7    2362.1      1.09       254249    935 OK
+cape          51.3    1973.8    2014.5      1.09       254249    581 OK
+capeH         44.9    2101.0    2146.1      1.10       254249    508 OK
+>>> [3] scale_m16000_h1_s1 two-PC lptcost+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lptcost+split (135 ms), load 768 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.3    2381.2    2381.8      1.03       254249      0 OK
+global        17.7    2412.6    2426.5      1.07       254249      0 OK
+perpart      435.2    1889.1    2324.6      1.06       254249    936 OK
+cape          52.8    1870.1    1910.3      1.05       254249    590 OK
+capeH         43.1    1856.5    1896.5      1.05       254249    581 OK
+>>> [3] syn_h0_s1 two-PC lpt+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lpt+split (0 ms), load 378 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.4     242.4     243.2      1.07        75330      0 OK
+global        19.1     232.1     251.8      1.05        75330      0 OK
+perpart      402.4     231.4     622.8      1.04        75330   1002 OK
+cape          30.9     219.8     251.1      1.02        75330      0 OK
+capeH         32.0     216.8     249.0      1.01        75330      0 OK
+>>> [3] syn_h0_s1 two-PC lptcost+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lptcost+split (133 ms), load 386 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.4     261.7     262.5      1.01        75330      0 OK
+global        20.2     230.3     245.4      1.01        75330      0 OK
+perpart      400.7     239.7     640.6      1.06        75330   1002 OK
+cape          41.1     239.9     264.6      1.05        75330      0 OK
+capeH         24.8     233.5     258.6      1.05        75330      0 OK
+>>> [3] wdc_x10 two-PC lpt+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lpt+split (0 ms), load 348 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.2     210.8     211.3      1.10      1659604      0 OK
+global        20.7     190.9     212.1      1.00      1659604      0 OK
+perpart      525.8     197.1     723.1      1.01      1659604    387 OK
+cape          38.2     204.6     232.2      1.05      1659604     42 OK
+capeH         34.4     223.2     254.7      1.09      1659604     31 OK
+>>> [3] wdc_x10 two-PC lptcost+split profiled
+rank  host                 threads  weight (share)
+   0  Fazi                      20     115.0 (53.5%)
+   1  DESKTOP-PJKJHSJ           12     100.0 (46.5%)
+ranks=2 threads/rank=20,12 weights=115,100 assign=lptcost+split (156 ms), load 351 ms, bench 0.0 ms
+strategy  plan_max  exec_max   wall_ms     imbal   candidates  local hash
+fixed          0.2     211.7     212.2      1.11      1659604      0 OK
+global        22.6     199.5     222.4      1.07      1659604      0 OK
+perpart      491.0     201.0     692.5      1.11      1659604    382 OK
+cape          30.7     200.4     231.5      1.09      1659604     36 OK
+capeH         36.5     192.9     229.7      1.06      1659604     27 OK
+hash mismatches: 0  failed runs: 0  rows: 120

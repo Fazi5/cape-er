@@ -6,7 +6,7 @@
 # runs a 2-node hello test.  Asks for the partner's Ubuntu password once.
 set -e
 PIP=$1; PUSER=$2; [ -n "$PIP" ] && [ -n "$PUSER" ] || { echo "usage: bash 03_link_nodes.sh <partner_ip> <partner_user>"; exit 1; }
-MYIP=${MYIP:-$(ip -4 -o addr show scope global | awk '{print $4}' | cut -d/ -f1 | grep -v '^172\.' | head -1)}
+MYIP=${MYIP:-$(ip -4 route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++) if($i=="src"){print $(i+1); exit}}')}  # IP of the interface that reaches the network
 echo ">>> this PC: $MYIP   partner: $PIP   (set MYIP=... before the command if this IP is wrong)"
 SRC=/mnt/c/programs/PDC/cape-er; D=/opt/cape-er
 mkdir -p ~/.ssh && chmod 700 ~/.ssh; [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519
@@ -16,7 +16,7 @@ echo ">>> copying SSH key to partner (enter the PARTNER's Ubuntu password once)"
 ssh-copy-id -p 2222 "$PUSER@$PIP"
 cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys
 ssh "$PIP" true && echo ">>> SSH to partner works"
-[ "$(ssh $PIP mpirun --version | head -1)" == "$(mpirun --version | head -1)" ] || { echo "!!! Open MPI versions differ:"; mpirun --version | head -1; ssh $PIP mpirun --version | head -1; exit 1; }
+[ "$(ssh $PIP mpirun --version 2>&1 | grep -o 'Open MPI) [0-9.]*')" == "$(mpirun --version 2>&1 | grep -o 'Open MPI) [0-9.]*')" ] || { echo "!!! Open MPI versions differ:"; mpirun --version 2>&1 | grep "Open MPI"; ssh $PIP mpirun --version 2>&1 | grep "Open MPI"; exit 1; }
 echo ">>> syncing code and data"
 mkdir -p $D/data $D/results
 cp -r $SRC/src $SRC/gen $SRC/multinode $D/

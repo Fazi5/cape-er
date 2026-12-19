@@ -1,0 +1,29 @@
+== CAPE-ER E14 manifest 20261219_162435
+laptop 192.168.100.130 Fazi threads=20 | partner 192.168.100.128 DESKTOP-PJKJHSJ threads=12
+Model name:                              13th Gen Intel(R) Core(TM) i7-13650HX
+Model name:                              AMD Ryzen 5 5600X 6-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           0          13
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           0           7
+Open MPI 5.0.10-1 | partner 5.0.10-1
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+build: mpicxx -O3 -march=native -fopenmp -std=c++17 (built separately on each PC)
+-- source md5 (laptop | partner)
+65291485594ece5306a2e1c11c790cd0  src/cape.cpp
+378d5208648afd4c6c8fe54c5e4c01ba  src/cape_mpi.cpp
+65291485594ece5306a2e1c11c790cd0  src/cape.cpp
+378d5208648afd4c6c8fe54c5e4c01ba  src/cape_mpi.cpp
+-- data md5 (laptop | partner)
+2a27df0c94e74a46d9ef5b81f6768782  data/syn_h1_s1.tsv
+fdf0a7ffdaa94e3eb62ae2e7ea8762cc  data/scale_m16000_h1_s1.tsv
+6efa83f89fc3b907b9ca5260eb443457  data/syn_h0_s1.tsv
+d2b949e84317882ca8c74d0a7bd49276  data/wdc_x10.tsv
+fdf0a7ffdaa94e3eb62ae2e7ea8762cc  data/scale_m16000_h1_s1.tsv
+6efa83f89fc3b907b9ca5260eb443457  data/syn_h0_s1.tsv
+2a27df0c94e74a46d9ef5b81f6768782  data/syn_h1_s1.tsv
+d2b949e84317882ca8c74d0a7bd49276  data/wdc_x10.tsv
+-- network
+20 packets transmitted, 0 received, 100% packet loss, time 19438ms
+
+strategies=fixed,global,perpart,cape,capeH rules=3,4,5;0,1,4;2,5,6 seed=1 (fixed data; repeats rerun identical inputs)
