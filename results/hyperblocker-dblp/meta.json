@@ -1,0 +1,20 @@
+{
+  "gpu_start": "NVIDIA GeForce RTX 4070, 621.47, 6 %, 645 MHz, 33.70, 30.42 W",
+  "system": "Linux DESKTOP-PJKJHSJ 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux",
+  "source": "8f50c31e0a5b796624b9c709e623e503c8aee968",
+  "threads": 6,
+  "compiler": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Tue_Jun_09_02:43:40_PM_PDT_2026\nCuda compilation tools, release 13.3, V13.3.73\nBuild cuda_13.3.r13.3/compiler.38244171_0",
+  "files": {
+    "upstream/bin/run_hyperblocker_exec": "c1f7af66b6ca95a7d6bd47eb4b6a3903189a14853f5cd062f338f3128ada05c7",
+    "upstream/data/dblp-acm/rules/0.yaml": "ae4e452a8379ec6f15f6aea4b1976dbf7e6e5757da99ba3e9398dddebc7503d5",
+    "dblp-study/hb-study": "a2e58d4471ef883b49ea08613f439dd45f1c5711ce450b4abe8f198b7fdb3835",
+    "dblp-study/benchmark.py": "6a46f4e63cfe145c48247debd7aa212da6cee7396766a67a3ded39588f39edab",
+    "dblp-study/build.py": "f9967648a5c59f891964ab58ea3a072931079c490af7eb4dff67c45333f7d818",
+    "dblp-study/prepare.py": "94b0f11d9892d6707dd3d9002c40fea76ae156ecdfbc8b6626af6d081da67233",
+    "dblp-study/study.cuh": "41b98187ac799deaf416bbddc3d3fe9cc1239c7494c1043f9baa4d7b0011d80a",
+    "dblp-study/overlay.diff": "790b851c5bd1d86a763551401d46d25547bc17cdf086fa4bc4eff6ebaa280635",
+    "dblp-study/data.sha256": "88bd9f60aa3d429921d99ad58679260860866d784990e9d2a158591ac58e98bc"
+  },
+  "gpu_end": "NVIDIA GeForce RTX 4070, 621.47, 78 %, 2835 MHz, 40.90, 49.82 W",
+  "complete": true
+}

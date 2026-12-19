@@ -1,0 +1,23 @@
+== CAPE-ER reproduction manifest 20261219_171549 on DESKTOP-PJKJHSJ
+Model name:                              AMD Ryzen 5 5600X 6-Core Processor
+threads=12
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           0           7
+NVIDIA GeForce RTX 4070, 621.47, 12282 MiB
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Build cuda_13.3.r13.3/compiler.38244171_0
+GPU build: 1
+repo commit: 4b374a31b588e084e0db28097da96b63a45f1755
+d930a11443108c3c379bf8aeaed6f36e  src/cape.cpp
+0e28f106f3e52e32a55eafceb78dde33  src/cape_gpu.cu
+378d5208648afd4c6c8fe54c5e4c01ba  src/cape_mpi.cpp
+36919b8cab65de417cc0d3fea38a5949  data/syn_h0.5_s1.tsv
+979ba73d1196eaedfa50813bd798c5c0  data/syn_h0.5_s2.tsv
+bf356c457169eb5dde9a3703b008bbf6  data/syn_h0.5_s3.tsv
+6efa83f89fc3b907b9ca5260eb443457  data/syn_h0_s1.tsv
+f5670693b8ddf6e4664341f94ea6fe9a  data/syn_h0_s2.tsv
+f5c4f096814a6ca5afb33e71cb0c5a5b  data/syn_h0_s3.tsv
+2a27df0c94e74a46d9ef5b81f6768782  data/syn_h1_s1.tsv
+5956e912e821651f6a4dfc42f7ff6ec7  data/syn_h1_s2.tsv
+ff4673359f275709682dd52ba8159248  data/syn_h1_s3.tsv
+flags: -O3 -march=native -fopenmp -std=c++17; repeats=5; strategy order randomised per run

@@ -1,0 +1,1955 @@
+== R0: reference check (original run: 100993 candidates, hash 9c84af82bd85da80)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.2      856.3      856.5      243981982       100993      0  1.000  OK
+R0 PASS: identical to the original laptop
+== R1: heterogeneity x workloads x 3 data seeds x 5 repeats
+>>> R1 rep=1 W1 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 301 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          89.9      553.1      643.0      154014299        74601      6  0.990  OK
+perpart      1186.7      554.8     1741.5      154012049        74601    798  0.990  OK
+capeH          32.9      588.1      621.0      154011146        74601      0  0.990  OK
+global         17.7      550.1      567.9      154011146        74601      0  0.990  OK
+size          287.1      559.8      846.9      154011146        74601      0  0.990  OK
+cape           35.0      549.3      584.3      154011146        74601      0  0.990  OK
+fixed           0.3     1640.5     1640.8      292921377        74601      0  0.990  OK
+>>> R1 rep=1 W1 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 310 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          94.8      556.4      651.2      153984403        75281      4  0.990  OK
+size          284.0      562.1      846.1      153982331        75281      0  0.990  OK
+capeH          32.1      545.6      577.7      153982331        75281      0  0.990  OK
+perpart      1190.7      548.6     1739.3      153986233        75281    770  0.990  OK
+cape           36.0      552.0      588.0      153982331        75281      0  0.990  OK
+fixed           0.3     1693.6     1693.9      292900859        75281      0  0.990  OK
+global         19.3      641.8      661.1      153982331        75281      0  0.990  OK
+>>> R1 rep=1 W1 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 315 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          92.9      556.1      649.0      154189697        75099      1  0.990  OK
+size          317.1      552.6      869.7      154189249        75099      0  0.990  OK
+capeH          34.3      563.0      597.3      154189249        75099      0  0.990  OK
+perpart      1196.0      622.3     1818.3      154186073        75099    747  0.990  OK
+global         18.7      645.9      664.6      154189249        75099      0  0.990  OK
+fixed           0.3     1641.6     1641.9      292937728        75099      0  0.990  OK
+cape           38.0      556.4      594.4      154189249        75099      0  0.990  OK
+>>> R1 rep=1 W1 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 313 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           39.7      617.0      656.8      157682530        90442     14  0.991  OK
+size          301.0      632.0      933.0      157669753        90442     14  0.991  OK
+pilot          92.0      611.8      703.8      157668520        90442    115  0.991  OK
+fixed           0.3     2298.6     2298.9      295846198        90442      0  0.991  OK
+capeH          41.8      703.7      745.6      157682670        90442     14  0.991  OK
+perpart      1279.7      615.3     1895.0      157280172        90442    791  0.991  OK
+global         17.4      641.4      658.8      157564734        90442      0  0.991  OK
+>>> R1 rep=1 W1 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 311 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          42.3      696.9      739.1      158162974        97668     19  0.991  OK
+pilot         111.7      721.5      833.2      158379173        97668    116  0.991  OK
+perpart      1265.3      696.1     1961.4      157392645        97668    829  0.991  OK
+size          318.6      659.3      977.8      158557357        97668     19  0.991  OK
+fixed           0.3     2399.4     2399.7      296183978        97668      0  0.991  OK
+global         17.3      751.8      769.1      158413880        97668      0  0.991  OK
+cape           42.2      757.7      799.9      158449275        97668     19  0.991  OK
+>>> R1 rep=1 W1 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 356 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           38.2      654.8      692.9      155781518       181001     23  0.991  OK
+fixed           0.4     3126.6     3127.0      296889244       181001      0  0.991  OK
+perpart      1281.8      661.2     1943.1      155614786       181001    302  0.991  OK
+pilot         101.7      701.2      803.0      155770842       181001    116  0.991  OK
+size          337.2      678.9     1016.1      155854622       181001     23  0.991  OK
+global         18.7      659.4      678.1      155812244       181001      0  0.991  OK
+capeH          35.2      648.0      683.2      155809101       181001     22  0.991  OK
+>>> R1 rep=1 W1 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 333 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           47.6      754.4      802.0      172704361       145177     68  0.993  OK
+global         18.5      928.4      946.9      177805347       145177      0  0.993  OK
+size          384.7      799.6     1184.3      178518121       145177    106  0.993  OK
+pilot          94.8      755.6      850.4      173398542       145177    553  0.993  OK
+capeH          41.4      762.5      803.9      172638944       145177     68  0.993  OK
+perpart      1241.2      751.1     1992.4      181612280       145177    946  0.993  OK
+fixed           0.3     2763.6     2763.9      305533610       145177      0  0.993  OK
+>>> R1 rep=1 W1 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 335 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           57.5     1290.3     1347.8      221896728       120372     81  0.992  OK
+size          514.1     1298.9     1813.1      246844415       120372    159  0.992  OK
+capeH          51.5     1301.6     1353.1      246177710       120372     77  0.992  OK
+perpart      1296.4     1302.0     2598.3      249484306       120372    949  0.992  OK
+pilot          98.9     1276.9     1375.8      222491065       120372    571  0.992  OK
+fixed           0.4     4760.8     4761.2      339092740       120372      0  0.992  OK
+global         19.0     1566.0     1585.0      243105026       120372      0  0.992  OK
+>>> R1 rep=1 W1 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 375 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart      1417.6     1382.6     2800.2      243126597       102191    997  0.992  OK
+size          551.3     1249.3     1800.6      243454552       102191    220  0.992  OK
+global         19.0     1386.4     1405.4      238808505       102191      0  0.992  OK
+pilot         102.1     1411.6     1513.7      241705055       102191    663  0.992  OK
+capeH          65.9     1258.6     1324.5      241227307       102191     84  0.992  OK
+cape           58.6     1262.1     1320.7      241639130       102191     87  0.992  OK
+fixed           0.3     2821.2     2821.6      332069070       102191      0  0.992  OK
+>>> R1 rep=1 W2 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 324 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           53.7      579.3      633.0      225234844        75330      0  1.000  OK
+size          278.4      590.3      868.7      225234844        75330      0  1.000  OK
+pilot          93.5      610.9      704.4      225314528        75330    400  1.000  OK
+global         17.3      625.3      642.6      225234844        75330      0  1.000  OK
+fixed           0.8      591.7      592.5      225234844        75330      0  1.000  OK
+perpart      1109.4      670.2     1779.6      236387133        75330   1000  1.000  OK
+capeH          51.9      666.9      718.7      225234844        75330      0  1.000  OK
+>>> R1 rep=1 W2 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 330 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          33.6      564.1      597.7      225223708        76031      0  1.000  OK
+fixed           0.3      583.1      583.3      225223708        76031      0  1.000  OK
+cape           30.2      557.0      587.2      225223708        76031      0  1.000  OK
+global         15.9      566.5      582.4      225223708        76031      0  1.000  OK
+perpart       997.9      551.2     1549.1      225204562        76031    995  1.000  OK
+pilot          78.3      581.3      659.6      225221410        76031    266  1.000  OK
+size          281.6      568.2      849.8      225223708        76031      0  1.000  OK
+>>> R1 rep=1 W2 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 319 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          32.8      584.7      617.5      225362586        75837      0  1.000  OK
+global         17.2      643.0      660.2      225362586        75837      0  1.000  OK
+cape           34.9      559.6      594.5      225362586        75837      0  1.000  OK
+pilot          80.6      563.9      644.5      225365613        75837    291  1.000  OK
+perpart      1069.3      597.3     1666.5      225344335        75837    996  1.000  OK
+size          258.7      602.8      861.5      225362586        75837      0  1.000  OK
+fixed           0.6      604.2      604.8      225362586        75837      0  1.000  OK
+>>> R1 rep=1 W2 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 327 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         14.3      765.6      779.9      240195038        95773      0  1.000  OK
+pilot          81.9      665.0      746.9      217936398        95773    448  1.000  OK
+perpart      1034.5      732.2     1766.7      227708838        95773   1000  1.000  OK
+fixed           0.3      865.3      865.6      240195038        95773      0  1.000  OK
+capeH          47.5      768.2      815.7      217533380        95773     54  1.000  OK
+cape           49.1      780.8      829.8      218273199        95773     54  1.000  OK
+size          404.8      819.9     1224.7      218263703        95773     54  1.000  OK
+>>> R1 rep=1 W2 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 327 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          331.9      930.5     1262.4      204855853        95135     61  1.000  OK
+perpart      1097.6      777.9     1875.5      204457784        95135    996  1.000  OK
+pilot          72.9      766.7      839.6      204125184        95135    453  1.000  OK
+global         14.9      834.8      849.7      264419194        95135      0  1.000  OK
+capeH          32.6      788.3      820.9      204543686        95135     61  1.000  OK
+cape           34.6      867.8      902.5      204490581        95135     61  1.000  OK
+fixed           0.3      846.8      847.1      264419194        95135      0  1.000  OK
+>>> R1 rep=1 W2 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 313 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           48.3      848.6      896.9      221810657       113260     62  1.000  OK
+capeH          50.7      836.5      887.2      221798057       113260     61  1.000  OK
+pilot          85.7      921.9     1007.6      221448095       113260    503  1.000  OK
+size          343.3      835.9     1179.2      221700034       113260     62  1.000  OK
+fixed           0.4      905.2      905.5      234297421       113260      0  1.000  OK
+global         17.6      870.1      887.7      234297421       113260      0  1.000  OK
+perpart       949.8      776.2     1726.0      231625292       113260   1000  1.000  OK
+>>> R1 rep=1 W2 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 326 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.2      888.1      888.3      243981982       100993      0  1.000  OK
+cape           39.4      763.8      803.3      215523664       100993    118  1.000  OK
+capeH          34.0      723.8      757.8      215143124       100993    118  1.000  OK
+perpart       966.6      814.1     1780.7      220398674       100993    999  1.000  OK
+global         14.9      790.4      805.3      243981982       100993      0  1.000  OK
+pilot          72.2      869.0      941.2      214810524       100993    607  1.000  OK
+size          315.2      804.7     1119.9      221150962       100993    118  1.000  OK
+>>> R1 rep=1 W2 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 318 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           35.3     1247.8     1283.0      213948147       137034    277  1.000  OK
+capeH          36.2     1459.1     1495.3      214027970       137034    277  1.000  OK
+size          431.8     1375.7     1807.5      213096185       137034    277  1.000  OK
+global         19.2     1818.3     1837.5      242620272       137034      0  1.000  OK
+pilot          76.3     1139.8     1216.2      213474274       137034    815  1.000  OK
+perpart       997.5     1511.0     2508.5      212451078       137034    884  1.000  OK
+fixed           0.3     1538.9     1539.2      283790579       137034      0  1.000  OK
+>>> R1 rep=1 W2 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 334 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          73.0     1069.5     1142.5      228479300        87795    788  1.000  OK
+fixed           0.3     1423.2     1423.5      274118727        87795      0  1.000  OK
+global         15.0     1561.4     1576.4      244384614        87795      0  1.000  OK
+capeH          59.1     1095.5     1154.6      228993053        87795    241  1.000  OK
+perpart       912.5     1028.3     1940.8      227946902        87795    887  1.000  OK
+cape           34.3      995.8     1030.1      228985263        87795    242  1.000  OK
+size          288.8      990.5     1279.3      228984270        87795    242  1.000  OK
+>>> R1 rep=1 W3 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 304 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          74.8      250.7      325.5      238557326        73328      2  0.973  OK
+size          133.7      249.5      383.3      238557354        73328      0  0.973  OK
+global         15.4      249.9      265.3      238557354        73328      0  0.973  OK
+fixed           0.2     1470.5     1470.7      144503830        73328      0  0.973  OK
+perpart       906.1      255.8     1161.9      238551912        73328    723  0.973  OK
+capeH          22.6      248.0      270.5      238557354        73328      0  0.973  OK
+cape           23.3      251.4      274.7      238557354        73328      0  0.973  OK
+>>> R1 rep=1 W3 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 308 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          72.5      250.3      322.7      238720446        73970      3  0.972  OK
+fixed           0.2     1427.1     1427.4      144505333        73970      0  0.972  OK
+global         15.9      250.8      266.8      238720474        73970      0  0.972  OK
+cape           23.6      269.0      292.6      238720474        73970      0  0.972  OK
+capeH          22.9      259.1      282.0      238720474        73970      0  0.972  OK
+size          144.2      247.4      391.6      238720474        73970      0  0.972  OK
+perpart       922.0      249.5     1171.5      238714901        73970    708  0.972  OK
+>>> R1 rep=1 W3 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 312 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          73.0      278.6      351.5      240771911        73780      5  0.973  OK
+cape           24.5      273.0      297.5      240771941        73780      0  0.973  OK
+capeH          26.1      293.5      319.6      240771941        73780      0  0.973  OK
+perpart      1010.3      279.4     1289.7      240766178        73780    686  0.973  OK
+global         16.6      280.8      297.5      240771941        73780      0  0.973  OK
+fixed           0.3     1786.2     1786.6      144504914        73780      0  0.973  OK
+size          171.5      309.5      481.0      240771941        73780      0  0.973  OK
+>>> R1 rep=1 W3 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 371 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          226.9      376.3      603.2      245046277        73672     20  0.976  OK
+pilot          99.3      347.2      446.5      244966464        73672    137  0.976  OK
+fixed           0.2     1927.1     1927.4      145989275        73672      0  0.976  OK
+perpart      1361.4      458.7     1820.1      230115847        73672    511  0.976  OK
+capeH          51.1      468.9      520.0      245329077        73672      4  0.976  OK
+cape           52.2      449.6      501.7      245326518        73672      9  0.976  OK
+global         22.3      502.0      524.3      245387531        73672      0  0.976  OK
+>>> R1 rep=1 W3 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 352 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart      1023.0      348.4     1371.4      215000436        73757    820  0.975  OK
+global         15.1      353.3      368.4      255009710        73757      0  0.975  OK
+fixed           0.2     1517.5     1517.7      146223500        73757      0  0.975  OK
+size          186.4      452.7      639.1      216341683        73757     37  0.975  OK
+capeH          32.1      403.4      435.5      216532487        73757     26  0.975  OK
+cape           34.1      403.2      437.2      216370153        73757     34  0.975  OK
+pilot          78.8      342.1      420.9      215368886        73757    245  0.975  OK
+>>> R1 rep=1 W3 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 352 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          28.1      298.8      326.9      234508564        74789     23  0.977  OK
+size          160.5      301.2      461.7      233877059        74789     43  0.977  OK
+fixed           0.3     1625.3     1625.7      147979999        74789      0  0.977  OK
+perpart       938.4      283.1     1221.6      233146916        74789    823  0.977  OK
+cape           28.6      299.1      327.7      234477781        74789     32  0.977  OK
+global         17.4      313.3      330.7      242621036        74789      0  0.977  OK
+pilot          77.0      337.9      414.8      233368078        74789    263  0.977  OK
+>>> R1 rep=1 W3 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 331 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.4     1897.6     1898.0      147122005        74471      0  0.980  OK
+cape           37.1      492.7      529.8      226148220        74471     95  0.980  OK
+size          229.1      498.7      727.8      226417349        74471    111  0.980  OK
+perpart      1015.7      506.1     1521.8      223427237        74471    680  0.980  OK
+pilot          88.2      447.8      536.0      226394400        74471    513  0.980  OK
+global         15.4      460.2      475.6      252228501        74471      0  0.980  OK
+capeH          50.7      503.7      554.4      227741008        74471     72  0.980  OK
+>>> R1 rep=1 W3 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 361 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          83.9     1024.9     1108.8      266487590        74524    455  0.979  OK
+fixed           0.3     1892.6     1892.9      150520533        74524      0  0.979  OK
+perpart      1192.7     1093.7     2286.5      178931436        74524    901  0.979  OK
+capeH          47.0     1131.0     1178.0      267533399        74524     62  0.979  OK
+size          372.8     1025.7     1398.5      266091575        74524    122  0.979  OK
+global         18.9     1087.1     1106.0      285893250        74524      0  0.979  OK
+cape           42.7     1071.7     1114.5      267364995        74524     94  0.979  OK
+>>> R1 rep=1 W3 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 374 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          306.2     1094.0     1400.2      189288134        74610    152  0.978  OK
+capeH          54.4     1220.3     1274.7      202673570        74610     74  0.978  OK
+global         15.4      968.2      983.6      281767016        74610      0  0.978  OK
+pilot          85.2     1322.3     1407.5      193247974        74610    512  0.978  OK
+perpart      1211.2     1197.8     2409.0      187632933        74610    675  0.978  OK
+cape           37.7     1024.6     1062.3      188380123        74610    121  0.978  OK
+fixed           0.2     1958.1     1958.4      145745456        74610      0  0.978  OK
+>>> R1 rep=2 W1 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 308 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart      1181.9      566.1     1748.0      154014749        74601    785  0.990  OK
+pilot          89.6      552.7      642.3      154014299        74601      6  0.990  OK
+size          278.7      527.7      806.4      154011146        74601      0  0.990  OK
+cape           35.9      566.2      602.1      154011146        74601      0  0.990  OK
+global         21.4      599.0      620.3      154011146        74601      0  0.990  OK
+fixed           0.3     1843.3     1843.6      292921377        74601      0  0.990  OK
+capeH          35.2      703.7      738.9      154011146        74601      0  0.990  OK
+>>> R1 rep=2 W1 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 335 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           43.6      541.3      585.0      153978669        75281      0  0.990  OK
+size          308.2      545.1      853.3      154158495        75281     43  0.990  OK
+fixed           0.3     1554.1     1554.4      292900859        75281      0  0.990  OK
+perpart      1134.8      529.9     1664.7      157095060        75281    942  0.990  OK
+global         22.7      540.4      563.1      153978669        75281      0  0.990  OK
+pilot          93.4      537.6      631.0      154465455        75281    463  0.990  OK
+capeH          37.3      524.8      562.0      153978669        75281      0  0.990  OK
+>>> R1 rep=2 W1 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 299 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.5     1847.4     1847.9      292937728        75099      0  0.990  OK
+global         46.7      896.8      943.5      154189249        75099      0  0.990  OK
+perpart      1391.9      559.0     1950.9      154188860        75099    639  0.990  OK
+size          323.9      633.9      957.8      154189249        75099      0  0.990  OK
+cape           44.6      627.5      672.0      154189249        75099      0  0.990  OK
+pilot         103.3      597.4      700.6      154192220        75099      4  0.990  OK
+capeH          37.4      589.4      626.8      154189249        75099      0  0.990  OK
+>>> R1 rep=2 W1 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 324 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         14.9      683.3      698.2      157564734        90442      0  0.991  OK
+cape           41.0      596.1      637.1      157682530        90442     14  0.991  OK
+size          279.5      626.9      906.4      157669753        90442     14  0.991  OK
+perpart      1242.5      581.7     1824.2      157287370        90442    794  0.991  OK
+pilot          87.2      599.5      686.7      157668470        90442    116  0.991  OK
+capeH          42.6      626.7      669.4      157682670        90442     14  0.991  OK
+fixed           0.3     2156.7     2157.0      295846198        90442      0  0.991  OK
+>>> R1 rep=2 W1 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 310 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          95.9      602.0      697.9      158531110        97668    108  0.991  OK
+size          286.0      622.5      908.5      158558550        97668     21  0.991  OK
+perpart      1242.0      735.3     1977.3      157400945        97668    831  0.991  OK
+capeH          40.7      792.7      833.4      158428690        97668     21  0.991  OK
+cape           43.3      651.3      694.6      158540182        97668     21  0.991  OK
+global         18.9      626.3      645.2      158413880        97668      0  0.991  OK
+fixed           0.3     2224.0     2224.3      296183978        97668      0  0.991  OK
+>>> R1 rep=2 W1 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 312 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          92.2      635.9      728.1      155774454       181001    120  0.991  OK
+capeH          36.1      580.7      616.8      155808920       181001     21  0.991  OK
+fixed           0.3     2741.9     2742.2      296889244       181001      0  0.991  OK
+global         18.4      590.0      608.4      155812244       181001      0  0.991  OK
+size          275.7      574.8      850.5      155859134       181001     22  0.991  OK
+perpart      1114.8      578.4     1693.2      155647750       181001    329  0.991  OK
+cape           37.0      580.6      617.7      155786085       181001     22  0.991  OK
+>>> R1 rep=2 W1 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 311 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          90.5      685.0      775.5      173242148       145177    636  0.993  OK
+size          339.7      709.1     1048.8      178662295       145177    131  0.993  OK
+cape           48.3      712.8      761.1      173040554       145177     63  0.993  OK
+capeH          39.8      690.9      730.7      172670178       145177     63  0.993  OK
+perpart      1120.5      699.0     1819.5      178421634       145177    997  0.993  OK
+global         17.6      742.2      759.8      177805347       145177      0  0.993  OK
+fixed           0.2     2466.2     2466.4      305533610       145177      0  0.993  OK
+>>> R1 rep=2 W1 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 310 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          51.1     1208.8     1259.8      246232461       120372     77  0.992  OK
+pilot          88.7     1176.4     1265.1      246852190       120372    607  0.992  OK
+size          456.1     1205.6     1661.7      246787717       120372    220  0.992  OK
+cape           57.0     1187.9     1244.9      246681112       120372     82  0.992  OK
+global         17.9     1350.2     1368.1      243105026       120372      0  0.992  OK
+perpart      1128.9     1165.4     2294.3      246258575       120372   1000  0.992  OK
+fixed           0.3     4285.1     4285.3      339092740       120372      0  0.992  OK
+>>> R1 rep=2 W1 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 317 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.4     1214.6     1230.0      238808505       102191      0  0.992  OK
+capeH          45.5     1050.2     1095.7      240526567       102191     77  0.992  OK
+perpart      1130.1     1118.9     2249.0      245095272       102191    963  0.992  OK
+cape           51.8     1214.6     1266.3      241357995       102191     78  0.992  OK
+size          447.0     1086.9     1533.9      243797247       102191    184  0.992  OK
+fixed           0.4     2524.3     2524.7      332069070       102191      0  0.992  OK
+pilot          90.1     1058.5     1148.6      241952903       102191    630  0.992  OK
+>>> R1 rep=2 W2 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 311 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       906.9      511.6     1418.4      236307599        75330   1000  1.000  OK
+cape           42.8      505.0      547.8      225234844        75330      0  1.000  OK
+pilot          72.8      515.3      588.1      225294281        75330    341  1.000  OK
+global         14.9      506.7      521.6      225234844        75330      0  1.000  OK
+capeH          38.3      505.2      543.6      225234844        75330      0  1.000  OK
+size          233.9      505.0      738.9      225234844        75330      0  1.000  OK
+fixed           0.3      510.5      510.8      225234844        75330      0  1.000  OK
+>>> R1 rep=2 W2 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 305 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          75.1      529.3      604.3      225267886        76031    306  1.000  OK
+fixed           0.3      529.0      529.2      225223708        76031      0  1.000  OK
+size          241.9      504.0      745.9      225223708        76031      0  1.000  OK
+capeH          38.4      502.4      540.7      225223708        76031      0  1.000  OK
+global         15.8      599.8      615.6      225223708        76031      0  1.000  OK
+cape           41.2      640.8      682.0      225223708        76031      0  1.000  OK
+perpart       958.7      518.6     1477.2      236571988        76031   1000  1.000  OK
+>>> R1 rep=2 W2 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 308 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          240.9      511.4      752.4      225362586        75837      0  1.000  OK
+cape           29.3      512.0      541.3      225362586        75837      0  1.000  OK
+pilot          72.1      533.1      605.2      225361014        75837    295  1.000  OK
+perpart       920.4      505.3     1425.7      225342367        75837    996  1.000  OK
+fixed           0.2      505.5      505.8      225362586        75837      0  1.000  OK
+global         14.5      558.7      573.2      225362586        75837      0  1.000  OK
+capeH          30.5      668.5      698.9      225362586        75837      0  1.000  OK
+>>> R1 rep=2 W2 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 345 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          281.7      608.3      890.0      218081045        95773     56  1.000  OK
+global         15.1      653.2      668.3      240195038        95773      0  1.000  OK
+cape           33.5      610.8      644.3      218036537        95773     56  1.000  OK
+fixed           0.3      660.7      660.9      240195038        95773      0  1.000  OK
+pilot          71.2      619.7      690.9      217673312        95773    425  1.000  OK
+perpart       924.0      609.6     1533.6      217692243        95773    994  1.000  OK
+capeH          34.0      655.2      689.2      217285628        95773     56  1.000  OK
+>>> R1 rep=2 W2 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 313 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          74.0      721.9      795.9      204465087        95135    489  1.000  OK
+capeH          37.4      733.0      770.5      204807774        95135     63  1.000  OK
+cape           40.8      734.2      775.0      204741688        95135     63  1.000  OK
+size          307.0      741.1     1048.2      204937776        95135     63  1.000  OK
+fixed           0.3      840.7      841.1      264419194        95135      0  1.000  OK
+perpart       929.5      732.9     1662.4      212684199        95135   1000  1.000  OK
+global         16.2      840.0      856.2      264419194        95135      0  1.000  OK
+>>> R1 rep=2 W2 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 314 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           37.1      715.0      752.1      221800729       113260     58  1.000  OK
+perpart       912.3      705.0     1617.3      221326297       113260    995  1.000  OK
+size          264.9      733.2      998.1      221841951       113260     58  1.000  OK
+global         16.1      740.2      756.3      234297421       113260      0  1.000  OK
+pilot          72.8      712.3      785.0      221343975       113260    458  1.000  OK
+capeH          33.6      709.9      743.4      221743762       113260     58  1.000  OK
+fixed           0.3      833.2      833.4      234297421       113260      0  1.000  OK
+>>> R1 rep=2 W2 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 333 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          37.0      725.7      762.7      216070866       100993    116  1.000  OK
+size          270.7      750.6     1021.3      221169445       100993    116  1.000  OK
+pilot          73.4      722.4      795.8      214885083       100993    603  1.000  OK
+global         14.9      827.3      842.2      243981982       100993      0  1.000  OK
+fixed           0.2      795.4      795.6      243981982       100993      0  1.000  OK
+perpart       913.3      745.2     1658.5      220400808       100993    999  1.000  OK
+cape           39.4      843.0      882.5      215607971       100993    116  1.000  OK
+>>> R1 rep=2 W2 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 340 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          43.8     1157.6     1201.4      222735808       137034    277  1.000  OK
+pilot          75.2     1229.8     1305.0      222257544       137034    815  1.000  OK
+perpart       976.2     1138.2     2114.4      178247407       137034    943  1.000  OK
+size          334.6     1167.9     1502.5      222740102       137034    277  1.000  OK
+fixed           0.3     1447.9     1448.2      283790579       137034      0  1.000  OK
+global         18.0     1566.5     1584.5      252267824       137034      0  1.000  OK
+cape           36.8     1106.6     1143.4      222740508       137034    277  1.000  OK
+>>> R1 rep=2 W2 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 330 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.1     1368.6     1381.7      244384614        87795      0  1.000  OK
+pilot          73.6      993.7     1067.2      228470655        87795    788  1.000  OK
+perpart       920.0      994.6     1914.6      227230081        87795    899  1.000  OK
+fixed           0.2     1200.6     1200.8      274118727        87795      0  1.000  OK
+cape           35.2     1011.0     1046.3      228980002        87795    247  1.000  OK
+size          297.1     1001.0     1298.1      228979970        87795    247  1.000  OK
+capeH          34.9     1010.1     1045.0      228988294        87795    246  1.000  OK
+>>> R1 rep=2 W3 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 319 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       920.5      257.9     1178.4      238551912        73328    723  0.973  OK
+cape           23.0      255.7      278.6      238557354        73328      0  0.973  OK
+fixed           0.2     1444.1     1444.3      144503830        73328      0  0.973  OK
+capeH          22.6      254.9      277.4      238557354        73328      0  0.973  OK
+global         15.8      254.9      270.7      238557354        73328      0  0.973  OK
+pilot          72.3      253.3      325.6      238557326        73328      2  0.973  OK
+size          138.9      254.2      393.0      238557354        73328      0  0.973  OK
+>>> R1 rep=2 W3 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 296 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.9      260.9      273.8      238720474        73970      0  0.972  OK
+perpart       924.5      256.7     1181.2      238714917        73970    707  0.972  OK
+size          129.0      259.3      388.3      238720474        73970      0  0.972  OK
+fixed           0.2     1434.4     1434.6      144505333        73970      0  0.972  OK
+capeH          22.0      258.9      280.9      238720474        73970      0  0.972  OK
+cape           22.4      264.7      287.2      238720474        73970      0  0.972  OK
+pilot          73.4      256.6      330.0      238720451        73970      4  0.972  OK
+>>> R1 rep=2 W3 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 311 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           23.8      264.8      288.6      240771941        73780      0  0.973  OK
+global         15.3      268.3      283.7      240771941        73780      0  0.973  OK
+capeH          23.3      268.1      291.4      240771941        73780      0  0.973  OK
+fixed           0.2     1442.0     1442.2      144504914        73780      0  0.973  OK
+pilot          72.1      269.3      341.4      240771911        73780      5  0.973  OK
+perpart       918.3      273.3     1191.6      240766193        73780    685  0.973  OK
+size          134.1      270.4      404.5      240771941        73780      0  0.973  OK
+>>> R1 rep=2 W3 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 308 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.2     1461.4     1461.6      145989275        73672      0  0.976  OK
+capeH          28.1      300.3      328.4      231873295        73672     19  0.976  OK
+perpart       925.8      307.0     1232.8      231133232        73672    773  0.976  OK
+cape           32.3      302.9      335.3      231815182        73672     24  0.976  OK
+size          148.8      301.6      450.5      231779969        73672     28  0.976  OK
+global         15.4      310.5      325.9      245397678        73672      0  0.976  OK
+pilot          72.4      300.0      372.4      231392973        73672    204  0.976  OK
+>>> R1 rep=2 W3 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 309 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           27.3      345.3      372.6      216588163        73757     31  0.975  OK
+pilot          77.4      352.9      430.3      215958023        73757    208  0.975  OK
+fixed           0.3     1468.5     1468.8      146223500        73757      0  0.975  OK
+global         18.3      352.5      370.8      255009710        73757      0  0.975  OK
+size          167.2      343.4      510.6      216524031        73757     35  0.975  OK
+capeH          29.6      343.1      372.7      216748770        73757     24  0.975  OK
+perpart       993.0      344.8     1337.8      215821703        73757    820  0.975  OK
+>>> R1 rep=2 W3 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 313 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          26.5      303.4      329.9      234508564        74789     23  0.977  OK
+size          147.2      293.7      440.9      234464157        74789     34  0.977  OK
+cape           24.1      292.3      316.4      234499627        74789     30  0.977  OK
+pilot          73.9      297.8      371.7      233742772        74789    256  0.977  OK
+global         15.3      310.7      326.0      242621036        74789      0  0.977  OK
+fixed           0.2     1558.8     1559.0      147979999        74789      0  0.977  OK
+perpart       935.4      294.8     1230.2      233475946        74789    823  0.977  OK
+>>> R1 rep=2 W3 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 308 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.2     1584.3     1584.5      147122005        74471      0  0.980  OK
+global         14.9      462.2      477.1      252238279        74471      0  0.980  OK
+capeH          38.3      451.2      489.5      244505295        74471     43  0.980  OK
+perpart       927.8      443.1     1370.9      234006501        74471    901  0.980  OK
+cape           35.1      450.3      485.3      232934475        74471     64  0.980  OK
+size          184.6      453.6      638.3      243756785        74471     79  0.980  OK
+pilot          74.8      446.3      521.1      231473641        74471    460  0.980  OK
+>>> R1 rep=2 W3 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 312 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          295.2     1025.5     1320.7      243835671        74524    130  0.979  OK
+cape           34.5      959.9      994.3      244842347        74524    104  0.979  OK
+pilot          73.0      977.2     1050.2      201705484        74524    492  0.979  OK
+fixed           0.3     1666.7     1666.9      150520533        74524      0  0.979  OK
+global         15.9     1001.6     1017.5      285893250        74524      0  0.979  OK
+perpart       926.8      922.9     1849.7      210680616        74524    900  0.979  OK
+capeH          40.6      909.7      950.3      267403682        74524     61  0.979  OK
+>>> R1 rep=2 W3 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 324 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           40.5      886.2      926.8      267225204        74610    103  0.978  OK
+global         15.7     1029.4     1045.1      281767016        74610      0  0.978  OK
+pilot          85.9      919.0     1004.9      195492945        74610    487  0.978  OK
+capeH          39.9      875.7      915.7      271581377        74610     60  0.978  OK
+perpart       951.3      970.7     1921.9      188663478        74610    666  0.978  OK
+fixed           0.3     1747.0     1747.2      145745456        74610      0  0.978  OK
+size          244.2      878.6     1122.8      201453933        74610    134  0.978  OK
+>>> R1 rep=3 W1 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 299 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           37.0      512.0      549.0      154011146        74601      0  0.990  OK
+global         17.2      555.0      572.2      154011146        74601      0  0.990  OK
+size          296.6      547.8      844.4      154011146        74601      0  0.990  OK
+perpart      1115.8      512.0     1627.8      154007231        74601    802  0.990  OK
+fixed           0.3     1537.7     1538.0      292921377        74601      0  0.990  OK
+capeH          31.8      510.2      541.9      154011146        74601      0  0.990  OK
+pilot          87.3      515.1      602.4      154012012        74601      2  0.990  OK
+>>> R1 rep=3 W1 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 303 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          273.2      514.1      787.3      153982331        75281      0  0.990  OK
+capeH          31.7      514.7      546.4      153982331        75281      0  0.990  OK
+perpart      1131.6      516.6     1648.2      153987289        75281    759  0.990  OK
+pilot          91.9      520.4      612.3      153984403        75281      4  0.990  OK
+global         17.6      514.4      532.0      153982331        75281      0  0.990  OK
+fixed           0.3     1525.9     1526.2      292900859        75281      0  0.990  OK
+cape           34.9      521.8      556.6      153982331        75281      0  0.990  OK
+>>> R1 rep=3 W1 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 313 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         14.8      518.3      533.1      154189249        75099      0  0.990  OK
+pilot          85.8      513.3      599.1      154200188        75099     12  0.990  OK
+fixed           0.3     1535.3     1535.6      292937728        75099      0  0.990  OK
+perpart      1107.3      519.5     1626.8      154193780        75099    736  0.990  OK
+size          267.7      532.3      800.0      154189249        75099      0  0.990  OK
+cape           38.0      530.7      568.7      154189249        75099      0  0.990  OK
+capeH          31.4      518.0      549.4      154189249        75099      0  0.990  OK
+>>> R1 rep=3 W1 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 302 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          34.6      568.6      603.2      157682670        90442     14  0.991  OK
+fixed           0.3     2083.7     2084.0      295846198        90442      0  0.991  OK
+cape           37.2      563.0      600.2      157682530        90442     14  0.991  OK
+perpart      1125.7      570.2     1695.9      157287387        90442    796  0.991  OK
+pilot          88.5      570.1      658.7      157668508        90442    115  0.991  OK
+size          276.7      570.4      847.1      157669753        90442     14  0.991  OK
+global         18.9      573.6      592.4      157564734        90442      0  0.991  OK
+>>> R1 rep=3 W1 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 306 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           40.7      577.5      618.2      158540182        97668     21  0.991  OK
+capeH          36.3      613.7      650.0      158428690        97668     21  0.991  OK
+global         19.4      646.5      665.9      158413880        97668      0  0.991  OK
+perpart      1236.6      609.5     1846.1      157403606        97668    827  0.991  OK
+size          367.4      656.4     1023.8      158558550        97668     21  0.991  OK
+pilot         101.7      710.6      812.3      158532138        97668    110  0.991  OK
+fixed           0.6     2292.3     2292.9      296183978        97668      0  0.991  OK
+>>> R1 rep=3 W1 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 317 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          38.3      600.9      639.2      155871975       181001     22  0.991  OK
+fixed           0.3     2952.4     2952.7      296889244       181001      0  0.991  OK
+pilot          91.1      615.2      706.3      158127796       181001    525  0.991  OK
+size          277.4      582.9      860.3      156238852       181001     69  0.991  OK
+cape           44.6      587.1      631.7      155923120       181001     22  0.991  OK
+perpart      1134.1      633.7     1767.8      159890477       181001    949  0.991  OK
+global         17.7      583.2      600.9      155986264       181001      0  0.991  OK
+>>> R1 rep=3 W1 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 312 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.4      785.3      800.7      177720390       145177      0  0.993  OK
+fixed           0.3     2434.7     2435.0      305533610       145177      0  0.993  OK
+perpart      1119.9      672.9     1792.9      178451361       145177    545  0.993  OK
+size          318.2      690.0     1008.2      178631022       145177     63  0.993  OK
+cape           37.6      728.0      765.5      178491453       145177     63  0.993  OK
+capeH          36.9      683.2      720.1      173139748       145177     62  0.993  OK
+pilot          88.8      675.3      764.1      178458561       145177    245  0.993  OK
+>>> R1 rep=3 W1 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 317 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           54.4     1164.9     1219.4      246680562       120372     83  0.992  OK
+fixed           0.3     4193.8     4194.1      339092740       120372      0  0.992  OK
+size          450.0     1152.7     1602.7      246776278       120372    228  0.992  OK
+perpart      1118.7     1170.9     2289.6      246248558       120372   1000  0.992  OK
+pilot          93.0     1201.3     1294.3      246852560       120372    616  0.992  OK
+global         18.1     1578.8     1596.9      243105026       120372      0  0.992  OK
+capeH          53.3     1185.3     1238.5      246245537       120372     77  0.992  OK
+>>> R1 rep=3 W1 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 319 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          418.8     1051.1     1469.8      243348578       102191    210  0.992  OK
+global         18.4     1404.2     1422.5      238808505       102191      0  0.992  OK
+cape           48.2     1031.8     1079.9      241370084       102191     80  0.992  OK
+perpart      1107.3     1029.7     2137.0      243069197       102191    997  0.992  OK
+pilot          90.0     1029.3     1119.3      241455732       102191    658  0.992  OK
+capeH          44.9     1050.1     1095.0      240600888       102191     77  0.992  OK
+fixed           0.4     2627.9     2628.2      332069070       102191      0  0.992  OK
+>>> R1 rep=3 W2 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 313 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          214.6      516.5      731.0      225234844        75330      0  1.000  OK
+cape           31.2      494.9      526.1      225234844        75330      0  1.000  OK
+capeH          27.5      508.3      535.8      225234844        75330      0  1.000  OK
+fixed           0.3      495.7      496.0      225234844        75330      0  1.000  OK
+perpart       881.3      493.6     1374.9      225215067        75330    996  1.000  OK
+pilot          69.6      493.7      563.3      225232627        75330    317  1.000  OK
+global         14.9      496.2      511.1      225234844        75330      0  1.000  OK
+>>> R1 rep=3 W2 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 300 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           38.8      495.0      533.8      225223708        76031      0  1.000  OK
+pilot          70.6      495.1      565.6      225279587        76031    343  1.000  OK
+perpart       892.5      508.8     1401.3      236585445        76031   1000  1.000  OK
+size          227.4      495.0      722.4      225223708        76031      0  1.000  OK
+capeH          37.6      501.8      539.3      225223708        76031      0  1.000  OK
+global         15.2      507.0      522.2      225223708        76031      0  1.000  OK
+fixed           0.2      497.1      497.4      225223708        76031      0  1.000  OK
+>>> R1 rep=3 W2 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 298 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       885.6      495.4     1381.0      225342317        75837    996  1.000  OK
+global         14.5      496.4      510.9      225362586        75837      0  1.000  OK
+capeH          27.9      496.0      523.8      225362586        75837      0  1.000  OK
+fixed           0.3      502.1      502.4      225362586        75837      0  1.000  OK
+cape           30.0      494.0      524.0      225362586        75837      0  1.000  OK
+size          210.6      501.6      712.2      225362586        75837      0  1.000  OK
+pilot          70.4      499.1      569.5      225360469        75837    299  1.000  OK
+>>> R1 rep=3 W2 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 307 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          274.7      601.1      875.8      218242262        95773     56  1.000  OK
+global         15.1      640.4      655.5      240195038        95773      0  1.000  OK
+fixed           0.2      642.0      642.2      240195038        95773      0  1.000  OK
+cape           41.5      598.0      639.4      218251758        95773     56  1.000  OK
+perpart       898.7      602.5     1501.2      227713423        95773   1000  1.000  OK
+capeH          41.2      601.5      642.7      217511939        95773     56  1.000  OK
+pilot          72.7      595.1      667.8      217937202        95773    449  1.000  OK
+>>> R1 rep=3 W2 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 309 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       910.7      711.3     1621.9      204457807        95135    996  1.000  OK
+pilot          71.4      719.4      790.8      204460282        95135    456  1.000  OK
+cape           32.1      715.1      747.2      204825039        95135     61  1.000  OK
+global         15.2      836.0      851.2      264419194        95135      0  1.000  OK
+fixed           0.3      825.4      825.6      264419194        95135      0  1.000  OK
+capeH          32.6      715.4      748.0      204544279        95135     61  1.000  OK
+size          288.0      716.9     1005.0      204855853        95135     61  1.000  OK
+>>> R1 rep=3 W2 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 304 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       905.4      687.8     1593.2      221326259       113260    995  1.000  OK
+global         15.4      800.1      815.5      234297421       113260      0  1.000  OK
+fixed           0.3      902.7      903.0      234297421       113260      0  1.000  OK
+size          276.7      890.1     1166.8      221861854       113260     55  1.000  OK
+cape           37.9      794.6      832.6      221824758       113260     55  1.000  OK
+pilot          77.2      746.5      823.8      221344023       113260    470  1.000  OK
+capeH          34.9      805.9      840.7      221771729       113260     55  1.000  OK
+>>> R1 rep=3 W2 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 393 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           58.9     1189.4     1248.3      217040009       100993    123  1.000  OK
+capeH          79.5      860.2      939.7      216967674       100993    123  1.000  OK
+fixed           0.3      799.1      799.4      243981982       100993      0  1.000  OK
+global         17.9      790.6      808.5      243981982       100993      0  1.000  OK
+perpart       960.0      804.9     1765.0      230653229       100993   1000  1.000  OK
+pilot          74.5      827.9      902.3      216425461       100993    619  1.000  OK
+size          307.4      717.9     1025.3      222701618       100993    123  1.000  OK
+>>> R1 rep=3 W2 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 386 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           37.0     1232.7     1269.7      222727438       137034    277  1.000  OK
+pilot         108.5     1381.4     1489.9      222243775       137034    815  1.000  OK
+fixed           0.3     1311.2     1311.5      283790579       137034      0  1.000  OK
+capeH          36.5     1089.1     1125.5      222724948       137034    277  1.000  OK
+global         15.0     1554.5     1569.5      252267824       137034      0  1.000  OK
+perpart      1020.0     1443.8     2463.9      211069625       137034    897  1.000  OK
+size          374.3     1257.7     1632.0      222727032       137034    277  1.000  OK
+>>> R1 rep=3 W2 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 432 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       950.0     1142.5     2092.5      227887329        87795    893  1.000  OK
+cape           37.8     1055.8     1093.6      228859576        87795    199  1.000  OK
+size          296.0      988.9     1285.0      228944056        87795    228  1.000  OK
+global         15.1     1363.9     1379.1      244384614        87795      0  1.000  OK
+fixed           0.2     1356.3     1356.5      274118727        87795      0  1.000  OK
+pilot          79.2     1221.4     1300.6      228367281        87795    714  1.000  OK
+capeH          40.4     1379.2     1419.6      228817292        87795    172  1.000  OK
+>>> R1 rep=3 W3 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 411 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           30.8      268.7      299.5      238557354        73328      0  0.973  OK
+perpart      1032.1      287.5     1319.6      238551860        73328    724  0.973  OK
+pilot          75.5      267.3      342.8      238557675        73328      3  0.973  OK
+global         15.9      274.1      290.0      238557354        73328      0  0.973  OK
+size          192.6      317.3      509.8      238557354        73328      0  0.973  OK
+capeH          25.1      311.8      336.8      238557354        73328      0  0.973  OK
+fixed           0.3     1646.5     1646.8      144503830        73328      0  0.973  OK
+>>> R1 rep=3 W3 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 341 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          154.5      283.8      438.3      238720474        73970      0  0.972  OK
+cape           28.1      353.3      381.3      238720474        73970      0  0.972  OK
+global         18.4      303.8      322.2      238720474        73970      0  0.972  OK
+fixed           0.2     1635.6     1635.7      144505333        73970      0  0.972  OK
+capeH          31.4      292.8      324.2      238720474        73970      0  0.972  OK
+pilot          73.9      268.8      342.6      238720434        73970      4  0.972  OK
+perpart       956.4      268.2     1224.6      238714863        73970    711  0.972  OK
+>>> R1 rep=3 W3 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 350 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.2      296.9      310.1      240771941        73780      0  0.973  OK
+capeH          23.3      270.6      294.0      240771941        73780      0  0.973  OK
+cape           23.9      272.9      296.8      240771941        73780      0  0.973  OK
+perpart       941.4      302.4     1243.9      240766193        73780    685  0.973  OK
+pilot          80.3      300.9      381.1      240771911        73780      5  0.973  OK
+size          238.6      315.6      554.2      240771941        73780      0  0.973  OK
+fixed           0.3     1580.3     1580.5      144504914        73780      0  0.973  OK
+>>> R1 rep=3 W3 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 373 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          148.1      297.3      445.3      231757000        73672     30  0.976  OK
+cape           28.0      294.8      322.7      231814718        73672     25  0.976  OK
+capeH          29.8      297.5      327.3      231873295        73672     19  0.976  OK
+global         17.1      299.7      316.8      245397678        73672      0  0.976  OK
+pilot          73.3      298.3      371.6      231367876        73672    216  0.976  OK
+fixed           0.3     1475.1     1475.5      145989275        73672      0  0.976  OK
+perpart       930.4      301.9     1232.3      231108930        73672    773  0.976  OK
+>>> R1 rep=3 W3 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 350 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          32.1      346.0      378.1      216714548        73757     25  0.975  OK
+perpart       948.9      345.8     1294.7      215668450        73757    820  0.975  OK
+pilot          74.1      342.7      416.8      215918986        73757    220  0.975  OK
+fixed           0.3     1470.2     1470.4      146223500        73757      0  0.975  OK
+global         15.7      353.2      368.9      255009710        73757      0  0.975  OK
+cape           26.3      357.4      383.6      216588163        73757     31  0.975  OK
+size          176.2      385.3      561.5      216524031        73757     35  0.975  OK
+>>> R1 rep=3 W3 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 354 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          25.9      295.7      321.6      234723592        74789     22  0.977  OK
+fixed           0.3     1730.3     1730.6      147979999        74789      0  0.977  OK
+global         18.3      313.9      332.3      242621036        74789      0  0.977  OK
+size          145.4      294.1      439.6      234492722        74789     32  0.977  OK
+pilot          73.8      290.3      364.1      233908221        74789    226  0.977  OK
+perpart       949.6      295.2     1244.8      233814743        74789    823  0.977  OK
+cape           24.1      297.5      321.6      234500071        74789     29  0.977  OK
+>>> R1 rep=3 W3 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 357 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           36.9      444.1      481.1      232935138        74471     63  0.980  OK
+global         15.2      449.7      465.0      252238279        74471      0  0.980  OK
+size          186.1      444.0      630.1      243756785        74471     79  0.980  OK
+fixed           0.3     1788.3     1788.6      147122005        74471      0  0.980  OK
+perpart      1073.0      477.3     1550.3      234006501        74471    901  0.980  OK
+pilot          75.1      452.1      527.2      231470228        74471    462  0.980  OK
+capeH          40.9      495.5      536.4      244505295        74471     43  0.980  OK
+>>> R1 rep=3 W3 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 320 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          299.4     1112.8     1412.1      266976246        74524    130  0.979  OK
+perpart      1127.2     1047.3     2174.4      222324817        74524    668  0.979  OK
+global         15.4     1064.2     1079.6      285883896        74524      0  0.979  OK
+fixed           0.3     1888.3     1888.5      150520533        74524      0  0.979  OK
+pilot          77.5     1063.5     1141.0      201827586        74524    464  0.979  OK
+capeH          43.2     1006.4     1049.6      267519287        74524     59  0.979  OK
+cape           42.0      980.3     1022.3      267250100        74524     95  0.979  OK
+>>> R1 rep=3 W3 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 320 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          279.5     1031.9     1311.4      271118175        74610    108  0.978  OK
+perpart      1101.0      946.6     2047.6      268296493        74610    666  0.978  OK
+capeH          44.2     1006.3     1050.6      271698152        74610     56  0.978  OK
+cape           42.3      952.8      995.1      271191543        74610     88  0.978  OK
+pilot          80.2      954.6     1034.8      270429618        74610    374  0.978  OK
+global         17.3     1094.1     1111.4      281767016        74610      0  0.978  OK
+fixed           0.2     2207.2     2207.5      145745456        74610      0  0.978  OK
+>>> R1 rep=4 W1 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 345 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.9      679.9      695.8      154011146        74601      0  0.990  OK
+fixed           0.4     1903.6     1904.0      292921377        74601      0  0.990  OK
+pilot         109.4      700.2      809.6      154015217        74601      6  0.990  OK
+cape           39.7      628.9      668.6      154011146        74601      0  0.990  OK
+perpart      1319.5      604.1     1923.6      154022338        74601    752  0.990  OK
+capeH          35.0      535.7      570.7      154011146        74601      0  0.990  OK
+size          283.9      508.6      792.6      154011146        74601      0  0.990  OK
+>>> R1 rep=4 W1 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 304 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart      1138.4      599.3     1737.6      153992276        75281    665  0.990  OK
+capeH          32.8      538.6      571.4      153982331        75281      0  0.990  OK
+size          293.7      536.4      830.1      153982331        75281      0  0.990  OK
+pilot          93.4      592.1      685.5      153984406        75281      3  0.990  OK
+global         18.4      607.6      626.0      153982331        75281      0  0.990  OK
+fixed           0.3     1613.5     1613.8      292900859        75281      0  0.990  OK
+cape           34.6      479.5      514.1      153982331        75281      0  0.990  OK
+>>> R1 rep=4 W1 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 294 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart      1032.4      478.4     1510.9      154190869        75099    712  0.990  OK
+capeH          31.5      474.0      505.4      154189249        75099      0  0.990  OK
+global         16.7      484.5      501.2      154189249        75099      0  0.990  OK
+pilot          80.0      480.0      560.0      154197041        75099      7  0.990  OK
+size          261.3      468.5      729.7      154189249        75099      0  0.990  OK
+cape           33.1      463.8      496.9      154189249        75099      0  0.990  OK
+fixed           0.3     1448.6     1448.9      292937728        75099      0  0.990  OK
+>>> R1 rep=4 W1 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 294 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.3     2158.6     2158.9      295846198        90442      0  0.991  OK
+size          285.7      627.6      913.4      157669753        90442     14  0.991  OK
+cape           38.2      727.0      765.2      157682530        90442     14  0.991  OK
+pilot         138.4      828.3      966.7      157668458        90442    116  0.991  OK
+capeH          38.4      821.8      860.2      157682670        90442     14  0.991  OK
+perpart      1357.1      720.8     2077.9      157294197        90442    798  0.991  OK
+global         18.0      637.1      655.1      157564734        90442      0  0.991  OK
+>>> R1 rep=4 W1 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 322 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          315.8      667.2      983.0      158711461        97668     63  0.991  OK
+cape           43.5      639.0      682.5      158464800        97668     21  0.991  OK
+global         19.1      673.7      692.8      158455378        97668      0  0.991  OK
+pilot          91.3      679.6      770.9      159169643        97668    504  0.991  OK
+perpart      1313.4      700.0     2013.4      160514993        97668    920  0.991  OK
+fixed           0.4     2445.6     2446.0      296183978        97668      0  0.991  OK
+capeH          39.0      665.4      704.4      158200600        97668     21  0.991  OK
+>>> R1 rep=4 W1 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 343 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           39.1      625.9      665.0      155785734       181001     21  0.991  OK
+fixed           0.4     2746.1     2746.5      296889244       181001      0  0.991  OK
+pilot          82.6      596.6      679.1      155775387       181001    121  0.991  OK
+perpart      1099.7      555.2     1654.9      155653529       181001    329  0.991  OK
+size          266.7      582.1      848.8      155858783       181001     21  0.991  OK
+global         17.3      558.3      575.6      155812244       181001      0  0.991  OK
+capeH          33.0      550.8      583.8      155808569       181001     20  0.991  OK
+>>> R1 rep=4 W1 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 311 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.2      699.8      714.9      177805347       145177      0  0.993  OK
+pilot          86.8      640.0      726.8      173184817       145177    632  0.993  OK
+perpart      1159.8      639.2     1799.0      178388751       145177    997  0.993  OK
+fixed           0.3     2327.1     2327.4      305533610       145177      0  0.993  OK
+capeH          39.3      630.6      670.0      172648398       145177     63  0.993  OK
+cape           44.2      620.0      664.1      173024621       145177     63  0.993  OK
+size          299.5      634.4      933.8      178662475       145177    131  0.993  OK
+>>> R1 rep=4 W1 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 312 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           53.0     1126.9     1179.9      246695562       120372     83  0.992  OK
+pilot          89.4     1097.5     1186.9      246876674       120372    616  0.992  OK
+perpart      1106.4     1081.7     2188.1      246267265       120372   1000  0.992  OK
+fixed           0.3     3982.2     3982.5      339092740       120372      0  0.992  OK
+capeH          47.1     1247.8     1294.9      246284482       120372     77  0.992  OK
+global         17.3     1300.3     1317.7      243105026       120372      0  0.992  OK
+size          436.7     1065.1     1501.8      246786196       120372    227  0.992  OK
+>>> R1 rep=4 W1 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 313 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.3     2331.4     2331.7      332069070       102191      0  0.992  OK
+pilot          81.4      953.3     1034.7      242023390       102191    653  0.992  OK
+global         17.1     1100.9     1118.0      238808505       102191      0  0.992  OK
+perpart      1035.4      935.6     1971.0      243309216       102191    995  0.992  OK
+capeH          43.9     1012.5     1056.4      241232766       102191     77  0.992  OK
+cape           44.6      940.8      985.4      241640660       102191     79  0.992  OK
+size          403.3     1068.4     1471.7      243472512       102191    206  0.992  OK
+>>> R1 rep=4 W2 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 307 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           30.6      508.4      539.0      225234844        75330      0  1.000  OK
+size          250.4      611.5      861.8      225234844        75330      0  1.000  OK
+fixed           0.3      556.0      556.3      225234844        75330      0  1.000  OK
+global         15.7      567.4      583.1      225234844        75330      0  1.000  OK
+pilot          79.9      518.1      598.0      225232213        75330    305  1.000  OK
+perpart       940.0      465.0     1405.0      225215035        75330    996  1.000  OK
+capeH          26.9      456.2      483.0      225234844        75330      0  1.000  OK
+>>> R1 rep=4 W2 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 297 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       838.4      464.3     1302.7      225266980        76031    995  1.000  OK
+size          222.4      464.7      687.2      225223708        76031      0  1.000  OK
+capeH          27.9      548.9      576.7      225223708        76031      0  1.000  OK
+fixed           0.3      514.0      514.3      225223708        76031      0  1.000  OK
+pilot          68.1      460.4      528.4      225232851        76031    294  1.000  OK
+cape           27.8      453.1      480.8      225223708        76031      0  1.000  OK
+global         14.8      455.8      470.6      225223708        76031      0  1.000  OK
+>>> R1 rep=4 W2 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 293 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       848.3      467.7     1316.1      238840065        75837   1000  1.000  OK
+pilot          65.8      458.6      524.4      225456316        75837    418  1.000  OK
+global         14.7      482.5      497.2      225362586        75837      0  1.000  OK
+size          206.5      475.6      682.2      225362586        75837      0  1.000  OK
+capeH          38.0      483.0      521.0      225362586        75837      0  1.000  OK
+cape           36.3      494.2      530.5      225362586        75837      0  1.000  OK
+fixed           0.2      519.9      520.1      225362586        75837      0  1.000  OK
+>>> R1 rep=4 W2 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 303 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          88.4      620.9      709.3      217678789        95773    446  1.000  OK
+capeH          31.3      597.2      628.5      217549181        95773     46  1.000  OK
+perpart       869.8      588.7     1458.5      217689234        95773    994  1.000  OK
+size          249.8      606.4      856.2      218165177        95773     46  1.000  OK
+global         15.2      662.1      677.3      240195038        95773      0  1.000  OK
+cape           31.0      597.1      628.1      218121492        95773     46  1.000  OK
+fixed           0.2      617.4      617.6      240195038        95773      0  1.000  OK
+>>> R1 rep=4 W2 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 297 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.4      761.3      773.8      264419194        95135      0  1.000  OK
+cape           31.9      654.1      686.0      204825039        95135     61  1.000  OK
+fixed           0.2      767.0      767.2      264419194        95135      0  1.000  OK
+size          268.4      669.4      937.8      204855853        95135     61  1.000  OK
+perpart      1053.0      847.6     1900.6      204459870        95135    996  1.000  OK
+pilot          76.5      717.5      794.0      204460277        95135    457  1.000  OK
+capeH          31.4      648.8      680.2      204543686        95135     61  1.000  OK
+>>> R1 rep=4 W2 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 298 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.2      708.9      709.1      234297421       113260      0  1.000  OK
+global         15.2      697.1      712.3      234297421       113260      0  1.000  OK
+capeH          36.8      700.6      737.4      221846400       113260     56  1.000  OK
+cape           37.8      687.8      725.6      221854371       113260     56  1.000  OK
+perpart       844.2      638.6     1482.8      231415610       113260   1000  1.000  OK
+pilot          66.7      671.9      738.5      221443382       113260    505  1.000  OK
+size          255.8      657.4      913.1      221713799       113260     56  1.000  OK
+>>> R1 rep=4 W2 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 302 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       840.0      685.4     1525.4      220407168       100993    999  1.000  OK
+fixed           0.2      799.7      800.0      243981982       100993      0  1.000  OK
+pilot          70.9      655.8      726.7      215808873       100993    604  1.000  OK
+size          254.3      707.3      961.6      221180773       100993    115  1.000  OK
+capeH          32.9      714.4      747.3      216089818       100993    115  1.000  OK
+global         15.4      772.2      787.7      243981982       100993      0  1.000  OK
+cape           37.8      713.8      751.6      216535855       100993    115  1.000  OK
+>>> R1 rep=4 W2 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 307 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.1     1495.0     1508.1      252267824       137034      0  1.000  OK
+perpart       930.1     1030.8     1960.9      222060503       137034    878  1.000  OK
+size          352.7     1132.3     1485.0      222701326       137034    277  1.000  OK
+fixed           0.3     1324.6     1324.9      283790579       137034      0  1.000  OK
+cape           35.7     1163.4     1199.1      222670962       137034    277  1.000  OK
+pilot          70.8     1011.3     1082.2      222184320       137034    815  1.000  OK
+capeH          33.1     1028.9     1062.0      222649101       137034    277  1.000  OK
+>>> R1 rep=4 W2 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 302 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       879.0     1022.1     1901.1      228062736        87795    878  1.000  OK
+cape           37.9     1093.1     1131.0      228986812        87795    242  1.000  OK
+global         15.3     1341.8     1357.1      244384614        87795      0  1.000  OK
+pilot          66.6      975.5     1042.1      228483219        87795    788  1.000  OK
+size          283.9     1086.8     1370.7      228984270        87795    242  1.000  OK
+capeH          39.4     1192.3     1231.8      228994837        87795    242  1.000  OK
+fixed           0.3     1217.5     1217.8      274118727        87795      0  1.000  OK
+>>> R1 rep=4 W3 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 296 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          73.3      266.6      339.9      238557326        73328      2  0.973  OK
+global         15.4      261.3      276.7      238557354        73328      0  0.973  OK
+size          131.4      264.1      395.6      238557354        73328      0  0.973  OK
+capeH          23.2      263.5      286.6      238557354        73328      0  0.973  OK
+cape           23.9      253.1      277.0      238557354        73328      0  0.973  OK
+fixed           0.2     1563.2     1563.5      144503830        73328      0  0.973  OK
+perpart       909.3      232.1     1141.4      238551912        73328    723  0.973  OK
+>>> R1 rep=4 W3 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 294 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          71.6      232.3      303.9      238720451        73970      4  0.972  OK
+global         14.5      230.0      244.5      238720474        73970      0  0.972  OK
+perpart       841.9      230.1     1072.0      238714917        73970    707  0.972  OK
+size          125.9      232.0      357.9      238720474        73970      0  0.972  OK
+cape           21.7      231.1      252.7      238720474        73970      0  0.972  OK
+fixed           0.3     1533.0     1533.3      144505333        73970      0  0.972  OK
+capeH          21.4      270.4      291.8      238720474        73970      0  0.972  OK
+>>> R1 rep=4 W3 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 299 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.6      252.0      264.6      240771941        73780      0  0.973  OK
+perpart      1031.5      250.7     1282.2      240766193        73780    685  0.973  OK
+pilot          70.8      318.0      388.8      240771911        73780      5  0.973  OK
+capeH          32.7      336.8      369.5      240771941        73780      0  0.973  OK
+cape           26.7      328.9      355.5      240771941        73780      0  0.973  OK
+fixed           0.3     1448.0     1448.3      144504914        73780      0  0.973  OK
+size          130.5      269.6      400.1      240771941        73780      0  0.973  OK
+>>> R1 rep=4 W3 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 307 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           30.5      296.9      327.3      231815182        73672     24  0.976  OK
+pilot          67.7      298.2      365.9      231444066        73672    195  0.976  OK
+perpart       895.8      327.2     1223.1      231190828        73672    773  0.976  OK
+size          150.6      276.6      427.2      231779969        73672     28  0.976  OK
+global         14.8      300.4      315.1      245397678        73672      0  0.976  OK
+fixed           0.2     1367.3     1367.4      145989275        73672      0  0.976  OK
+capeH          30.3      308.2      338.5      231873295        73672     19  0.976  OK
+>>> R1 rep=4 W3 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 316 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          69.5      342.1      411.6      215398274        73757    227  0.975  OK
+perpart       966.7      338.5     1305.1      215207308        73757    820  0.975  OK
+capeH          31.3      339.3      370.5      216750810        73757     24  0.975  OK
+cape           29.1      330.4      359.5      216570798        73757     35  0.975  OK
+size          168.5      337.9      506.4      216305722        73757     43  0.975  OK
+global         17.9      342.3      360.2      255009710        73757      0  0.975  OK
+fixed           0.2     1402.3     1402.5      146223500        73757      0  0.975  OK
+>>> R1 rep=4 W3 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 301 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.1      292.0      305.1      242621036        74789      0  0.977  OK
+pilot          68.0      269.4      337.4      233886887        74789    229  0.977  OK
+cape           23.0      271.7      294.7      234499627        74789     30  0.977  OK
+size          148.5      269.0      417.5      234492276        74789     33  0.977  OK
+capeH          25.0      271.9      296.9      234723592        74789     22  0.977  OK
+fixed           0.2     1471.9     1472.2      147979999        74789      0  0.977  OK
+perpart       879.8      278.2     1157.9      233759643        74789    823  0.977  OK
+>>> R1 rep=4 W3 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 305 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       905.4      417.9     1323.3      242655439        74471    901  0.980  OK
+pilot          67.4      402.8      470.1      243463312        74471    390  0.980  OK
+fixed           0.2     1561.3     1561.5      147122005        74471      0  0.980  OK
+capeH          37.9      428.1      466.0      244660538        74471     37  0.980  OK
+cape           37.0      417.6      454.7      244507115        74471     51  0.980  OK
+size          215.8      476.9      692.7      244360816        74471     63  0.980  OK
+global         16.1      485.1      501.2      252238279        74471      0  0.980  OK
+>>> R1 rep=4 W3 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 310 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          72.9      929.8     1002.8      266549604        74524    457  0.979  OK
+global         16.1      876.0      892.1      285893250        74524      0  0.979  OK
+perpart       866.6      859.7     1726.3      222558557        74524    900  0.979  OK
+capeH          39.1      917.9      957.0      267423493        74524     62  0.979  OK
+fixed           0.3     1537.0     1537.2      150520533        74524      0  0.979  OK
+size          252.3      911.1     1163.4      267216786        74524    114  0.979  OK
+cape           38.6     1002.5     1041.1      267407894        74524     92  0.979  OK
+>>> R1 rep=4 W3 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 367 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.3     1645.0     1645.3      145745456        74610      0  0.978  OK
+pilot          77.5      911.2      988.8      268155022        74610    411  0.978  OK
+capeH          45.7      983.6     1029.3      271671135        74610     59  0.978  OK
+perpart       899.1      860.5     1759.6      236348104        74610    666  0.978  OK
+global         14.7      865.8      880.5      281767016        74610      0  0.978  OK
+size          228.1      882.8     1110.8      270857254        74610    117  0.978  OK
+cape           41.8      954.3      996.1      270987123        74610     97  0.978  OK
+>>> R1 rep=5 W1 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 304 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.4     1498.6     1498.9      292921377        74601      0  0.990  OK
+cape           37.4      480.4      517.8      154007985        74601      0  0.990  OK
+global         17.1      478.1      495.2      154007985        74601      0  0.990  OK
+size          269.0      510.2      779.3      154269710        74601     34  0.990  OK
+capeH          34.8      556.5      591.4      154007985        74601      0  0.990  OK
+perpart      1110.9      605.4     1716.2      156903805        74601    933  0.990  OK
+pilot          87.5      504.8      592.2      154549786        74601    479  0.990  OK
+>>> R1 rep=5 W1 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 289 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          261.1      521.9      783.1      153982331        75281      0  0.990  OK
+capeH          39.2      538.1      577.3      153982331        75281      0  0.990  OK
+pilot          85.9      561.7      647.6      153984403        75281      4  0.990  OK
+perpart      1266.0      585.8     1851.8      153988559        75281    759  0.990  OK
+global         17.2      552.7      569.9      153982331        75281      0  0.990  OK
+fixed           0.3     1537.9     1538.2      292900859        75281      0  0.990  OK
+cape           31.5      546.5      578.0      153982331        75281      0  0.990  OK
+>>> R1 rep=5 W1 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 298 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart      1131.0      509.6     1640.6      154193794        75099    731  0.990  OK
+fixed           0.5     1567.9     1568.4      292937728        75099      0  0.990  OK
+pilot          86.0      636.3      722.3      154200188        75099     12  0.990  OK
+cape           57.0      689.8      746.7      154189249        75099      0  0.990  OK
+global         21.8      567.8      589.6      154189249        75099      0  0.990  OK
+capeH          30.3      592.8      623.2      154189249        75099      0  0.990  OK
+size          281.9      491.3      773.3      154189249        75099      0  0.990  OK
+>>> R1 rep=5 W1 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 315 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart      1146.2      600.7     1746.8      157274016        90442    395  0.991  OK
+cape           41.4      562.8      604.1      157615245        90442     20  0.991  OK
+fixed           0.3     1912.9     1913.2      295846198        90442      0  0.991  OK
+size          293.6      522.5      816.1      157661112        90442     20  0.991  OK
+global         16.7      518.8      535.5      157564734        90442      0  0.991  OK
+capeH          36.0      518.9      554.9      156894644        90442     20  0.991  OK
+pilot          81.8      549.1      630.9      157597521        90442    104  0.991  OK
+>>> R1 rep=5 W1 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 296 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          258.0      580.7      838.7      158558550        97668     21  0.991  OK
+cape           37.9      574.2      612.1      158445399        97668     21  0.991  OK
+fixed           0.3     2108.3     2108.7      296183978        97668      0  0.991  OK
+perpart      1035.0      532.7     1567.7      157389393        97668    820  0.991  OK
+pilot          81.6      527.6      609.2      158376581        97668    110  0.991  OK
+global         16.8      545.7      562.4      158413880        97668      0  0.991  OK
+capeH          34.6      541.8      576.4      158159098        97668     21  0.991  OK
+>>> R1 rep=5 W1 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 328 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           35.1      537.8      573.0      155749065       181001     22  0.991  OK
+capeH          34.6      524.0      558.6      155697542       181001     21  0.991  OK
+perpart      1053.0      529.0     1582.0      155581976       181001    280  0.991  OK
+fixed           0.4     2468.4     2468.7      296889244       181001      0  0.991  OK
+size          270.7      522.9      793.6      155849362       181001     22  0.991  OK
+global         17.1      527.3      544.4      155812244       181001      0  0.991  OK
+pilot          80.9      525.8      606.7      155716106       181001    115  0.991  OK
+>>> R1 rep=5 W1 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 303 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         17.8      749.0      766.8      177805347       145177      0  0.993  OK
+perpart      1034.5      614.2     1648.7      178435692       145177    997  0.993  OK
+size          299.5      622.5      922.0      178676794       145177    132  0.993  OK
+cape           46.0      631.6      677.5      178576191       145177     63  0.993  OK
+pilot          81.4      624.4      705.8      178792211       145177    638  0.993  OK
+fixed           0.3     2342.6     2342.9      305533610       145177      0  0.993  OK
+capeH          38.1      680.5      718.6      173225191       145177     63  0.993  OK
+>>> R1 rep=5 W1 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 307 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           55.3     1121.6     1176.9      246669498       120372     84  0.992  OK
+perpart      1100.5     1298.4     2398.9      246135816       120372   1000  0.992  OK
+size          622.8     1531.9     2154.7      246761992       120372    224  0.992  OK
+fixed           0.4     4306.6     4307.0      339092740       120372      0  0.992  OK
+capeH          56.6     1396.2     1452.8      246177101       120372     81  0.992  OK
+global         20.8     1647.7     1668.5      243105026       120372      0  0.992  OK
+pilot         104.7     1273.7     1378.4      246654991       120372    603  0.992  OK
+>>> R1 rep=5 W1 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 323 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           51.6     1065.4     1116.9      241640414       102191     80  0.992  OK
+global         17.2     1187.2     1204.4      238808505       102191      0  0.992  OK
+fixed           0.2     2648.1     2648.4      332069070       102191      0  0.992  OK
+perpart      1061.1     1023.5     2084.5      243121480       102191    997  0.992  OK
+pilot          93.8     1068.3     1162.1      241678840       102191    658  0.992  OK
+capeH          49.0     1121.5     1170.5      241232766       102191     77  0.992  OK
+size          460.1     1396.2     1856.2      243434109       102191    209  0.992  OK
+>>> R1 rep=5 W2 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 312 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          236.0      535.0      770.9      225234844        75330      0  1.000  OK
+fixed           0.3      551.9      552.2      225234844        75330      0  1.000  OK
+pilot          83.1      521.7      604.8      225261246        75330    318  1.000  OK
+cape           31.7      551.9      583.6      225234844        75330      0  1.000  OK
+global         15.7      550.0      565.7      225234844        75330      0  1.000  OK
+perpart       962.1      487.0     1449.1      226961494        75330    998  1.000  OK
+capeH          27.8      484.6      512.4      225234844        75330      0  1.000  OK
+>>> R1 rep=5 W2 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 297 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.8      507.1      519.9      225223708        76031      0  1.000  OK
+size          209.4      508.3      717.7      225223708        76031      0  1.000  OK
+pilot          76.6      496.3      572.9      225221805        76031    291  1.000  OK
+cape           27.9      551.0      578.9      225223708        76031      0  1.000  OK
+capeH          28.5      513.6      542.1      225223708        76031      0  1.000  OK
+perpart       938.1      515.9     1454.0      225204562        76031    995  1.000  OK
+fixed           0.4      517.8      518.2      225223708        76031      0  1.000  OK
+>>> R1 rep=5 W2 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 305 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          37.4      518.2      555.6      225362586        75837      0  1.000  OK
+fixed           0.7      513.1      513.8      225362586        75837      0  1.000  OK
+perpart       898.5      535.5     1434.0      238646373        75837   1000  1.000  OK
+global         15.8      487.7      503.5      225362586        75837      0  1.000  OK
+size          250.1      716.0      966.1      225362586        75837      0  1.000  OK
+pilot         123.2      739.9      863.1      225410377        75837    298  1.000  OK
+cape           44.2      585.4      629.6      225362586        75837      0  1.000  OK
+>>> R1 rep=5 W2 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 313 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          239.1      606.5      845.6      216725026        95773     49  1.000  OK
+pilot          76.8      673.3      750.1      216745519        95773    437  1.000  OK
+capeH          37.3      695.7      733.1      217143486        95773     49  1.000  OK
+fixed           0.3      782.7      783.0      240195038        95773      0  1.000  OK
+cape           31.4      639.8      671.2      217188353        95773     49  1.000  OK
+global         14.4      662.7      677.1      240195038        95773      0  1.000  OK
+perpart       924.5      546.4     1471.0      216251695        95773    994  1.000  OK
+>>> R1 rep=5 W2 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 301 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          69.2      654.6      723.8      204460143        95135    465  1.000  OK
+cape           31.6      664.0      695.5      204825039        95135     61  1.000  OK
+fixed           0.2      754.3      754.5      264419194        95135      0  1.000  OK
+perpart       832.7      650.8     1483.5      204459870        95135    996  1.000  OK
+global         14.6      752.5      767.1      264419194        95135      0  1.000  OK
+size          265.6      669.0      934.7      204855853        95135     61  1.000  OK
+capeH          32.2      689.5      721.7      204544279        95135     61  1.000  OK
+>>> R1 rep=5 W2 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 298 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          228.7      638.0      866.6      221898185       113260     55  1.000  OK
+global         15.1      660.1      675.3      234297421       113260      0  1.000  OK
+capeH          32.3      634.2      666.5      221771729       113260     55  1.000  OK
+fixed           0.2      657.0      657.2      234297421       113260      0  1.000  OK
+pilot          67.4      635.8      703.2      221343742       113260    471  1.000  OK
+perpart       876.6      690.8     1567.4      221362590       113260    995  1.000  OK
+cape           33.9      674.0      707.9      221824758       113260     55  1.000  OK
+>>> R1 rep=5 W2 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 309 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart      1031.2      781.4     1812.6      230933050       100993   1000  1.000  OK
+global         15.7      927.6      943.2      243981982       100993      0  1.000  OK
+size          272.8      720.2      993.1      223033728       100993    116  1.000  OK
+capeH          38.0      744.2      782.2      217030759       100993    115  1.000  OK
+pilot          68.4      703.5      771.9      216749930       100993    650  1.000  OK
+fixed           0.2      813.0      813.2      243981982       100993      0  1.000  OK
+cape           39.9      667.0      706.9      217405946       100993    115  1.000  OK
+>>> R1 rep=5 W2 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 368 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          346.6     1141.8     1488.4      212545154       137034    200  1.000  OK
+cape           45.5     1086.6     1132.1      212464081       137034    179  1.000  OK
+capeH          44.3     1161.9     1206.3      212418681       137034    167  1.000  OK
+global         16.0     1574.7     1590.7      242620272       137034      0  1.000  OK
+fixed           0.3     1293.5     1293.7      283790579       137034      0  1.000  OK
+pilot          68.1     1170.6     1238.7      211913201       137034    533  1.000  OK
+perpart       861.0     1104.3     1965.2      167723841       137034    853  1.000  OK
+>>> R1 rep=5 W2 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 300 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          69.4      932.5     1001.9      228483219        87795    788  1.000  OK
+global         14.7     1288.5     1303.3      244384614        87795      0  1.000  OK
+capeH          35.2      931.7      966.9      228992131        87795    247  1.000  OK
+size          304.7      991.0     1295.7      228981519        87795    247  1.000  OK
+fixed           0.4     1151.1     1151.5      274118727        87795      0  1.000  OK
+cape           33.1      938.1      971.3      228984061        87795    247  1.000  OK
+perpart       859.4      962.1     1821.5      228064854        87795    876  1.000  OK
+>>> R1 rep=5 W3 h=0 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 291 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.6      233.0      245.6      238557354        73328      0  0.973  OK
+capeH          21.2      229.5      250.7      238557354        73328      0  0.973  OK
+size          121.5      233.9      355.4      238557354        73328      0  0.973  OK
+cape           22.4      229.9      252.3      238557354        73328      0  0.973  OK
+perpart       833.9      232.4     1066.3      238551912        73328    723  0.973  OK
+fixed           0.3     1289.6     1289.8      144503830        73328      0  0.973  OK
+pilot          67.0      235.8      302.8      238557326        73328      2  0.973  OK
+>>> R1 rep=5 W3 h=0 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 291 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.8      236.7      249.4      238720474        73970      0  0.972  OK
+perpart       858.3      241.2     1099.4      238714917        73970    707  0.972  OK
+fixed           0.3     1334.8     1335.2      144505333        73970      0  0.972  OK
+capeH          22.0      228.0      250.1      238720474        73970      0  0.972  OK
+pilot          67.1      228.5      295.6      238720451        73970      4  0.972  OK
+size          123.8      229.4      353.2      238720474        73970      0  0.972  OK
+cape           21.6      228.6      250.3      238720474        73970      0  0.972  OK
+>>> R1 rep=5 W3 h=0 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 291 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          127.2      263.5      390.7      240771941        73780      0  0.973  OK
+global         15.0      250.7      265.6      240771941        73780      0  0.973  OK
+pilot          84.8      306.2      391.0      240771911        73780      5  0.973  OK
+fixed           0.3     1425.3     1425.5      144504914        73780      0  0.973  OK
+perpart      1003.8      269.5     1273.2      240766193        73780    685  0.973  OK
+capeH          24.1      267.9      292.0      240771941        73780      0  0.973  OK
+cape           33.2      249.6      282.8      240771941        73780      0  0.973  OK
+>>> R1 rep=5 W3 h=0.5 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 302 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.1      302.1      315.2      245397678        73672      0  0.976  OK
+size          161.9      325.9      487.8      231779969        73672     28  0.976  OK
+pilot          72.9      281.3      354.2      231457229        73672    189  0.976  OK
+perpart       864.6      308.9     1173.4      231192156        73672    773  0.976  OK
+cape           26.5      281.0      307.6      231815182        73672     24  0.976  OK
+fixed           0.3     1455.0     1455.3      145989275        73672      0  0.976  OK
+capeH          27.0      288.9      315.9      231873295        73672     19  0.976  OK
+>>> R1 rep=5 W3 h=0.5 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 298 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       853.8      306.1     1159.9      214512684        73757    820  0.975  OK
+size          159.5      308.0      467.5      215443065        73757     45  0.975  OK
+cape           25.9      311.2      337.1      216112765        73757     37  0.975  OK
+pilot          67.2      310.5      377.7      215145294        73757    253  0.975  OK
+capeH          28.1      330.4      358.5      216439855        73757     26  0.975  OK
+global         15.0      324.3      339.3      255009710        73757      0  0.975  OK
+fixed           0.2     1340.8     1341.0      146223500        73757      0  0.975  OK
+>>> R1 rep=5 W3 h=0.5 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 300 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       878.5      263.5     1142.1      233809936        74789    823  0.977  OK
+global         14.9      317.1      332.0      242621036        74789      0  0.977  OK
+capeH          25.5      280.2      305.7      234723592        74789     22  0.977  OK
+fixed           0.3     1484.3     1484.5      147979999        74789      0  0.977  OK
+pilot          69.6      291.4      361.0      233878719        74789    233  0.977  OK
+cape           25.6      323.8      349.4      234499627        74789     30  0.977  OK
+size          150.4      277.4      427.8      234492276        74789     33  0.977  OK
+>>> R1 rep=5 W3 h=1 seed=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 314 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+pilot          69.2      417.0      486.2      231395263        74471    467  0.980  OK
+global         14.8      435.2      450.0      252238279        74471      0  0.980  OK
+cape           34.1      419.9      454.0      232934475        74471     64  0.980  OK
+perpart       889.2      420.0     1309.1      233938074        74471    901  0.980  OK
+fixed           0.2     1453.9     1454.2      147122005        74471      0  0.980  OK
+size          171.4      451.0      622.4      243465560        74471     80  0.980  OK
+capeH          39.2      444.7      483.9      233341153        74471     45  0.980  OK
+>>> R1 rep=5 W3 h=1 seed=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 307 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+size          236.1      893.9     1130.0      267227705        74524    113  0.979  OK
+fixed           0.3     1494.3     1494.6      150520533        74524      0  0.979  OK
+pilot          78.5      942.1     1020.7      266705485        74524    412  0.979  OK
+capeH          41.3      875.0      916.3      267565644        74524     57  0.979  OK
+perpart       865.8      839.8     1705.6      264842025        74524    900  0.979  OK
+global         15.0      894.9      909.9      285893250        74524      0  0.979  OK
+cape           42.5      847.9      890.4      267477139        74524     87  0.979  OK
+>>> R1 rep=5 W3 h=1 seed=3
+loaded 123254 records, 1000 partitions, 72174951 pairs in 306 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           39.3      795.4      834.6      268308225        74610    101  0.978  OK
+pilot          67.4      819.3      886.7      260264325        74610    475  0.978  OK
+capeH          39.0      830.1      869.2      271651985        74610     59  0.978  OK
+size          223.2      820.7     1043.9      268301228        74610    126  0.978  OK
+perpart       871.9      822.9     1694.8      227397486        74610    666  0.978  OK
+global         15.1      829.2      844.3      281767016        74610      0  0.978  OK
+fixed           0.4     1402.1     1402.5      145745456        74610      0  0.978  OK
+== R2: thread scaling (W2, h=0.5, seed 1) x 5 repeats
+>>> R2 rep=1 t=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 297 ms; threads=1
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape          114.8     4788.9     4903.7      218094484        95773     49  1.000  OK
+fixed           0.4     5202.5     5202.9      240195038        95773      0  1.000  OK
+perpart      5652.5     4777.7    10430.2      217617214        95773    994  1.000  OK
+capeH         114.6     4828.0     4942.6      217525362        95773     49  1.000  OK
+global         12.6     5424.1     5436.7      240195038        95773      0  1.000  OK
+>>> R2 rep=1 t=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 302 ms; threads=2
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           66.9     2445.6     2512.5      218333391        95773     46  1.000  OK
+global         13.6     2683.0     2696.6      240195038        95773      0  1.000  OK
+perpart      2929.0     2491.7     5420.6      226773998        95773   1000  1.000  OK
+capeH          65.8     2456.3     2522.1      217562299        95773     46  1.000  OK
+fixed           0.2     2618.1     2618.3      240195038        95773      0  1.000  OK
+>>> R2 rep=1 t=4
+loaded 123254 records, 1000 partitions, 72174951 pairs in 299 ms; threads=4
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart      1561.7     1284.2     2846.0      217693471        95773    994  1.000  OK
+fixed           0.2     1378.1     1378.3      240195038        95773      0  1.000  OK
+capeH          39.5     1266.2     1305.7      217524622        95773     49  1.000  OK
+global         14.1     1379.4     1393.5      240195038        95773      0  1.000  OK
+cape           39.0     1274.1     1313.1      218096439        95773     49  1.000  OK
+>>> R2 rep=1 t=6
+loaded 123254 records, 1000 partitions, 72174951 pairs in 304 ms; threads=6
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.0      986.5      999.5      240195038        95773      0  1.000  OK
+cape           43.8      907.7      951.4      218273199        95773     54  1.000  OK
+fixed           0.3      978.1      978.4      240195038        95773      0  1.000  OK
+perpart      1163.0      930.2     2093.2      227703258        95773   1000  1.000  OK
+capeH          42.2      914.2      956.5      217533380        95773     54  1.000  OK
+>>> R2 rep=1 t=8
+loaded 123254 records, 1000 partitions, 72174951 pairs in 298 ms; threads=8
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       992.8      729.9     1722.7      217693711        95773    994  1.000  OK
+cape           30.9      798.1      829.0      218121492        95773     46  1.000  OK
+fixed           0.3      796.7      797.0      240195038        95773      0  1.000  OK
+capeH          32.0      746.0      778.0      217549181        95773     46  1.000  OK
+global         14.7      825.0      839.7      240195038        95773      0  1.000  OK
+>>> R2 rep=1 t=10
+loaded 123254 records, 1000 partitions, 72174951 pairs in 306 ms; threads=10
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       940.0      662.7     1602.7      217686965        95773    994  1.000  OK
+capeH          30.8      672.9      703.7      217353337        95773     49  1.000  OK
+global         15.2      679.8      694.9      240195038        95773      0  1.000  OK
+cape           30.4      687.1      717.5      218085349        95773     49  1.000  OK
+fixed           1.3      777.8      779.0      240195038        95773      0  1.000  OK
+>>> R2 rep=1 t=12
+loaded 123254 records, 1000 partitions, 72174951 pairs in 325 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       884.2      623.3     1507.5      217693802        95773    994  1.000  OK
+cape           31.5      613.9      645.4      218096439        95773     49  1.000  OK
+fixed           0.3      618.2      618.5      240195038        95773      0  1.000  OK
+global         15.0      657.3      672.3      240195038        95773      0  1.000  OK
+capeH          30.2      645.9      676.1      217524622        95773     49  1.000  OK
+>>> R2 rep=2 t=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 318 ms; threads=1
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH         117.7     4933.4     5051.1      217498700        95773     52  1.000  OK
+fixed           0.2     5297.2     5297.4      240195038        95773      0  1.000  OK
+cape          121.0     5085.8     5206.8      218241412        95773     52  1.000  OK
+perpart      5546.8     4791.4    10338.2      217697881        95773    994  1.000  OK
+global         12.7     5376.5     5389.2      240195038        95773      0  1.000  OK
+>>> R2 rep=2 t=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 338 ms; threads=2
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.5     2768.5     2782.0      240195038        95773      0  1.000  OK
+capeH          94.3     2601.7     2696.0      217459525        95773     58  1.000  OK
+fixed           0.2     2716.1     2716.3      240195038        95773      0  1.000  OK
+perpart      2906.5     2480.1     5386.6      226758298        95773   1000  1.000  OK
+cape           80.3     2502.2     2582.5      218237797        95773     58  1.000  OK
+>>> R2 rep=2 t=4
+loaded 123254 records, 1000 partitions, 72174951 pairs in 303 ms; threads=4
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          38.4     1360.3     1398.7      217357241        95773     49  1.000  OK
+global         13.4     1409.7     1423.1      240195038        95773      0  1.000  OK
+perpart      1539.8     1287.0     2826.8      217693471        95773    994  1.000  OK
+fixed           0.2     1409.3     1409.5      240195038        95773      0  1.000  OK
+cape           39.8     1287.7     1327.5      218096439        95773     49  1.000  OK
+>>> R2 rep=2 t=6
+loaded 123254 records, 1000 partitions, 72174951 pairs in 300 ms; threads=6
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.6      979.3      991.9      240195038        95773      0  1.000  OK
+capeH          32.5      904.2      936.8      217497174        95773     52  1.000  OK
+cape           34.0      912.5      946.6      218073020        95773     52  1.000  OK
+perpart      1139.6      898.1     2037.7      217688908        95773    994  1.000  OK
+fixed           0.3     1032.9     1033.2      240195038        95773      0  1.000  OK
+>>> R2 rep=2 t=8
+loaded 123254 records, 1000 partitions, 72174951 pairs in 328 ms; threads=8
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       985.0      716.2     1701.2      217693471        95773    994  1.000  OK
+fixed           0.2      827.4      827.6      240195038        95773      0  1.000  OK
+cape           31.1      745.1      776.2      218121492        95773     46  1.000  OK
+global         14.3      776.6      790.9      240195038        95773      0  1.000  OK
+capeH          30.9      725.0      755.9      217549181        95773     46  1.000  OK
+>>> R2 rep=2 t=10
+loaded 123254 records, 1000 partitions, 72174951 pairs in 297 ms; threads=10
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          29.1      613.3      642.4      217524622        95773     49  1.000  OK
+global         14.4      693.7      708.0      240195038        95773      0  1.000  OK
+cape           30.7      658.1      688.8      218096439        95773     49  1.000  OK
+perpart       934.4      636.3     1570.6      217689201        95773    994  1.000  OK
+fixed           0.2      678.7      678.9      240195038        95773      0  1.000  OK
+>>> R2 rep=2 t=12
+loaded 123254 records, 1000 partitions, 72174951 pairs in 302 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       849.1      565.0     1414.2      217616532        95773    994  1.000  OK
+fixed           0.2      593.4      593.7      240195038        95773      0  1.000  OK
+global         15.2      602.9      618.1      240195038        95773      0  1.000  OK
+cape           30.1      565.5      595.6      218094484        95773     49  1.000  OK
+capeH          30.5      565.4      595.9      217525362        95773     49  1.000  OK
+>>> R2 rep=3 t=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 299 ms; threads=1
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH         110.5     4818.9     4929.3      217549181        95773     46  1.000  OK
+perpart      5563.4     4789.7    10353.1      217689110        95773    994  1.000  OK
+global         12.6     5201.2     5213.9      240195038        95773      0  1.000  OK
+fixed           0.2     5185.5     5185.7      240195038        95773      0  1.000  OK
+cape          113.3     4810.8     4924.1      218121492        95773     46  1.000  OK
+>>> R2 rep=3 t=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 300 ms; threads=2
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart      2856.1     2426.4     5282.6      217691727        95773    994  1.000  OK
+cape           64.0     2439.1     2503.1      218251588        95773     46  1.000  OK
+capeH          61.7     2593.7     2655.4      217549181        95773     46  1.000  OK
+global         13.2     2699.8     2713.0      240195038        95773      0  1.000  OK
+fixed           0.2     2747.3     2747.5      240195038        95773      0  1.000  OK
+>>> R2 rep=3 t=4
+loaded 123254 records, 1000 partitions, 72174951 pairs in 321 ms; threads=4
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          55.8     1347.5     1403.3      217499442        95773     58  1.000  OK
+perpart      1619.5     1350.7     2970.2      227785016        95773   1000  1.000  OK
+fixed           0.3     1443.8     1444.1      240195038        95773      0  1.000  OK
+global         14.6     1431.5     1446.1      240195038        95773      0  1.000  OK
+cape           55.2     1334.2     1389.3      218250351        95773     58  1.000  OK
+>>> R2 rep=3 t=6
+loaded 123254 records, 1000 partitions, 72174951 pairs in 334 ms; threads=6
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          42.8      932.3      975.2      217563202        95773     51  1.000  OK
+fixed           0.3     1010.5     1010.8      240195038        95773      0  1.000  OK
+global         14.4     1012.4     1026.8      240195038        95773      0  1.000  OK
+perpart      1215.3      941.4     2156.8      227770390        95773   1000  1.000  OK
+cape           39.5      938.8      978.3      218299243        95773     51  1.000  OK
+>>> R2 rep=3 t=8
+loaded 123254 records, 1000 partitions, 72174951 pairs in 305 ms; threads=8
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          31.4      751.0      782.5      217498443        95773     51  1.000  OK
+global         15.6      808.2      823.7      240195038        95773      0  1.000  OK
+cape           34.6      747.3      781.9      218084602        95773     51  1.000  OK
+fixed           0.2      811.6      811.9      240195038        95773      0  1.000  OK
+perpart      1038.1      747.7     1785.8      217688870        95773    994  1.000  OK
+>>> R2 rep=3 t=10
+loaded 123254 records, 1000 partitions, 72174951 pairs in 343 ms; threads=10
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          34.7      653.7      688.4      217256808        95773     60  1.000  OK
+fixed           0.3      663.9      664.2      240195038        95773      0  1.000  OK
+perpart       899.9      625.4     1525.3      217697650        95773    994  1.000  OK
+global         14.4      678.0      692.3      240195038        95773      0  1.000  OK
+cape           32.7      652.1      684.8      218007717        95773     60  1.000  OK
+>>> R2 rep=3 t=12
+loaded 123254 records, 1000 partitions, 72174951 pairs in 298 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          29.6      552.0      581.6      217524622        95773     49  1.000  OK
+cape           29.8      545.8      575.6      218085349        95773     49  1.000  OK
+perpart       910.7      570.5     1481.3      217622255        95773    994  1.000  OK
+fixed           0.2      598.7      598.9      240195038        95773      0  1.000  OK
+global         15.3      609.7      625.1      240195038        95773      0  1.000  OK
+>>> R2 rep=4 t=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 296 ms; threads=1
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.8     5172.3     5185.1      240195038        95773      0  1.000  OK
+cape          112.0     4790.6     4902.6      218110402        95773     46  1.000  OK
+perpart      5483.7     4763.7    10247.4      217688360        95773    994  1.000  OK
+capeH         114.8     4892.7     5007.5      217381487        95773     46  1.000  OK
+fixed           0.1     5190.7     5190.8      240195038        95773      0  1.000  OK
+>>> R2 rep=4 t=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 301 ms; threads=2
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.2     2650.1     2650.4      240195038        95773      0  1.000  OK
+capeH          62.6     2486.6     2549.2      217525362        95773     49  1.000  OK
+cape           64.7     2529.6     2594.2      218096933        95773     49  1.000  OK
+global         12.8     2655.0     2667.8      240195038        95773      0  1.000  OK
+perpart      2886.6     2465.6     5352.2      217689404        95773    994  1.000  OK
+>>> R2 rep=4 t=4
+loaded 123254 records, 1000 partitions, 72174951 pairs in 300 ms; threads=4
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           44.4     1289.0     1333.3      218121492        95773     46  1.000  OK
+capeH          41.5     1350.1     1391.6      217549181        95773     46  1.000  OK
+fixed           0.2     1423.5     1423.7      240195038        95773      0  1.000  OK
+perpart      1553.1     1277.5     2830.6      217693509        95773    994  1.000  OK
+global         13.4     1372.9     1386.3      240195038        95773      0  1.000  OK
+>>> R2 rep=4 t=6
+loaded 123254 records, 1000 partitions, 72174951 pairs in 298 ms; threads=6
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.3      971.6      971.9      240195038        95773      0  1.000  OK
+global         13.1      981.3      994.5      240195038        95773      0  1.000  OK
+cape           36.3      903.0      939.3      218227029        95773     49  1.000  OK
+perpart      1166.8      902.0     2068.8      217697411        95773    994  1.000  OK
+capeH          31.5      896.9      928.4      217525362        95773     49  1.000  OK
+>>> R2 rep=4 t=8
+loaded 123254 records, 1000 partitions, 72174951 pairs in 297 ms; threads=8
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.2      776.2      776.4      240195038        95773      0  1.000  OK
+perpart       977.7      735.2     1712.9      227720419        95773   1000  1.000  OK
+global         14.5      779.5      794.0      240195038        95773      0  1.000  OK
+cape           39.0      723.3      762.3      218274666        95773     54  1.000  OK
+capeH          42.7      724.2      766.9      217534847        95773     54  1.000  OK
+>>> R2 rep=4 t=10
+loaded 123254 records, 1000 partitions, 72174951 pairs in 294 ms; threads=10
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+perpart       882.2      610.2     1492.4      217686859        95773    994  1.000  OK
+capeH          29.2      614.8      644.0      217549181        95773     46  1.000  OK
+cape           29.4      612.4      641.9      218110402        95773     46  1.000  OK
+fixed           0.3      667.1      667.4      240195038        95773      0  1.000  OK
+global         14.4      789.2      803.5      240195038        95773      0  1.000  OK
+>>> R2 rep=4 t=12
+loaded 123254 records, 1000 partitions, 72174951 pairs in 316 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           32.1      555.9      587.9      218295194        95773     46  1.000  OK
+capeH          29.6      557.3      586.9      217551496        95773     46  1.000  OK
+fixed           0.3      605.5      605.9      240195038        95773      0  1.000  OK
+global         14.6      599.8      614.4      240195038        95773      0  1.000  OK
+perpart       834.0      552.4     1386.4      217803804        95773    994  1.000  OK
+>>> R2 rep=5 t=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 297 ms; threads=1
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape          112.0     4831.1     4943.1      218121492        95773     46  1.000  OK
+perpart      5512.5     4766.1    10278.6      217689201        95773    994  1.000  OK
+fixed           0.1     5150.0     5150.2      240195038        95773      0  1.000  OK
+capeH         110.1     4787.2     4897.3      217549181        95773     46  1.000  OK
+global         12.7     5203.0     5215.7      240195038        95773      0  1.000  OK
+>>> R2 rep=5 t=2
+loaded 123254 records, 1000 partitions, 72174951 pairs in 302 ms; threads=2
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.0     2610.6     2623.5      240195038        95773      0  1.000  OK
+cape           64.0     2440.2     2504.2      218096439        95773     49  1.000  OK
+fixed           0.2     2641.8     2641.9      240195038        95773      0  1.000  OK
+perpart      2904.3     2449.6     5353.8      217689201        95773    994  1.000  OK
+capeH          62.0     2447.5     2509.6      217524622        95773     49  1.000  OK
+>>> R2 rep=5 t=4
+loaded 123254 records, 1000 partitions, 72174951 pairs in 298 ms; threads=4
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.7     1365.1     1377.8      240195038        95773      0  1.000  OK
+capeH          47.5     1261.6     1309.1      217551620        95773     52  1.000  OK
+perpart      1558.7     1290.1     2848.7      227709955        95773   1000  1.000  OK
+fixed           0.2     1360.6     1360.8      240195038        95773      0  1.000  OK
+cape           52.7     1318.2     1370.9      218287661        95773     52  1.000  OK
+>>> R2 rep=5 t=6
+loaded 123254 records, 1000 partitions, 72174951 pairs in 302 ms; threads=6
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.4     1075.2     1075.5      240195038        95773      0  1.000  OK
+cape           46.8      916.9      963.7      218249098        95773     57  1.000  OK
+capeH          48.4      933.2      981.6      217509279        95773     57  1.000  OK
+global         13.6      997.5     1011.2      240195038        95773      0  1.000  OK
+perpart      1214.3      939.6     2153.9      227713870        95773   1000  1.000  OK
+>>> R2 rep=5 t=8
+loaded 123254 records, 1000 partitions, 72174951 pairs in 299 ms; threads=8
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          30.0      768.3      798.3      217382294        95773     46  1.000  OK
+fixed           0.2      791.6      791.8      240195038        95773      0  1.000  OK
+perpart       992.3      719.8     1712.1      217688870        95773    994  1.000  OK
+cape           30.6      729.6      760.2      218121492        95773     46  1.000  OK
+global         14.5      806.0      820.5      240195038        95773      0  1.000  OK
+>>> R2 rep=5 t=10
+loaded 123254 records, 1000 partitions, 72174951 pairs in 305 ms; threads=10
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.2      705.4      718.6      240195038        95773      0  1.000  OK
+perpart       910.4      642.3     1552.7      227848317        95773   1000  1.000  OK
+capeH          44.1      644.9      689.0      217513406        95773     56  1.000  OK
+cape           46.3      634.3      680.6      218253225        95773     56  1.000  OK
+fixed           0.3      682.1      682.4      240195038        95773      0  1.000  OK
+>>> R2 rep=5 t=12
+loaded 123254 records, 1000 partitions, 72174951 pairs in 295 ms; threads=12
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.3      674.6      674.9      240195038        95773      0  1.000  OK
+perpart       886.4      603.1     1489.5      217686457        95773    994  1.000  OK
+cape           30.7      605.5      636.3      218085349        95773     49  1.000  OK
+global         15.0      668.5      683.5      240195038        95773      0  1.000  OK
+capeH          29.1      591.6      620.7      217353337        95773     49  1.000  OK
+== R2b: cost-model accuracy (1 thread: predicted global-plan time vs measured)
+>>> R2b W1 h=0
+loaded 123254 records, 1000 partitions, 72174951 pairs in 299 ms; threads=1
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (14609 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.0     4095.4     4110.4      154011146        74601      0  0.990  OK
+cape          119.6     4092.2     4211.9      154011146        74601      0  0.990  OK
+>>> R2b W1 h=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 312 ms; threads=1
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (14694 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.1     6122.3     6137.5      177805347       145177      0  0.993  OK
+cape          174.7     5647.6     5822.3      173026566       145177     62  0.993  OK
+>>> R2b W2 h=0
+loaded 123254 records, 1000 partitions, 72174951 pairs in 295 ms; threads=1
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (11961 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.9     3964.7     3977.5      225234844        75330      0  1.000  OK
+cape          116.0     3960.4     4076.4      225234844        75330      0  1.000  OK
+>>> R2b W2 h=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 307 ms; threads=1
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (12230 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.6     5900.1     5912.7      243981982       100993      0  1.000  OK
+cape          151.1     5328.9     5480.0      217014372       100993    123  1.000  OK
+>>> R2b W3 h=0
+loaded 123254 records, 1000 partitions, 72174951 pairs in 293 ms; threads=1
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (12204 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.9     1792.2     1805.1      238557354        73328      0  0.973  OK
+cape           67.3     1824.4     1891.8      238557354        73328      0  0.973  OK
+>>> R2b W3 h=1
+loaded 123254 records, 1000 partitions, 72174951 pairs in 305 ms; threads=1
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (12666 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.4     3041.3     3054.7      252238279        74471      0  0.980  OK
+cape          113.4     2994.3     3107.8      244108470        74471     60  0.980  OK
+== R3: decision audit, cape vs capeH (default and stress settings)
+>>> R3 W1 h=0 default
+loaded 123254 records, 1000 partitions, 72174951 pairs in 294 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (2606 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.0      536.6      551.6      154011146        74601      0  0.990  OK
+perpart      1174.2      712.5     1886.7      154010598        74601    786  0.990  OK
+pilot         123.0      686.2      809.2      154013846        74601      5  0.990  OK
+size          285.6      540.4      826.0      154011146        74601      0  0.990  OK
+cape           33.7      543.5      577.2      154011146        74601      0  0.990  OK
+capeH          33.8      573.5      607.3      154011146        74601      0  0.990  OK
+>>> R3 W1 h=0 stress
+loaded 123254 records, 1000 partitions, 72174951 pairs in 301 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (2607 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.1      576.6      591.7      154011146        74601      0  0.990  OK
+perpart      1145.9      548.8     1694.7      154008070        74601    802  0.990  OK
+pilot          90.7      547.9      638.5      154026416        74601    202  0.990  OK
+size          283.3      545.4      828.7      154008955        74601    147  0.990  OK
+cape           35.8      544.8      580.6      154010852        74601     11  0.990  OK
+capeH          35.6      613.5      649.1      154011146        74601      0  0.990  OK
+>>> R3 W1 h=0.5 default
+loaded 123254 records, 1000 partitions, 72174951 pairs in 306 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (2529 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.5      599.9      615.4      157564734        90442      0  0.991  OK
+perpart      1184.9      601.4     1786.3      157252675        90442    784  0.991  OK
+pilot          89.0      609.5      698.5      157584088        90442    113  0.991  OK
+size          300.0      601.1      901.1      157662315        90442     14  0.991  OK
+cape           38.0      604.6      642.6      157621274        90442     14  0.991  OK
+capeH          35.7      598.2      633.9      156890222        90442     14  0.991  OK
+>>> R3 W1 h=0.5 stress
+loaded 123254 records, 1000 partitions, 72174951 pairs in 302 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (2803 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.2      709.4      724.6      157564734        90442      0  0.991  OK
+perpart      1207.8      656.5     1864.3      157269819        90442    799  0.991  OK
+pilot         100.4      777.1      877.5      157310278        90442    429  0.991  OK
+size          333.7      629.0      962.7      157252602        90442    158  0.991  OK
+cape           35.9      601.9      637.8      157264073        90442     54  0.991  OK
+capeH          33.0      606.6      639.6      157283079        90442     28  0.991  OK
+>>> R3 W1 h=1 default
+loaded 123254 records, 1000 partitions, 72174951 pairs in 334 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (2581 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.8      784.7      800.6      177805347       145177      0  0.993  OK
+perpart      1196.0      726.9     1922.9      180651973       145177    943  0.993  OK
+pilot          95.0      727.0      822.0      172972907       145177    593  0.993  OK
+size          338.2      726.8     1065.0      178483832       145177    105  0.993  OK
+cape           48.0      746.0      793.9      172715709       145177     64  0.993  OK
+capeH          40.3      725.8      766.1      172644750       145177     64  0.993  OK
+>>> R3 W1 h=1 stress
+loaded 123254 records, 1000 partitions, 72174951 pairs in 314 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (2671 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.3      772.4      787.7      177720390       145177      0  0.993  OK
+perpart      1230.6      743.6     1974.2      178395381       145177    522  0.993  OK
+pilot          91.9      729.1      821.0      172743513       145177    563  0.993  OK
+size          339.0      750.2     1089.2      178360653       145177    123  0.993  OK
+cape           37.7      736.5      774.2      172667488       145177    133  0.993  OK
+capeH          36.8      739.4      776.3      172356550       145177     92  0.993  OK
+>>> R3 W2 h=0 default
+loaded 123254 records, 1000 partitions, 72174951 pairs in 331 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (2067 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.2      544.4      557.6      225234844        75330      0  1.000  OK
+perpart       968.6      568.2     1536.8      236198381        75330   1000  1.000  OK
+pilot          75.0      567.3      642.3      225294779        75330    365  1.000  OK
+size          244.8      538.5      783.3      225234844        75330      0  1.000  OK
+cape           43.2      554.6      597.8      225234844        75330      0  1.000  OK
+capeH          40.7      555.3      596.0      225234844        75330      0  1.000  OK
+>>> R3 W2 h=0 stress
+loaded 123254 records, 1000 partitions, 72174951 pairs in 338 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (2544 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         15.4      655.1      670.5      225213343        75330      0  1.000  OK
+perpart      1106.9      589.8     1696.7      225212176        75330     26  1.000  OK
+pilot          82.5      606.0      688.6      225211390        75330     50  1.000  OK
+size          329.1      671.3     1000.4      225213341        75330      2  1.000  OK
+cape           42.8      680.4      723.2      225213047        75330      1  1.000  OK
+capeH          39.4      665.4      704.9      225213343        75330      0  1.000  OK
+>>> R3 W2 h=0.5 default
+loaded 123254 records, 1000 partitions, 72174951 pairs in 388 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (2086 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.1      744.9      758.0      240195038        95773      0  1.000  OK
+perpart       963.4      717.2     1680.6      217622337        95773    994  1.000  OK
+pilot          85.0      764.7      849.8      217655236        95773    437  1.000  OK
+size          303.9      762.3     1066.2      218067794        95773     51  1.000  OK
+cape           42.6      750.7      793.3      218074006        95773     51  1.000  OK
+capeH          34.5      754.2      788.7      217509496        95773     51  1.000  OK
+>>> R3 W2 h=0.5 stress
+loaded 123254 records, 1000 partitions, 72174951 pairs in 306 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (2078 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.1      682.2      695.3      240154136        95773      0  1.000  OK
+perpart       946.6      639.4     1586.0      217613222        95773    313  1.000  OK
+pilot          74.9      634.7      709.6      217622475        95773    286  1.000  OK
+size          257.0      638.1      895.0      218065599        95773     76  1.000  OK
+cape           30.0      645.6      675.5      218071494        95773     65  1.000  OK
+capeH          32.7      648.8      681.6      217343245        95773     46  1.000  OK
+>>> R3 W2 h=1 default
+loaded 123254 records, 1000 partitions, 72174951 pairs in 340 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (1865 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.7      835.5      848.2      243981982       100993      0  1.000  OK
+perpart       940.7      660.8     1601.5      220351749       100993    999  1.000  OK
+pilot          67.2      684.0      751.2      214474979       100993    593  1.000  OK
+size          249.7      766.2     1016.0      221147574       100993    115  1.000  OK
+cape           30.4      705.5      735.9      215234857       100993    115  1.000  OK
+capeH          31.1      673.2      704.2      215180162       100993    115  1.000  OK
+>>> R3 W2 h=1 stress
+loaded 123254 records, 1000 partitions, 72174951 pairs in 305 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (2032 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.0      865.5      878.4      254499165       100993      0  1.000  OK
+perpart       856.4      668.3     1524.7      230653895       100993    416  1.000  OK
+pilot          67.7      669.3      737.0      224917135       100993    432  1.000  OK
+size          270.6      702.6      973.2      231349937       100993    125  1.000  OK
+cape           32.9      673.8      706.8      225651724       100993    125  1.000  OK
+capeH          32.6      721.0      753.5      225592105       100993    122  1.000  OK
+>>> R3 W3 h=0 default
+loaded 123254 records, 1000 partitions, 72174951 pairs in 291 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (1975 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.9      240.5      253.5      238557354        73328      0  0.973  OK
+perpart       846.6      247.7     1094.3      238551923        73328    723  0.973  OK
+pilot          68.1      235.5      303.6      238557326        73328      2  0.973  OK
+size          125.4      236.1      361.5      238557354        73328      0  0.973  OK
+cape           22.6      242.1      264.7      238557354        73328      0  0.973  OK
+capeH          22.1      231.9      253.9      238557354        73328      0  0.973  OK
+>>> R3 W3 h=0 stress
+loaded 123254 records, 1000 partitions, 72174951 pairs in 297 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (1995 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.8      239.9      252.7      238557354        73328      0  0.973  OK
+perpart       844.4      243.1     1087.6      238551923        73328    723  0.973  OK
+pilot          68.9      234.3      303.2      238556553        73328    166  0.973  OK
+size          121.7      239.0      360.7      238556036        73328     54  0.973  OK
+cape           21.9      240.2      262.1      238557367        73328      2  0.973  OK
+capeH          21.5      235.1      256.6      238557354        73328      0  0.973  OK
+>>> R3 W3 h=0.5 default
+loaded 123254 records, 1000 partitions, 72174951 pairs in 295 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (1861 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         13.1      281.7      294.8      245397678        73672      0  0.976  OK
+perpart       961.9      298.5     1260.4      231192156        73672    773  0.976  OK
+pilot          72.3      295.0      367.3      231437328        73672    198  0.976  OK
+size          147.7      295.5      443.2      231779969        73672     28  0.976  OK
+cape           28.4      287.3      315.7      231815182        73672     24  0.976  OK
+capeH          26.9      281.1      308.0      231873295        73672     19  0.976  OK
+>>> R3 W3 h=0.5 stress
+loaded 123254 records, 1000 partitions, 72174951 pairs in 310 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (1893 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.8      282.2      295.0      245387531        73672      0  0.976  OK
+perpart       856.0      275.4     1131.4      228312798        73672    544  0.976  OK
+pilot          70.9      285.1      356.1      228705187        73672    602  0.976  OK
+size          187.6      279.2      466.8      228858510        73672     93  0.976  OK
+cape           26.1      282.8      308.9      229148335        73672     80  0.976  OK
+capeH          26.4      274.5      300.9      229173674        73672     38  0.976  OK
+>>> R3 W3 h=1 default
+loaded 123254 records, 1000 partitions, 72174951 pairs in 301 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (2009 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.7      421.0      433.6      252238279        74471      0  0.980  OK
+perpart       862.8      409.2     1272.0      242678575        74471    901  0.980  OK
+pilot          70.7      439.6      510.3      243540631        74471    392  0.980  OK
+size          205.1      466.1      671.2      244377182        74471     62  0.980  OK
+cape           36.6      441.6      478.2      244550703        74471     49  0.980  OK
+capeH          36.9      422.2      459.1      244623695        74471     38  0.980  OK
+>>> R3 W3 h=1 stress
+loaded 123254 records, 1000 partitions, 72174951 pairs in 330 ms; threads=12
+audit written to results/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv (1998 ms)
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         12.8      429.0      441.8      252238279        74471      0  0.980  OK
+perpart       874.3      418.9     1293.2      242655751        74471    901  0.980  OK
+pilot          73.9      414.0      487.9      230952461        74471    661  0.980  OK
+size          170.8      411.8      582.6      243440881        74471    148  0.980  OK
+cape           24.5      408.1      432.5      231817638        74471    106  0.980  OK
+capeH          26.9      411.7      438.6      232104473        74471     73  0.980  OK
+== R4: GPU (CPU cost model and GPU cost model), 5 timed kernels each
+>>> R4 W2 h=0 cpu-model
+GPU NVIDIA GeForce RTX 4070 (46 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 27.5 MB in 204.5 ms; CPU threads=12
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.3     520.5     520.8      225234844        75330      0 
+fixed    gpu        0.2      21.3      21.5      225234844        75330      0 OK
+global   cpu       13.3     519.8     533.1      225234844        75330      0 
+global   gpu       15.0      18.3      33.3      225234844        75330      0 OK
+perpart  cpu      959.7     568.6    1528.2      236416667        75330   1000 
+perpart  gpu      973.4      21.1     994.5      236416667        75330   1000 OK
+cape     cpu       42.2     559.4     601.7      225234844        75330      0 
+cape     gpu       43.1      18.3      61.4      225234844        75330      0 OK
+>>> R4 W2 h=0 gpu-model
+GPU NVIDIA GeForce RTX 4070 (46 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 27.5 MB in 153.6 ms; CPU threads=12
+  ns/unit  CPU: brand_eq=3.817 cat_eq=2.559 price_close=3.946 title_jac=3.546 desc_jac=2.884 model_ed=0.904 title_ed=0.871
+  ns/unit  GPU: brand_eq=0.0197 cat_eq=0.0199 price_close=0.0196 title_jac=0.0076 desc_jac=0.0137 model_ed=0.0041 title_ed=0.0063
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.3     529.6     529.9      225234844        75330      0 
+fixed    gpu        0.2      18.3      18.5      225234844        75330      0 OK
+global   cpu       13.0     509.7     522.7      225234844        75330      0 
+global   gpu       15.0      18.9      33.8      225234844        75330      0 OK
+perpart  cpu      883.5     566.6    1450.1      236377812        75330   1000 
+perpart  gpu      897.6      20.7     918.3      225215005        75330    996 OK
+cape     cpu       38.0     518.1     556.1      225234844        75330      0 
+cape     gpu       15.6      21.2      36.8      225234844        75330      0 OK
+>>> R4 W2 h=0.5 cpu-model
+GPU NVIDIA GeForce RTX 4070 (46 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 28.2 MB in 125.5 ms; CPU threads=12
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.3     652.2     652.5      240195038        95773      0 
+fixed    gpu        0.2      23.0      23.2      240195038        95773      0 OK
+global   cpu       13.1     679.4     692.5      240195038        95773      0 
+global   gpu       15.8      25.5      41.2      240195038        95773      0 OK
+perpart  cpu     1038.6     936.8    1975.4      226346545        95773   1000 
+perpart  gpu      952.1      23.6     975.7      226346545        95773   1000 OK
+cape     cpu       39.5     663.8     703.3      217231293        95773     51 
+cape     gpu       52.9      22.2      75.1      217231293        95773     51 OK
+>>> R4 W2 h=0.5 gpu-model
+GPU NVIDIA GeForce RTX 4070 (46 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 28.2 MB in 133.4 ms; CPU threads=12
+  ns/unit  CPU: brand_eq=5.034 cat_eq=2.498 price_close=3.706 title_jac=4.224 desc_jac=2.887 model_ed=0.916 title_ed=0.891
+  ns/unit  GPU: brand_eq=0.0205 cat_eq=0.0184 price_close=0.0198 title_jac=0.0077 desc_jac=0.0139 model_ed=0.0043 title_ed=0.0062
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.3     683.2     683.5      240195038        95773      0 
+fixed    gpu        0.2      24.5      24.7      240195038        95773      0 OK
+global   cpu       13.8     658.0     671.7      240195038        95773      0 
+global   gpu       15.3      22.6      38.0      240195038        95773      0 OK
+perpart  cpu      876.2     645.7    1521.9      226478361        95773   1000 
+perpart  gpu      891.0      25.4     916.4      216239086        95773    994 OK
+cape     cpu       43.0     679.5     722.5      217201471        95773     54 
+cape     gpu       15.6      22.3      37.9      223662021        95773      1 OK
+>>> R4 W2 h=1 cpu-model
+GPU NVIDIA GeForce RTX 4070 (46 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 28.7 MB in 135.4 ms; CPU threads=12
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.3     866.4     866.7      243981982       100993      0 
+fixed    gpu        0.2      39.3      39.5      243981982       100993      0 OK
+global   cpu       12.7     865.1     877.7      243981982       100993      0 
+global   gpu       15.0      38.1      53.1      243981982       100993      0 OK
+perpart  cpu      985.7     782.3    1768.0      211990506       100993    999 
+perpart  gpu      905.3      44.1     949.4      211990506       100993    999 OK
+cape     cpu       29.1     876.7     905.8      214343175       100993    115 
+cape     gpu       41.9      38.6      80.5      214343175       100993    115 OK
+>>> R4 W2 h=1 gpu-model
+GPU NVIDIA GeForce RTX 4070 (46 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 28.7 MB in 136.5 ms; CPU threads=12
+  ns/unit  CPU: brand_eq=3.904 cat_eq=2.660 price_close=3.794 title_jac=3.696 desc_jac=2.800 model_ed=0.912 title_ed=0.894
+  ns/unit  GPU: brand_eq=0.0204 cat_eq=0.0195 price_close=0.0197 title_jac=0.0077 desc_jac=0.0139 model_ed=0.0045 title_ed=0.0062
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.3     817.9     818.2      243981982       100993      0 
+fixed    gpu        0.2      39.4      39.6      243981982       100993      0 OK
+global   cpu       13.0     799.1     812.1      243981982       100993      0 
+global   gpu       15.8      39.5      55.3      243981982       100993      0 OK
+perpart  cpu      894.8     726.1    1620.9      222145828       100993   1000 
+perpart  gpu      967.5      43.8    1011.3      211601613       100993    999 OK
+cape     cpu       37.6     735.1     772.7      215630869       100993    118 
+cape     gpu       16.5      38.6      55.1      222967644       100993      4 OK
+>>> R4 W1 h=1 gpu-model
+GPU NVIDIA GeForce RTX 4070 (46 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 28.7 MB in 126.0 ms; CPU threads=12
+  ns/unit  CPU: brand_eq=3.977 cat_eq=2.649 price_close=4.022 title_jac=3.717 desc_jac=2.666 model_ed=0.891 title_ed=0.873
+  ns/unit  GPU: brand_eq=0.0204 cat_eq=0.0196 price_close=0.0184 title_jac=0.0077 desc_jac=0.0139 model_ed=0.0045 title_ed=0.0062
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.4    2468.4    2468.8      305533610       145177      0 
+fixed    gpu        0.3      71.4      71.6      305533610       145177      0 OK
+global   cpu       16.8     726.2     743.0      177805347       145177      0 
+global   gpu       17.7      26.0      43.7      177720390       145177      0 OK
+perpart  cpu     1145.6     691.1    1836.7      175572487       145177    925 
+perpart  gpu     1185.5      26.1    1211.6      177905208       145177    484 OK
+cape     cpu       40.2     710.6     750.8      172696174       145177     67 
+cape     gpu       18.7      27.4      46.2      172836247       145177      1 OK
+>>> R4 W3 h=1 gpu-model
+GPU NVIDIA GeForce RTX 4070 (46 SMs), 123254 records, 1000 partitions, 72174951 pairs, uploaded 28.7 MB in 141.5 ms; CPU threads=12
+  ns/unit  CPU: brand_eq=4.236 cat_eq=2.081 price_close=3.420 title_jac=3.607 desc_jac=2.693 model_ed=0.892 title_ed=0.871
+  ns/unit  GPU: brand_eq=0.0222 cat_eq=0.0195 price_close=0.0202 title_jac=0.0077 desc_jac=0.0139 model_ed=0.0045 title_ed=0.0062
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu        0.3    1489.6    1489.8      147122005        74471      0 
+fixed    gpu        0.2      58.1      58.3      147122005        74471      0 OK
+global   cpu       13.3     523.0     536.2      252238279        74471      0 
+global   gpu       15.9      28.1      44.0      252238279        74471      0 OK
+perpart  cpu     1016.9     464.0    1480.8      225505713        74471    901 
+perpart  gpu     1014.7      26.5    1041.2      223374738        74471    901 OK
+cape     cpu       35.1     469.5     504.6      228607319        74471     76 
+cape     gpu       15.9      26.9      42.7      236160436        74471      3 OK
+hash mismatches in log: 0
+failed runs: 0

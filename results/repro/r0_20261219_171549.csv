@@ -1,0 +1,2 @@
+label,strategy,threads,records,partitions,pairs,plan_ms,exec_ms,total_ms,evals,ev_brand_eq,ev_cat_eq,ev_price_close,ev_title_jac,ev_desc_jac,ev_model_ed,ev_title_ed,candidates,hash,pair_completeness,local_plans,sampled_parts,sample_pairs,s0,smax,z,min_gain
+R0,W2,h=1,seed=1,fixed,12,123254,1000,72174951,0.240,856.271,856.511,243981982,72113683,7494709,72074010,72174951,5218741,14656327,249561,100993,9c84af82bd85da80,0.99974,0,0,0,128,2048,1.645,0.050
