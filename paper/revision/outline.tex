@@ -1,0 +1,220 @@
+% Build in paper/revision with pdflatex -halt-on-error outline.tex (twice).
+% This working outline leaves the earlier paper/main.tex untouched.
+% Preserve the figure IDs when exporting Faizan's plots. See README.md.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{graphicx,amsmath,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{muted}{HTML}{465F71}
+\definecolor{mist}{HTML}{EBF5F4}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={CAPE-ER | Working paper outline},pdfauthor={M Muhib Khan and M Faizan Mahdi}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}CAPE-ER\quad\color{teal} / \quad RESEARCH OUTLINE}
+\fancyhead[R]{\sffamily\small\color{muted}CS-426 \quad Air University}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Working draft \quad / \quad Evidence revision \texttt{2e8d21a}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{10pt}{4pt}{\sffamily\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{7pt}{2pt}{\sffamily\large\bfseries\color{teal}}}
+\makeatother
+\newcommand{\lead}[1]{\textsf{\textbf{\color{teal}#1}}\enspace}
+% Keep these page boundaries for review. Switch to \outlinefalse for flowing text.
+\newif\ifoutline
+\outlinetrue
+\newcommand{\sheet}{\ifoutline\clearpage\fi}
+\newcommand{\plotplace}[3]{%
+  \IfFileExists{figures/#1.pdf}{%
+    \begin{figure}[htbp]\centering
+    \includegraphics[width=\linewidth,height=.39\textheight,keepaspectratio]{figures/#1.pdf}
+    \caption{#3}\label{fig:#1}\end{figure}%
+  }{%
+    \par\begingroup\setlength{\fboxsep}{7pt}\noindent
+    \colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\sffamily
+      \textbf{\color{teal}#2}\enspace\color{ink}#3}}\par\endgroup
+  }}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{24.88}{27}\selectfont
+When Does Partition-Specific Planning Pay Off in Parallel Entity Blocking?\par}
+{\sffamily\large\color{teal}CAPE-ER on synthetic and real workloads\par}
+{\sffamily M Muhib Khan (231567) \qquad M Faizan Mahdi (231594)\par}
+{\small Department of Computer Science, Air University, Islamabad, Pakistan\par}
+
+\section*{Working abstract}
+Rule-based blocking can save work by testing inexpensive, selective predicates first. Searching for a different order in every partition can also cost more than it saves. We study CAPE-ER, a selective planner, and CAPE-Cost, a version that budgets the search. On heterogeneous synthetic data, frozen CAPE-Cost plans reduced execution time by a median of 17.10\% across nine desktop seed combinations for one rule set. Including planning, median savings across the broader high-heterogeneity sweep were 9.89\% and 10.18\% on two CPUs. Across 27 product-data settings per machine, the shared global plan remained competitive, with median CAPE-Cost savings of $-1.56\%$ and $-1.72\%$. We found no consistent advantage for the final confidence margin. With profiled capacity weights, two machines achieved $1.82\times$ and $1.51\times$ processing speedups on synthetic and product inputs. An analysis of assigned pairs shows why counting pairs can miss differences in computational work.
+
+\section{Introduction}
+Two equally large blocks of offers can take different times to process. One may contain long titles, another short ones. A faster order is possible only if changing which tests run first can avoid enough work. A local plan must also recover the time spent finding it.
+
+\lead{Motivation}HyperBlocker generates a plan during preprocessing and reuses it across partitions \cite{hb}. We hold the blocking key, candidate universe, predicate definitions and thresholds fixed within each comparison. We ask when a partition should depart from a shared plan.
+
+\subsection{Research questions}
+\lead{RQ1}When does selective planning reduce measured planning plus execution time relative to a global plan, and what changes when the plans are frozen?
+
+\lead{RQ2}Does a confidence margin improve the deployment decision beyond a point estimate under the same search policy? What does the fallback cost?
+
+\lead{RQ3}How does the planner scale within and across machines, and how closely does assignment by pair count balance computational work?
+
+\lead{Contribution}We separate the cost of finding an order from its execution benefit, test the incremental value of the confidence margin, and examine how variation in pair cost affects distributed scheduling. A separate DBLP-ACM study tests the original motivation in the released GPU system.
+
+\lead{Scope}The key distinction is between a block that is expensive to process and one whose cost can be reduced by reordering predicates. We measure the first through assigned work and the second through paired comparisons of alternative plans.
+
+\sheet
+\section{Background and problem formulation}
+\subsection{Blocking and order selection}
+A blocking key limits the pairs presented to a set of rules. Let $B_q$ be a disjoint block of $n_q$ records. A self-join evaluates $N_q=n_q(n_q-1)/2$ unordered pairs. The DBLP-ACM task uses cross-table pairs. For a given pair $x$, the candidate decision is
+\[
+  F(x)=\bigvee_{j=1}^{m}\ \bigwedge_{p\in R_j}p(x).
+\]
+Execution stops at a false conjunct or a satisfied rule and reuses a predicate result within the pair. Permuting pure predicates within a rule or permuting the rules preserves $F$. This argument says nothing about true links excluded by the blocking key.
+
+\lead{Prior work}HyperBlocker orders predicates and traverses an execution tree \cite{hb}. Adaptive filter ordering studies the trade-off between adaptation and its overhead \cite{babu}. Here the unit of choice is one partition of an already blocked batch. A plan can change both the rules visited and the cost of predicates reached.
+
+\section{Selective planning in CAPE-ER}
+\subsection{The original gate and its revision}
+The initial planner screens for sufficient work and grows a paired sample. It searches and scores on the same local observations. The held-out variant separates these roles. CAPE-Cost adds an admission estimate, a shared discovery budget and sparse overrides. Each CPU run pays for screening and rejected searches.
+
+\lead{1. Estimate}Fit predicate costs, draw a global sample stratified by pair count (target 4,096), and evaluate rule permutations with greedy predicate ordering. Keep the declared order if the proposed alternative fails the 5\% modeled improvement threshold.
+
+\lead{2. Admit}Let $G_q=N_q\hat c_G/L$ estimate elapsed global execution on a block using effective execution lanes $L$. For $N_q\geq4$, admit when $0.10G_q$ exceeds the estimated pilot cost per planning lane plus switch cost. Schedule eligible blocks largest first in waves. The default budget of $0.03\sum_q G_q$ is soft. Screening and the final wave can overshoot it.
+
+\lead{3. Search and validate}Alternate unique local draws between training and validation. Grow from 128 to at most 2,048 draws, capped by available pairs. On validation pairs compute modeled differences $d_i=c_G(x_i)-c_q(x_i)$. With $v$ validation pairs, use
+\[
+  L_q=\frac{N_q}{L}\left(\bar d-z_\star s_d/\sqrt{v}\right),\qquad
+  L_q>\max\{0.05\,G_{q,\mathrm{val}},\,C_{\mathrm{switch}}\}.
+\]
+Here $G_{q,\mathrm{val}}$ uses validation costs and $z_\star$ adjusts a one-sided normal margin for planned looks. The switch cost defaults to zero. Grow only if the upper estimate and remaining budget justify another search. Otherwise fall back. The adoption test charges remaining costs. Batch timings establish net benefit after all work already spent.
+
+\lead{4. Isolate the margin}The costPoint control retains the same stopping policy and permits adoption on the final mean. Timing-dependent budgets can change sampled blocks. The margin is a decision heuristic with no simultaneous guarantee across partitions.
+
+\sheet
+\section{Implementation and experimental design}
+\subsection{Systems and datasets}
+\lead{Platforms}We ran Ubuntu under WSL2 on a Ryzen 5 5600X desktop (12 threads, RTX 4070) and an i7-13650HX laptop (20 threads, RTX 4050 Laptop). OpenMP schedules row chunks within a host. CUDA uses a dense device plan table. The two-host study uses one CPU MPI rank per machine with replicated inputs.
+
+\lead{Synthetic}We use 1,000 skewed partitions and 72,174,951 pairs. With probability $h\in\{0,0.5,1\}$ a partition draws a profile affecting title vocabulary, description templates, brand/category concentration, price spread or model family. At $h=0$ the generating profile is shared. Data seeds 4--6 and rule sets W1--W3 give nine settings per level.
+
+\lead{Products}Nested, cluster-preserving PDC2020-C samples \cite{wdc} contain 100,012, 250,224 and 501,078 offers. Three keys (brand, predicted category and brand, predicted category and price band) cross three rule sets, giving 27 settings per host. Categories use per-offer predictions \cite{cats}. Scale checks use brand W2 at approximately 1M and 2M. Cluster identities are noisy reference labels.
+
+\lead{Rules}W2 accepts a pair if any one of three conjunctions holds. In declared order these test (i) title and description Jaccard similarity plus model edit similarity, (ii) brand and category equality plus description similarity, or (iii) price proximity plus model and title edit similarity. A predicate computed once can serve another rule.
+
+\subsection{Controls and outcomes}
+\begin{center}\small
+\begin{tabular}{@{}p{.26\linewidth}p{.68\linewidth}@{}}
+\toprule
+\textbf{Comparison} & \textbf{Question isolated}\\\midrule
+Fixed / Global / PerPart & Original suite. Declared order, one optimized order, or a search in every nonempty pair block with global fallback.\\
+GlobalSparse & Main control. One shared plan with the same sparse host representation as CAPE-Cost.\\
+CAPE / costPoint & Effect of the revision versus the original gate, and of the final confidence margin versus a mean decision.\\
+GlobalReplay & Identical frozen plan executed twice to show timing variability.\\
+AuditSelected & More extensive local search with held-out scoring. Its output is an exploratory reference.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Timing}For each paired repetition, compute $100(1-T_{\mathrm{method}}/T_{\mathrm{baseline}})$. Positive values mean time saved. In the CAPE-Cost CPU sweep, $T=P+E$ charges planning and execution and excludes loading, common calibration and chunk construction. Take the median of five paired repetitions, then the median across settings. Strategies run in shuffled order.
+
+\lead{Replay}Freeze each plan once per input and planner seed. After warm-up, rotate six strategies through six positions. Report the median within-round saving using $E$ alone. An estimated net saving after $k$ uses is $k\,\mathrm{median}(E_G-E_C)-(P_C-P_G)$. Repetitions share plans. Planning variability within a cell and repeated deployment were not measured.
+
+\lead{Correctness}Check counts, candidate checksums and retained reference matches within each input and rule set. Count predicates actually computed. Report reference recall within blocks separately from losses at key formation. In the DBLP-ACM adapter compare sorted output IDs, including multiplicity, against a CPU reference.
+
+\sheet
+\section{When does a local plan pay off?}
+\subsection{RQ1. Measured savings including discovery}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+\textbf{Workload} & \textbf{Settings per host} & \textbf{Desktop} & \textbf{Laptop}\\\midrule
+Synthetic $h=0$   & 9  & $-0.24\%$ & $-3.79\%$\\
+Synthetic $h=0.5$ & 9  & $+3.71\%$ & $+4.15\%$\\
+Synthetic $h=1$   & 9  & $+9.89\%$ & $+10.18\%$\\
+PDC2020-C grid    & 27 & $-1.56\%$ & $-1.72\%$\\\bottomrule
+\end{tabular}\\[3pt]
+{\footnotesize Median paired CPU savings of CAPE-Cost against GlobalSparse, including planning.}
+\end{center}
+Savings rose across the three synthetic levels. Seven of nine high-heterogeneity settings favored CAPE-Cost on each machine. In a separate desktop sweep at $h=1$, original CAPE saved 45.76\%, 7.10\% and 49.46\% against Fixed, Global and PerPart, respectively. Those earlier comparisons used different seeds and timing boundaries.
+
+\plotplace{01-heterogeneity}{F1 / Synthetic sweep}{Planning-inclusive savings by heterogeneity, host and strategy. The zero line denotes GlobalSparse.}
+\plotplace{03-real-grid}{F3 / Product grid}{Paired savings across the 27 conditions per host. Mark settings with no local overrides and distinguish mixed repetitions.}
+
+On products, CAPE-Cost won 5/27 desktop and 4/27 laptop settings against GlobalSparse. It beat the original CAPE in 20/27 and 22/27. The separate desktop brand W2 scale check gave $+4.07\%$ at 1M and $-1.93\%$ at 2M. The positive result did not persist.
+
+\subsection{RQ1. Frozen W2 plans}
+At $h=1$, the desktop median across three planner seeds and three data seeds was $+17.10\%$. CAPE-Cost chose 21--58 overrides among 1,000 blocks and beat both Fixed and GlobalSparse in all 54 timed rounds. Estimated one-use savings were positive in all nine cells. The laptop repeated planner seed 1 only, with a median of $+20.83\%$ over three data seeds and 18/18 wins. The matched desktop subset gave $+19.40\%$.
+
+\plotplace{02-replay}{F2 / Frozen plans}{Execution-only savings and identical-plan controls. Separate desktop seeds 1--3 from the laptop seed-1 replication.}
+
+At $h=0$, no desktop cell adopted a local plan. Median execution saving was $+0.08\%$, yet discovery left all nine estimated one-use savings negative. For the three product replays, median execution effects ranged from $-0.99\%$ to $+1.11\%$ across hosts. All six medians lay inside their respective identical-plan control ranges. The ranges are descriptive.
+
+\subsection{RQ2. Does confidence add value?}
+Against costPoint the median change on the product grid was $-0.25\%$ on the desktop and $+0.37\%$ on the laptop. Across all 27 synthetic settings the figures were $-0.15\%$ and $-0.72\%$. These comparisons do not establish a consistent benefit from the final margin.
+
+\sheet
+\section{Explaining the results}
+\subsection{Planning work and execution savings}
+For one PDC brand W2 replay at 500K, CAPE-Cost reduced predicate evaluations by 2.68\% on the desktop and 3.64\% on the laptop. Median execution savings were $-0.99\%$ and $-0.17\%$. Which predicates run and on which strings can matter more than the count.
+
+\plotplace{04-planning}{F4 / Planning cost}{Compare paired execution savings with extra planning in milliseconds. Report the median of paired net differences separately.}
+
+Six separate CPU audits scored decisions on fresh samples or all pairs in small blocks. Across the six runs, 350 adopted overrides had positive gross modeled savings. The aggregate reduction in modeled work ranged from zero to 1.03\% of the corresponding global estimate. This model uses the planner's calibrated costs. The audit cannot establish elapsed time saved.
+
+\subsection{RQ3. Scaling within and across hosts}
+A desktop strong-scaling control for the original CAPE achieved $8.27\times$ from one to twelve OpenMP threads on W2 at $h=0.5$. For the two-host CAPE-Cost experiment, each rank calibrated predicate costs locally and sampled local candidates from its assigned slices. The scheduler assigned work by pair count and split large blocks into row ranges. The profiled policy used standalone GlobalSparse throughput on synthetic seed 4 and 1M brand to evaluate seed 6 and 2M brand, respectively.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{\textbf{Synthetic W2}} & \multicolumn{2}{c}{\textbf{2M brand W2}}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Layout} & ms & Speedup & s & Speedup\\\midrule
+Faster host (laptop) & 1,023.4 & $1.00\times$ & 74.110 & $1.00\times$\\
+Profiled & 563.8 & $1.82\times$ & 48.929 & $1.51\times$\\
+Thread counts & 650.5 & $1.57\times$ & 52.681 & $1.41\times$\\
+Equal & 591.6 & $1.73\times$ & 42.388 & $1.75\times$\\\bottomrule
+\end{tabular}
+\end{center}
+Each median covers three repetitions. Speedup divides the faster standalone median by the two-host median for the same strategy. The timer includes assignment, planning, execution and result reduction. It excludes initial data replication, loading, training, calibration and MPI startup. With profiled weights, CAPE-Cost saved $14.29\%$ against GlobalSparse on synthetic data and took $0.08\%$ longer on 1,009,781,232 product pairs.
+
+\plotplace{05-scaling}{F5 / Two hosts}{All three policies, individual repetitions and the faster single-host baseline. One synthetic profiled time reached 738 ms.}
+
+\lead{Why counts can mislead}The 1M profile predicted both 2M standalone GlobalSparse execution times within 0.2\%. Under profiled assignment the laptop received 54.4\% of the pairs. A post-hoc sample using Fixed estimated 66.7\% of title edit-distance cell work there. Its execution took 65.8\% of its own standalone time.
+
+\plotplace{06-work-mix}{F6 / Assigned work}{For Fixed, compare pair share, estimated share of title edit-distance cells and execution divided by each host's own standalone time.}
+
+\sheet
+\section{External evaluation and limitations}
+\subsection{DBLP-ACM in the HyperBlocker release}
+The isolated integration uses a common, patched release harness \cite{release}. It keeps year equality first, then orders the title and author predicates. HB-Original uses the release order, HB-Global selects a common order with the CAPE optimizer, and HB-CAPE applies the original gate. The unmodified CLI was timed separately on a bounded subset. This comparison does not reproduce the paper's full scored execution-tree planner.
+
+With eight requested buckets and 18 paired trials per GPU, HB-Global reduced median paired run time versus HB-Original by 23.09\% on the RTX 4070 and 26.14\% on the RTX 4050 Laptop. HB-CAPE adopted no local plans. Its incremental paired changes versus HB-Global were $+0.05\%$ and $-0.19\%$. The gain came from global ordering.
+
+\plotplace{07-hyperblocker}{F7 / DBLP-ACM}{Show both comparisons on each GPU using run time. Keep bounded upstream checks and full input trials separate.}
+
+\lead{Separate CUDA control}On category-and-brand PDC data, CAPE-Cost beat GlobalSparse in one of nine desktop GPU settings and zero of six laptop settings. Compare only the shared 100K and 250K sizes directly. The CUDA measure charges host planning, plan upload and the fastest of five timed kernels after warm-up.
+
+\subsection{Scope and threats to validity}
+Nested subsets and repeated timings share data. Replay rounds share plans. The control range is not an equivalence test. The margin depends on calibrated work estimates, and global samples can overlap local validation. One PDC rank used fewer predicate checks yet took longer. Its calibration coefficients and rule order were not logged. The two-host study covers one machine pair and three repetitions per layout.
+
+The workload diagnostic reconstructs the assignments using the archived weights. It samples 300,000 pairs per rank per policy with replacement. A reached title edit contributes the product of the two title byte lengths. Other pairs contribute zero. This explains a difference in assigned work for one predicate. Per-partition execution times were not collected.
+
+\section{Conclusion}
+Selective planning repaid its search in most high-heterogeneity synthetic settings. On products, differences in assigned work did not yield consistent gains from reordering. A future test should hold machine weights fixed and compare pair counts with estimated predicate work for assignment.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{hb} X. Zhu, M. Xie, T. Deng and Q. Zhang. \href{https://www.vldb.org/pvldb/vol18/p308-xie.pdf}{HyperBlocker: Accelerating Rule-based Blocking in Entity Resolution using GPUs}. PVLDB 18(2), 308--321, 2024. See Section 4.2.
+\bibitem{babu} S. Babu et al. \href{https://doi.org/10.1145/1007568.1007615}{Adaptive ordering of pipelined stream filters}. SIGMOD, 407--418, 2004.
+\bibitem{wdc} Web Data Commons. \href{https://webdatacommons.org/largescaleproductcorpus/wdc-products/index.html}{WDC Products benchmark and PDC2020-C corpus}.
+\bibitem{cats} J. L. Garza Garza, R. Peeters and C. Bizer. \href{https://webdatacommons.org/largescaleproductcorpus/wdc-products/categorization/}{WDC-24 product categorization and per-offer predictions}.
+\bibitem{release} \href{https://github.com/SICS-Fundamental-Research-Center/HyperBlocker/tree/8f50c31e0a5b796624b9c709e623e503c8aee968}{HyperBlocker public release, revision \texttt{8f50c31}}. \href{https://github.com/Fazi5/cape-er/tree/2e8d21a/results}{CAPE-ER evidence archive, revision \texttt{2e8d21a}}.
+\end{thebibliography}
+\endgroup
+\end{document}
