@@ -1,0 +1,189 @@
+./core/components/execution_plan_generator.h(40): warning #940-D: missing return statement at end of non-void function "sics::hyperblocker::core::components::SerializedExecutionPlan::VerifyPred"
+    }
+    ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+./core/gpu/kernel_data_structures/kernel_bitmap.cuh(19): warning #20012-D: __global__ annotation is ignored on a non-virtual function("KernelBitmap") that is explicitly defaulted on its first declaration
+    __attribute__((global)) KernelBitmap() = default;
+                   ^
+
+./core/gpu/kernel_data_structures/kernel_bitmap.cuh(17): warning #1866-D: attribute does not apply to any entity
+  __attribute__((global)) class KernelBitmap {
+                 ^
+
+core/gpu/global_func.cuh(14): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  using sics::hyperblocker::core::gpu::KernelBitmap;
+        ^
+
+run_hyperblocker.cu(22): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_data_l[2]; clstring* const FLAGS_nodata_l = ::fLS:: dont_pass0toDEFINE_string(s_data_l[0].s, ""); static google::FlagRegisterer o_data_l( "data_l", "input dir 2.", "run_hyperblocker.cu", FLAGS_nodata_l, new (s_data_l[1].s) clstring(*FLAGS_nodata_l)); static StringFlagDestructor d_data_l(s_data_l[0].s, s_data_l[1].s); extern clstring& FLAGS_data_l; using fLS::FLAGS_data_l; clstring& FLAGS_data_l = *FLAGS_nodata_l; } using fLS::FLAGS_data_l;
+                        ^
+
+run_hyperblocker.cu(22): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_data_l[2]; clstring* const FLAGS_nodata_l = ::fLS:: dont_pass0toDEFINE_string(s_data_l[0].s, ""); static google::FlagRegisterer o_data_l( "data_l", "input dir 2.", "run_hyperblocker.cu", FLAGS_nodata_l, new (s_data_l[1].s) clstring(*FLAGS_nodata_l)); static StringFlagDestructor d_data_l(s_data_l[0].s, s_data_l[1].s); extern clstring& FLAGS_data_l; using fLS::FLAGS_data_l; clstring& FLAGS_data_l = *FLAGS_nodata_l; } using fLS::FLAGS_data_l;
+                                               ^
+
+run_hyperblocker.cu(22): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_data_l[2]; clstring* const FLAGS_nodata_l = ::fLS:: dont_pass0toDEFINE_string(s_data_l[0].s, ""); static google::FlagRegisterer o_data_l( "data_l", "input dir 2.", "run_hyperblocker.cu", FLAGS_nodata_l, new (s_data_l[1].s) clstring(*FLAGS_nodata_l)); static StringFlagDestructor d_data_l(s_data_l[0].s, s_data_l[1].s); extern clstring& FLAGS_data_l; using fLS::FLAGS_data_l; clstring& FLAGS_data_l = *FLAGS_nodata_l; } using fLS::FLAGS_data_l;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^
+
+run_hyperblocker.cu(23): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_data_r[2]; clstring* const FLAGS_nodata_r = ::fLS:: dont_pass0toDEFINE_string(s_data_r[0].s, ""); static google::FlagRegisterer o_data_r( "data_r", "input dir 1.", "run_hyperblocker.cu", FLAGS_nodata_r, new (s_data_r[1].s) clstring(*FLAGS_nodata_r)); static StringFlagDestructor d_data_r(s_data_r[0].s, s_data_r[1].s); extern clstring& FLAGS_data_r; using fLS::FLAGS_data_r; clstring& FLAGS_data_r = *FLAGS_nodata_r; } using fLS::FLAGS_data_r;
+                        ^
+
+run_hyperblocker.cu(23): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_data_r[2]; clstring* const FLAGS_nodata_r = ::fLS:: dont_pass0toDEFINE_string(s_data_r[0].s, ""); static google::FlagRegisterer o_data_r( "data_r", "input dir 1.", "run_hyperblocker.cu", FLAGS_nodata_r, new (s_data_r[1].s) clstring(*FLAGS_nodata_r)); static StringFlagDestructor d_data_r(s_data_r[0].s, s_data_r[1].s); extern clstring& FLAGS_data_r; using fLS::FLAGS_data_r; clstring& FLAGS_data_r = *FLAGS_nodata_r; } using fLS::FLAGS_data_r;
+                                               ^
+
+run_hyperblocker.cu(23): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_data_r[2]; clstring* const FLAGS_nodata_r = ::fLS:: dont_pass0toDEFINE_string(s_data_r[0].s, ""); static google::FlagRegisterer o_data_r( "data_r", "input dir 1.", "run_hyperblocker.cu", FLAGS_nodata_r, new (s_data_r[1].s) clstring(*FLAGS_nodata_r)); static StringFlagDestructor d_data_r(s_data_r[0].s, s_data_r[1].s); extern clstring& FLAGS_data_r; using fLS::FLAGS_data_r; clstring& FLAGS_data_r = *FLAGS_nodata_r; } using fLS::FLAGS_data_r;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^
+
+run_hyperblocker.cu(25): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_rule_dir[2]; clstring* const FLAGS_norule_dir = ::fLS:: dont_pass0toDEFINE_string(s_rule_dir[0].s, ""); static google::FlagRegisterer o_rule_dir( "rule_dir", "root path of rules.", "run_hyperblocker.cu", FLAGS_norule_dir, new (s_rule_dir[1].s) clstring(*FLAGS_norule_dir)); static StringFlagDestructor d_rule_dir(s_rule_dir[0].s, s_rule_dir[1].s); extern clstring& FLAGS_rule_dir; using fLS::FLAGS_rule_dir; clstring& FLAGS_rule_dir = *FLAGS_norule_dir; } using fLS::FLAGS_rule_dir;
+                        ^
+
+run_hyperblocker.cu(25): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_rule_dir[2]; clstring* const FLAGS_norule_dir = ::fLS:: dont_pass0toDEFINE_string(s_rule_dir[0].s, ""); static google::FlagRegisterer o_rule_dir( "rule_dir", "root path of rules.", "run_hyperblocker.cu", FLAGS_norule_dir, new (s_rule_dir[1].s) clstring(*FLAGS_norule_dir)); static StringFlagDestructor d_rule_dir(s_rule_dir[0].s, s_rule_dir[1].s); extern clstring& FLAGS_rule_dir; using fLS::FLAGS_rule_dir; clstring& FLAGS_rule_dir = *FLAGS_norule_dir; } using fLS::FLAGS_rule_dir;
+                                               ^
+
+run_hyperblocker.cu(25): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_rule_dir[2]; clstring* const FLAGS_norule_dir = ::fLS:: dont_pass0toDEFINE_string(s_rule_dir[0].s, ""); static google::FlagRegisterer o_rule_dir( "rule_dir", "root path of rules.", "run_hyperblocker.cu", FLAGS_norule_dir, new (s_rule_dir[1].s) clstring(*FLAGS_norule_dir)); static StringFlagDestructor d_rule_dir(s_rule_dir[0].s, s_rule_dir[1].s); extern clstring& FLAGS_rule_dir; using fLS::FLAGS_rule_dir; clstring& FLAGS_rule_dir = *FLAGS_norule_dir; } using fLS::FLAGS_rule_dir;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^
+
+run_hyperblocker.cu(26): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_o[2]; clstring* const FLAGS_noo = ::fLS:: dont_pass0toDEFINE_string(s_o[0].s, ""); static google::FlagRegisterer o_o( "o", "output path.", "run_hyperblocker.cu", FLAGS_noo, new (s_o[1].s) clstring(*FLAGS_noo)); static StringFlagDestructor d_o(s_o[0].s, s_o[1].s); extern clstring& FLAGS_o; using fLS::FLAGS_o; clstring& FLAGS_o = *FLAGS_noo; } using fLS::FLAGS_o;
+                        ^
+
+run_hyperblocker.cu(26): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_o[2]; clstring* const FLAGS_noo = ::fLS:: dont_pass0toDEFINE_string(s_o[0].s, ""); static google::FlagRegisterer o_o( "o", "output path.", "run_hyperblocker.cu", FLAGS_noo, new (s_o[1].s) clstring(*FLAGS_noo)); static StringFlagDestructor d_o(s_o[0].s, s_o[1].s); extern clstring& FLAGS_o; using fLS::FLAGS_o; clstring& FLAGS_o = *FLAGS_noo; } using fLS::FLAGS_o;
+                                               ^
+
+run_hyperblocker.cu(26): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_o[2]; clstring* const FLAGS_noo = ::fLS:: dont_pass0toDEFINE_string(s_o[0].s, ""); static google::FlagRegisterer o_o( "o", "output path.", "run_hyperblocker.cu", FLAGS_noo, new (s_o[1].s) clstring(*FLAGS_noo)); static StringFlagDestructor d_o(s_o[0].s, s_o[1].s); extern clstring& FLAGS_o; using fLS::FLAGS_o; clstring& FLAGS_o = *FLAGS_noo; } using fLS::FLAGS_o;
+                                                                                                                                                                                                                                                                                                                                                                                                                                              ^
+
+run_hyperblocker.cu(27): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_sep[2]; clstring* const FLAGS_nosep = ::fLS:: dont_pass0toDEFINE_string(s_sep[0].s, ","); static google::FlagRegisterer o_sep( "sep", "separator to split a line of csv file.", "run_hyperblocker.cu", FLAGS_nosep, new (s_sep[1].s) clstring(*FLAGS_nosep)); static StringFlagDestructor d_sep(s_sep[0].s, s_sep[1].s); extern clstring& FLAGS_sep; using fLS::FLAGS_sep; clstring& FLAGS_sep = *FLAGS_nosep; } using fLS::FLAGS_sep;
+                        ^
+
+run_hyperblocker.cu(27): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_sep[2]; clstring* const FLAGS_nosep = ::fLS:: dont_pass0toDEFINE_string(s_sep[0].s, ","); static google::FlagRegisterer o_sep( "sep", "separator to split a line of csv file.", "run_hyperblocker.cu", FLAGS_nosep, new (s_sep[1].s) clstring(*FLAGS_nosep)); static StringFlagDestructor d_sep(s_sep[0].s, s_sep[1].s); extern clstring& FLAGS_sep; using fLS::FLAGS_sep; clstring& FLAGS_sep = *FLAGS_nosep; } using fLS::FLAGS_sep;
+                                               ^
+
+run_hyperblocker.cu(27): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_sep[2]; clstring* const FLAGS_nosep = ::fLS:: dont_pass0toDEFINE_string(s_sep[0].s, ","); static google::FlagRegisterer o_sep( "sep", "separator to split a line of csv file.", "run_hyperblocker.cu", FLAGS_nosep, new (s_sep[1].s) clstring(*FLAGS_nosep)); static StringFlagDestructor d_sep(s_sep[0].s, s_sep[1].s); extern clstring& FLAGS_sep; using fLS::FLAGS_sep; clstring& FLAGS_sep = *FLAGS_nosep; } using fLS::FLAGS_sep;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
+
+run_hyperblocker.cu(28): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_scheduler[2]; clstring* const FLAGS_noscheduler = ::fLS:: dont_pass0toDEFINE_string(s_scheduler[0].s, "CHBL"); static google::FlagRegisterer o_scheduler( "scheduler", "scheduler type.", "run_hyperblocker.cu", FLAGS_noscheduler, new (s_scheduler[1].s) clstring(*FLAGS_noscheduler)); static StringFlagDestructor d_scheduler(s_scheduler[0].s, s_scheduler[1].s); extern clstring& FLAGS_scheduler; using fLS::FLAGS_scheduler; clstring& FLAGS_scheduler = *FLAGS_noscheduler; } using fLS::FLAGS_scheduler;
+                        ^
+
+run_hyperblocker.cu(28): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_scheduler[2]; clstring* const FLAGS_noscheduler = ::fLS:: dont_pass0toDEFINE_string(s_scheduler[0].s, "CHBL"); static google::FlagRegisterer o_scheduler( "scheduler", "scheduler type.", "run_hyperblocker.cu", FLAGS_noscheduler, new (s_scheduler[1].s) clstring(*FLAGS_noscheduler)); static StringFlagDestructor d_scheduler(s_scheduler[0].s, s_scheduler[1].s); extern clstring& FLAGS_scheduler; using fLS::FLAGS_scheduler; clstring& FLAGS_scheduler = *FLAGS_noscheduler; } using fLS::FLAGS_scheduler;
+                                               ^
+
+run_hyperblocker.cu(28): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_scheduler[2]; clstring* const FLAGS_noscheduler = ::fLS:: dont_pass0toDEFINE_string(s_scheduler[0].s, "CHBL"); static google::FlagRegisterer o_scheduler( "scheduler", "scheduler type.", "run_hyperblocker.cu", FLAGS_noscheduler, new (s_scheduler[1].s) clstring(*FLAGS_noscheduler)); static StringFlagDestructor d_scheduler(s_scheduler[0].s, s_scheduler[1].s); extern clstring& FLAGS_scheduler; using fLS::FLAGS_scheduler; clstring& FLAGS_scheduler = *FLAGS_noscheduler; } using fLS::FLAGS_scheduler;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ^
+
+./core/components/execution_plan_generator.h(40): warning #940-D: missing return statement at end of non-void function "sics::hyperblocker::core::components::SerializedExecutionPlan::VerifyPred"
+    }
+    ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+./core/gpu/kernel_data_structures/kernel_bitmap.cuh(19): warning #20012-D: __global__ annotation is ignored on a non-virtual function("KernelBitmap") that is explicitly defaulted on its first declaration
+    __attribute__((global)) KernelBitmap() = default;
+                   ^
+
+./core/gpu/kernel_data_structures/kernel_bitmap.cuh(17): warning #1866-D: attribute does not apply to any entity
+  __attribute__((global)) class KernelBitmap {
+                 ^
+
+core/gpu/global_func.cuh(14): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  using sics::hyperblocker::core::gpu::KernelBitmap;
+        ^
+
+core/hyperblocker.cuh(156): warning #550-D: variable "cudaStatus" was set but never used
+      cudaError_t cudaStatus;
+                  ^
+
+run_hyperblocker.cu(22): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_data_l[2]; clstring* const FLAGS_nodata_l = ::fLS:: dont_pass0toDEFINE_string(s_data_l[0].s, ""); static google::FlagRegisterer o_data_l( "data_l", "input dir 2.", "run_hyperblocker.cu", FLAGS_nodata_l, new (s_data_l[1].s) clstring(*FLAGS_nodata_l)); static StringFlagDestructor d_data_l(s_data_l[0].s, s_data_l[1].s); extern clstring& FLAGS_data_l; using fLS::FLAGS_data_l; clstring& FLAGS_data_l = *FLAGS_nodata_l; } using fLS::FLAGS_data_l;
+                        ^
+
+run_hyperblocker.cu(22): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_data_l[2]; clstring* const FLAGS_nodata_l = ::fLS:: dont_pass0toDEFINE_string(s_data_l[0].s, ""); static google::FlagRegisterer o_data_l( "data_l", "input dir 2.", "run_hyperblocker.cu", FLAGS_nodata_l, new (s_data_l[1].s) clstring(*FLAGS_nodata_l)); static StringFlagDestructor d_data_l(s_data_l[0].s, s_data_l[1].s); extern clstring& FLAGS_data_l; using fLS::FLAGS_data_l; clstring& FLAGS_data_l = *FLAGS_nodata_l; } using fLS::FLAGS_data_l;
+                                               ^
+
+run_hyperblocker.cu(22): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_data_l[2]; clstring* const FLAGS_nodata_l = ::fLS:: dont_pass0toDEFINE_string(s_data_l[0].s, ""); static google::FlagRegisterer o_data_l( "data_l", "input dir 2.", "run_hyperblocker.cu", FLAGS_nodata_l, new (s_data_l[1].s) clstring(*FLAGS_nodata_l)); static StringFlagDestructor d_data_l(s_data_l[0].s, s_data_l[1].s); extern clstring& FLAGS_data_l; using fLS::FLAGS_data_l; clstring& FLAGS_data_l = *FLAGS_nodata_l; } using fLS::FLAGS_data_l;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^
+
+run_hyperblocker.cu(23): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_data_r[2]; clstring* const FLAGS_nodata_r = ::fLS:: dont_pass0toDEFINE_string(s_data_r[0].s, ""); static google::FlagRegisterer o_data_r( "data_r", "input dir 1.", "run_hyperblocker.cu", FLAGS_nodata_r, new (s_data_r[1].s) clstring(*FLAGS_nodata_r)); static StringFlagDestructor d_data_r(s_data_r[0].s, s_data_r[1].s); extern clstring& FLAGS_data_r; using fLS::FLAGS_data_r; clstring& FLAGS_data_r = *FLAGS_nodata_r; } using fLS::FLAGS_data_r;
+                        ^
+
+run_hyperblocker.cu(23): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_data_r[2]; clstring* const FLAGS_nodata_r = ::fLS:: dont_pass0toDEFINE_string(s_data_r[0].s, ""); static google::FlagRegisterer o_data_r( "data_r", "input dir 1.", "run_hyperblocker.cu", FLAGS_nodata_r, new (s_data_r[1].s) clstring(*FLAGS_nodata_r)); static StringFlagDestructor d_data_r(s_data_r[0].s, s_data_r[1].s); extern clstring& FLAGS_data_r; using fLS::FLAGS_data_r; clstring& FLAGS_data_r = *FLAGS_nodata_r; } using fLS::FLAGS_data_r;
+                                               ^
+
+run_hyperblocker.cu(23): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_data_r[2]; clstring* const FLAGS_nodata_r = ::fLS:: dont_pass0toDEFINE_string(s_data_r[0].s, ""); static google::FlagRegisterer o_data_r( "data_r", "input dir 1.", "run_hyperblocker.cu", FLAGS_nodata_r, new (s_data_r[1].s) clstring(*FLAGS_nodata_r)); static StringFlagDestructor d_data_r(s_data_r[0].s, s_data_r[1].s); extern clstring& FLAGS_data_r; using fLS::FLAGS_data_r; clstring& FLAGS_data_r = *FLAGS_nodata_r; } using fLS::FLAGS_data_r;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^
+
+run_hyperblocker.cu(25): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_rule_dir[2]; clstring* const FLAGS_norule_dir = ::fLS:: dont_pass0toDEFINE_string(s_rule_dir[0].s, ""); static google::FlagRegisterer o_rule_dir( "rule_dir", "root path of rules.", "run_hyperblocker.cu", FLAGS_norule_dir, new (s_rule_dir[1].s) clstring(*FLAGS_norule_dir)); static StringFlagDestructor d_rule_dir(s_rule_dir[0].s, s_rule_dir[1].s); extern clstring& FLAGS_rule_dir; using fLS::FLAGS_rule_dir; clstring& FLAGS_rule_dir = *FLAGS_norule_dir; } using fLS::FLAGS_rule_dir;
+                        ^
+
+run_hyperblocker.cu(25): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_rule_dir[2]; clstring* const FLAGS_norule_dir = ::fLS:: dont_pass0toDEFINE_string(s_rule_dir[0].s, ""); static google::FlagRegisterer o_rule_dir( "rule_dir", "root path of rules.", "run_hyperblocker.cu", FLAGS_norule_dir, new (s_rule_dir[1].s) clstring(*FLAGS_norule_dir)); static StringFlagDestructor d_rule_dir(s_rule_dir[0].s, s_rule_dir[1].s); extern clstring& FLAGS_rule_dir; using fLS::FLAGS_rule_dir; clstring& FLAGS_rule_dir = *FLAGS_norule_dir; } using fLS::FLAGS_rule_dir;
+                                               ^
+
+run_hyperblocker.cu(25): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_rule_dir[2]; clstring* const FLAGS_norule_dir = ::fLS:: dont_pass0toDEFINE_string(s_rule_dir[0].s, ""); static google::FlagRegisterer o_rule_dir( "rule_dir", "root path of rules.", "run_hyperblocker.cu", FLAGS_norule_dir, new (s_rule_dir[1].s) clstring(*FLAGS_norule_dir)); static StringFlagDestructor d_rule_dir(s_rule_dir[0].s, s_rule_dir[1].s); extern clstring& FLAGS_rule_dir; using fLS::FLAGS_rule_dir; clstring& FLAGS_rule_dir = *FLAGS_norule_dir; } using fLS::FLAGS_rule_dir;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^
+
+run_hyperblocker.cu(26): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_o[2]; clstring* const FLAGS_noo = ::fLS:: dont_pass0toDEFINE_string(s_o[0].s, ""); static google::FlagRegisterer o_o( "o", "output path.", "run_hyperblocker.cu", FLAGS_noo, new (s_o[1].s) clstring(*FLAGS_noo)); static StringFlagDestructor d_o(s_o[0].s, s_o[1].s); extern clstring& FLAGS_o; using fLS::FLAGS_o; clstring& FLAGS_o = *FLAGS_noo; } using fLS::FLAGS_o;
+                        ^
+
+run_hyperblocker.cu(26): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_o[2]; clstring* const FLAGS_noo = ::fLS:: dont_pass0toDEFINE_string(s_o[0].s, ""); static google::FlagRegisterer o_o( "o", "output path.", "run_hyperblocker.cu", FLAGS_noo, new (s_o[1].s) clstring(*FLAGS_noo)); static StringFlagDestructor d_o(s_o[0].s, s_o[1].s); extern clstring& FLAGS_o; using fLS::FLAGS_o; clstring& FLAGS_o = *FLAGS_noo; } using fLS::FLAGS_o;
+                                               ^
+
+run_hyperblocker.cu(26): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_o[2]; clstring* const FLAGS_noo = ::fLS:: dont_pass0toDEFINE_string(s_o[0].s, ""); static google::FlagRegisterer o_o( "o", "output path.", "run_hyperblocker.cu", FLAGS_noo, new (s_o[1].s) clstring(*FLAGS_noo)); static StringFlagDestructor d_o(s_o[0].s, s_o[1].s); extern clstring& FLAGS_o; using fLS::FLAGS_o; clstring& FLAGS_o = *FLAGS_noo; } using fLS::FLAGS_o;
+                                                                                                                                                                                                                                                                                                                                                                                                                                              ^
+
+run_hyperblocker.cu(27): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_sep[2]; clstring* const FLAGS_nosep = ::fLS:: dont_pass0toDEFINE_string(s_sep[0].s, ","); static google::FlagRegisterer o_sep( "sep", "separator to split a line of csv file.", "run_hyperblocker.cu", FLAGS_nosep, new (s_sep[1].s) clstring(*FLAGS_nosep)); static StringFlagDestructor d_sep(s_sep[0].s, s_sep[1].s); extern clstring& FLAGS_sep; using fLS::FLAGS_sep; clstring& FLAGS_sep = *FLAGS_nosep; } using fLS::FLAGS_sep;
+                        ^
+
+run_hyperblocker.cu(27): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_sep[2]; clstring* const FLAGS_nosep = ::fLS:: dont_pass0toDEFINE_string(s_sep[0].s, ","); static google::FlagRegisterer o_sep( "sep", "separator to split a line of csv file.", "run_hyperblocker.cu", FLAGS_nosep, new (s_sep[1].s) clstring(*FLAGS_nosep)); static StringFlagDestructor d_sep(s_sep[0].s, s_sep[1].s); extern clstring& FLAGS_sep; using fLS::FLAGS_sep; clstring& FLAGS_sep = *FLAGS_nosep; } using fLS::FLAGS_sep;
+                                               ^
+
+run_hyperblocker.cu(27): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_sep[2]; clstring* const FLAGS_nosep = ::fLS:: dont_pass0toDEFINE_string(s_sep[0].s, ","); static google::FlagRegisterer o_sep( "sep", "separator to split a line of csv file.", "run_hyperblocker.cu", FLAGS_nosep, new (s_sep[1].s) clstring(*FLAGS_nosep)); static StringFlagDestructor d_sep(s_sep[0].s, s_sep[1].s); extern clstring& FLAGS_sep; using fLS::FLAGS_sep; clstring& FLAGS_sep = *FLAGS_nosep; } using fLS::FLAGS_sep;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
+
+run_hyperblocker.cu(28): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_scheduler[2]; clstring* const FLAGS_noscheduler = ::fLS:: dont_pass0toDEFINE_string(s_scheduler[0].s, "CHBL"); static google::FlagRegisterer o_scheduler( "scheduler", "scheduler type.", "run_hyperblocker.cu", FLAGS_noscheduler, new (s_scheduler[1].s) clstring(*FLAGS_noscheduler)); static StringFlagDestructor d_scheduler(s_scheduler[0].s, s_scheduler[1].s); extern clstring& FLAGS_scheduler; using fLS::FLAGS_scheduler; clstring& FLAGS_scheduler = *FLAGS_noscheduler; } using fLS::FLAGS_scheduler;
+                        ^
+
+run_hyperblocker.cu(28): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_scheduler[2]; clstring* const FLAGS_noscheduler = ::fLS:: dont_pass0toDEFINE_string(s_scheduler[0].s, "CHBL"); static google::FlagRegisterer o_scheduler( "scheduler", "scheduler type.", "run_hyperblocker.cu", FLAGS_noscheduler, new (s_scheduler[1].s) clstring(*FLAGS_noscheduler)); static StringFlagDestructor d_scheduler(s_scheduler[0].s, s_scheduler[1].s); extern clstring& FLAGS_scheduler; using fLS::FLAGS_scheduler; clstring& FLAGS_scheduler = *FLAGS_noscheduler; } using fLS::FLAGS_scheduler;
+                                               ^
+
+run_hyperblocker.cu(28): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  namespace fLS { using ::fLS::clstring; using ::fLS::StringFlagDestructor; static union { void* align; char s[sizeof(clstring)]; } s_scheduler[2]; clstring* const FLAGS_noscheduler = ::fLS:: dont_pass0toDEFINE_string(s_scheduler[0].s, "CHBL"); static google::FlagRegisterer o_scheduler( "scheduler", "scheduler type.", "run_hyperblocker.cu", FLAGS_noscheduler, new (s_scheduler[1].s) clstring(*FLAGS_noscheduler)); static StringFlagDestructor d_scheduler(s_scheduler[0].s, s_scheduler[1].s); extern clstring& FLAGS_scheduler; using fLS::FLAGS_scheduler; clstring& FLAGS_scheduler = *FLAGS_noscheduler; } using fLS::FLAGS_scheduler;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ^
+
+./core/components/execution_plan_generator.h: In member function ‘bool sics::hyperblocker::core::components::SerializedExecutionPlan::VerifyPred(int, int, char, float)’:
+./core/components/execution_plan_generator.h:40:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   40 |   }
+      | ^
+OK built /home/faizan/hb-replica/HyperBlocker-audit/dblp-study/hb-study

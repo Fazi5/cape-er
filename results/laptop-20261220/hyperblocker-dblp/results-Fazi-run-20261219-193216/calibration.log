@@ -1,0 +1,17 @@
+Rule: 
+  Preconditions: 
+    Relation l: 0 0 1 2 3 4 
+    Relation r: 1 0 1 2 3 4 
+    Equalities: 0 1 4 4 
+    Sim: 0 1 1 1 2 2 
+    Threshold: pred: 2 - threshold: 0.79, pred: 1 - threshold: 0.81, 
+  Conseq: 
+    Equality: 0 1 0 0 
+#Rule 
+Scheduler: CHBL.
+HyperBlocker.Initialize() elapsed: 0.104756
+Host Producer running on 1 devices.
+Actual number of partitions: 1
+Hosr Producer, Partition elapsed time: 0.006701
+UNIT title gpu_ns=0.104635 cpu_ns=0.691901
+UNIT authors gpu_ns=0.12 cpu_ns=0.710004

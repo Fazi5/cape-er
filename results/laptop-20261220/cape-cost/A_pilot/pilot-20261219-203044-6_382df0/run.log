@@ -1,0 +1,686 @@
+["g++", "--version"]
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+["lscpu"]
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  20
+On-line CPU(s) list:                     0-19
+Vendor ID:                               GenuineIntel
+Model name:                              13th Gen Intel(R) Core(TM) i7-13650HX
+CPU family:                              6
+Model:                                   183
+Thread(s) per core:                      2
+Core(s) per socket:                      10
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                5606.40
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities
+Virtualization:                          VT-x
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               480 KiB (10 instances)
+L1i cache:                               320 KiB (10 instances)
+L2 cache:                                12.5 MiB (10 instances)
+L3 cache:                                24 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-19
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Mitigation; Clear Register File
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+["bash", "build.sh", "cpu"]
+binary 7418c45b26be6218b5fc8cf1d169e39781cfcf9980294e02a28fbb9ee5f27fb1
+pdc_100k_brand.tsv 0929d516056c6aed9af7443230e24c5a315028c9bd5dff108d585ac2e6ce80ed
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "capeBudget,cape,costPoint,capeH,capeMatched,globalSparse,capeCost,fixed,global,capeAdmission,capePoint", "--label", "pdc_100k_brand_W1_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W1_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 403 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeBudget       22.9       77.0       99.9        8180596       135881      0  0.724  OK
+cape           35.5       27.5       63.1        8180596       135881      0  0.724  OK
+costPoint       24.4       21.4       45.8        8180596       135881      0  0.724  OK
+capeH          31.0       20.7       51.6        8180596       135881      0  0.724  OK
+capeMatched       30.3       28.7       59.0        8180596       135881      0  0.724  OK
+globalSparse       25.2       21.1       46.3        8180596       135881      0  0.724  OK
+capeCost       25.0       22.1       47.1        8180596       135881      0  0.724  OK
+fixed           8.6       56.4       65.0       11160143       135881      0  0.724  OK
+global         28.7       21.0       49.7        8180596       135881      0  0.724  OK
+capeAdmission       25.7       29.4       55.1        8180596       135881      0  0.724  OK
+capePoint       31.8       21.4       53.2        8180596       135881      0  0.724  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "cape,capeCost,capeBudget,global,capeAdmission,capeMatched,costPoint,capeH,fixed,globalSparse,capePoint", "--label", "pdc_100k_brand_W2_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W2_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 405 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape          101.7      186.1      287.8       11425299        30766     81  0.481  OK
+capeCost       24.7      202.1      226.8       11683984        30766      7  0.481  OK
+capeBudget       27.9      201.3      229.3       11878228        30766      1  0.481  OK
+global         28.8      202.9      231.7       11914557        30766      0  0.481  OK
+capeAdmission       48.6      204.3      252.9       11632736        30766      8  0.481  OK
+capeMatched       79.0      189.1      268.1       11507163        30766     60  0.481  OK
+costPoint       30.9      184.8      215.7       11614949        30766      7  0.481  OK
+capeH          38.4      185.5      223.8       11450111        30766     66  0.481  OK
+fixed           5.2      186.0      191.2       11914557        30766      0  0.481  OK
+globalSparse       22.2      185.5      207.7       11914557        30766      0  0.481  OK
+capePoint       38.6      187.4      226.1       11390349        30766     97  0.481  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "fixed,capeAdmission,capeCost,globalSparse,capeBudget,capePoint,capeH,costPoint,cape,global,capeMatched", "--label", "pdc_100k_brand_W3_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W3_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 405 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           4.9       60.1       65.1        5193368        15485      0  0.523  OK
+capeAdmission       29.3       23.8       53.1        6178082        15485      3  0.523  OK
+capeCost       21.3       24.1       45.4        6216862        15485      0  0.523  OK
+globalSparse       21.3       28.5       49.8        6216862        15485      0  0.523  OK
+capeBudget       21.6       22.6       44.2        6216862        15485      0  0.523  OK
+capePoint       26.8       22.6       49.4        6428129        15485     16  0.523  OK
+capeH          28.6       22.3       50.9        6144458        15485      7  0.523  OK
+costPoint       20.7       22.3       42.9        6216862        15485      0  0.523  OK
+cape           32.8       22.7       55.5        6146504        15485      8  0.523  OK
+global         24.7       24.8       49.4        6216862        15485      0  0.523  OK
+capeMatched       36.0       28.8       64.8        6182098        15485      7  0.523  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "cape,globalSparse,capeAdmission,global,capeH,capeMatched,capePoint,capeCost,costPoint,fixed,capeBudget", "--label", "pdc_100k_brand_W1_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W1_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 406 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           74.7       21.6       96.3        8180596       135881      0  0.724  OK
+globalSparse       24.1       20.9       45.0        8180596       135881      0  0.724  OK
+capeAdmission       27.1       22.0       49.1        8180596       135881      0  0.724  OK
+global         38.1       21.0       59.1        8180596       135881      0  0.724  OK
+capeH          31.1       20.8       51.8        8180596       135881      0  0.724  OK
+capeMatched       31.4       26.0       57.4        8180596       135881      0  0.724  OK
+capePoint       29.5       20.8       50.3        8180596       135881      0  0.724  OK
+capeCost       24.4       20.9       45.3        8180596       135881      0  0.724  OK
+costPoint       25.2       21.1       46.2        8180596       135881      0  0.724  OK
+fixed           6.6       56.0       62.6       11160143       135881      0  0.724  OK
+capeBudget       24.4       21.5       45.9        8180596       135881      0  0.724  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeMatched,capeCost,globalSparse,cape,capeBudget,fixed,capePoint,global,capeAdmission,costPoint,capeH", "--label", "pdc_100k_brand_W2_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W2_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 409 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeMatched       80.9      194.0      274.9       11508076        30766     59  0.481  OK
+capeCost       25.0      193.5      218.5       11720313        30766      6  0.481  OK
+globalSparse       27.7      194.9      222.6       11914557        30766      0  0.481  OK
+cape           44.1      191.1      235.3       11474585        30766     76  0.481  OK
+capeBudget       26.5      190.0      216.6       11685855        30766     10  0.481  OK
+fixed           9.9      188.5      198.4       11914557        30766      0  0.481  OK
+capePoint       41.4      194.1      235.5       11390805        30766     96  0.481  OK
+global         28.7      185.9      214.7       11914557        30766      0  0.481  OK
+capeAdmission       51.5      194.9      246.4       11639101        30766      7  0.481  OK
+costPoint       29.0      195.3      224.3       11594200        30766      8  0.481  OK
+capeH          41.1      193.5      234.5       11512077        30766     63  0.481  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capeAdmission,global,capeH,capeBudget,fixed,cape,capeMatched,costPoint,capePoint,capeCost,globalSparse", "--label", "pdc_100k_brand_W3_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W3_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 412 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeAdmission       44.4       32.8       77.2        8818441        15485      8  0.523  OK
+global         33.6       29.1       62.8        9488600        15485      0  0.523  OK
+capeH          31.4       25.8       57.2        8551827        15485     23  0.523  OK
+capeBudget       23.7       26.2       49.9        9093062        15485      5  0.523  OK
+fixed           6.9       46.0       53.0        5193368        15485      0  0.523  OK
+cape           30.3       24.5       54.8        8327286        15485     34  0.523  OK
+capeMatched       40.4       31.9       72.3        8551314        15485     26  0.523  OK
+costPoint       22.0       25.9       47.9        9488600        15485      0  0.523  OK
+capePoint       28.9       24.6       53.5        8066110        15485     46  0.523  OK
+capeCost       21.7       27.8       49.5        9488600        15485      0  0.523  OK
+globalSparse       21.6       26.7       48.3        9488600        15485      0  0.523  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "capePoint,capeCost,capeBudget,capeH,capeAdmission,global,globalSparse,cape,capeMatched,costPoint,fixed", "--label", "pdc_100k_brand_W1_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W1_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 411 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capePoint       45.1       27.3       72.4        8180596       135881      0  0.724  OK
+capeCost       26.4       21.6       48.0        8180596       135881      0  0.724  OK
+capeBudget       25.5       23.1       48.5        8180596       135881      0  0.724  OK
+capeH          38.9       22.5       61.4        8180596       135881      0  0.724  OK
+capeAdmission       26.1       22.6       48.8        8180596       135881      0  0.724  OK
+global         33.8       21.8       55.5        8180596       135881      0  0.724  OK
+globalSparse       27.3       21.9       49.2        8180596       135881      0  0.724  OK
+cape           30.8       21.4       52.2        8180596       135881      0  0.724  OK
+capeMatched       30.6       29.0       59.6        8180596       135881      0  0.724  OK
+costPoint       27.7       21.9       49.6        8180596       135881      0  0.724  OK
+fixed           7.3       60.3       67.7       11160143       135881      0  0.724  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeCost,costPoint,capeMatched,capePoint,capeH,global,capeAdmission,globalSparse,cape,capeBudget,fixed", "--label", "pdc_100k_brand_W2_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W2_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 412 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeCost       69.1      195.5      264.6       11826980        30766      2  0.481  OK
+costPoint       30.6      188.2      218.8       11595059        30766      9  0.481  OK
+capeMatched       61.7      192.3      254.0       11476359        30766     74  0.481  OK
+capePoint       44.1      188.4      232.5       11346664        30766    113  0.481  OK
+capeH          39.7      193.1      232.8       11439431        30766     71  0.481  OK
+global         27.1      196.0      223.1       11914557        30766      0  0.481  OK
+capeAdmission       46.8      214.9      261.7       11619167        30766      9  0.481  OK
+globalSparse       25.5      206.6      232.0       11914557        30766      0  0.481  OK
+cape           70.6      211.5      282.1       11375755        30766     91  0.481  OK
+capeBudget       27.3      189.5      216.7       11598278        30766     12  0.481  OK
+fixed           5.8      193.6      199.4       11914557        30766      0  0.481  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capePoint,capeBudget,cape,globalSparse,costPoint,capeCost,global,fixed,capeAdmission,capeH,capeMatched", "--label", "pdc_100k_brand_W3_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W3_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 411 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capePoint       47.4       30.9       78.2        6443423        15485     19  0.523  OK
+capeBudget       21.1       22.4       43.5        6241044        15485      4  0.523  OK
+cape           30.8       23.0       53.8        6192987        15485     10  0.523  OK
+globalSparse       22.5       23.4       45.9        6216862        15485      0  0.523  OK
+costPoint       21.1       23.5       44.6        6216862        15485      0  0.523  OK
+capeCost       21.3       23.6       44.8        6216862        15485      0  0.523  OK
+global         28.7       24.4       53.1        6216862        15485      0  0.523  OK
+fixed           5.4       44.8       50.2        5193368        15485      0  0.523  OK
+capeAdmission       30.7       28.6       59.3        6210326        15485      5  0.523  OK
+capeH          39.5       23.9       63.4        6186096        15485      8  0.523  OK
+capeMatched       38.2       22.5       60.6        6219453        15485      7  0.523  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "global,capeBudget,cape,costPoint,capeAdmission,fixed,capeH,capeCost,capePoint,capeMatched,globalSparse", "--label", "pdc_100k_brand_W1_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W1_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 412 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         30.2       53.2       83.4        8180596       135881      0  0.724  OK
+capeBudget       25.5       22.4       47.8        8180596       135881      0  0.724  OK
+cape           38.9       21.4       60.3        8180596       135881      0  0.724  OK
+costPoint       25.8       22.0       47.8        8180596       135881      0  0.724  OK
+capeAdmission       31.5       27.3       58.7        8180596       135881      0  0.724  OK
+fixed           7.1       63.1       70.2       11160143       135881      0  0.724  OK
+capeH          31.3       22.7       54.0        8180596       135881      0  0.724  OK
+capeCost       25.9       24.9       50.8        8180596       135881      0  0.724  OK
+capePoint       31.7       23.7       55.4        8180596       135881      0  0.724  OK
+capeMatched       30.8       26.9       57.7        8180596       135881      0  0.724  OK
+globalSparse       27.0       24.7       51.7        8180596       135881      0  0.724  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeMatched,cape,capePoint,fixed,capeH,capeAdmission,capeBudget,globalSparse,capeCost,global,costPoint", "--label", "pdc_100k_brand_W2_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W2_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 412 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeMatched      102.9      197.3      300.2       11508076        30766     59  0.481  OK
+cape           39.2      194.4      233.6       11475584        30766     75  0.481  OK
+capePoint       42.0      189.8      231.8       11390805        30766     96  0.481  OK
+fixed           6.2      190.5      196.7       11914557        30766      0  0.481  OK
+capeH          40.6      189.6      230.2       11512077        30766     63  0.481  OK
+capeAdmission       39.8      186.9      226.7       11653273        30766      6  0.481  OK
+capeBudget       30.8      187.6      218.4       11741022        30766      4  0.481  OK
+globalSparse       21.1      189.3      210.4       11914557        30766      0  0.481  OK
+capeCost       23.8      190.5      214.3       11741022        30766      4  0.481  OK
+global         26.8      188.1      214.8       11914557        30766      0  0.481  OK
+costPoint       26.0      187.6      213.7       11573491        30766     10  0.481  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capeBudget,globalSparse,capeAdmission,capePoint,costPoint,capeCost,cape,global,capeH,capeMatched,fixed", "--label", "pdc_100k_brand_W3_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W3_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 402 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeBudget       19.5       48.8       68.3        6216862        15485      0  0.523  OK
+globalSparse       25.8       22.3       48.1        6216862        15485      0  0.523  OK
+capeAdmission       26.4       22.1       48.4        6278402        15485      4  0.523  OK
+capePoint       26.5       21.8       48.3        6362360        15485     12  0.523  OK
+costPoint       21.1       22.2       43.3        6216862        15485      0  0.523  OK
+capeCost       19.9       22.8       42.7        6216862        15485      0  0.523  OK
+cape           32.8       23.6       56.3        6229145        15485      8  0.523  OK
+global         26.3       22.9       49.2        6216862        15485      0  0.523  OK
+capeH          26.6       22.7       49.3        6097381        15485      6  0.523  OK
+capeMatched       36.6       23.5       60.1        6292258        15485      7  0.523  OK
+fixed           5.8       44.4       50.2        5193368        15485      0  0.523  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "cape,global,capePoint,capeH,capeBudget,globalSparse,fixed,costPoint,capeCost,capeMatched,capeAdmission", "--label", "pdc_100k_brand_W1_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W1_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 410 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           49.9       21.2       71.0        8180596       135881      0  0.724  OK
+global         34.2       21.0       55.2        8180596       135881      0  0.724  OK
+capePoint       30.7       20.8       51.4        8180596       135881      0  0.724  OK
+capeH          32.2       20.9       53.1        8180596       135881      0  0.724  OK
+capeBudget       24.6       21.4       45.9        8180596       135881      0  0.724  OK
+globalSparse       25.1       22.1       47.2        8180596       135881      0  0.724  OK
+fixed           7.0       58.7       65.6       11160143       135881      0  0.724  OK
+costPoint       24.5       21.6       46.1        8180596       135881      0  0.724  OK
+capeCost       26.8       24.4       51.2        8180596       135881      0  0.724  OK
+capeMatched       41.3       23.8       65.1        8180596       135881      0  0.724  OK
+capeAdmission       27.7       21.4       49.1        8180596       135881      0  0.724  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "cape,globalSparse,capeH,fixed,capeCost,capePoint,capeAdmission,global,capeBudget,capeMatched,costPoint", "--label", "pdc_100k_brand_W2_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W2_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 410 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           48.2      188.8      237.1       11451977        30766     83  0.481  OK
+globalSparse       21.8      188.4      210.1       11914557        30766      0  0.481  OK
+capeH          40.1      193.2      233.3       11500685        30766     65  0.481  OK
+fixed          10.7      188.6      199.3       11914557        30766      0  0.481  OK
+capeCost       27.5      206.1      233.6       11704693        30766      5  0.481  OK
+capePoint       38.7      189.1      227.8       11378129        30766    103  0.481  OK
+capeAdmission       43.9      201.0      244.9       11639273        30766      7  0.481  OK
+global         26.2      190.0      216.2       11914557        30766      0  0.481  OK
+capeBudget       24.5      190.7      215.2       11704693        30766      5  0.481  OK
+capeMatched       57.4      194.0      251.4       11503025        30766     64  0.481  OK
+costPoint       25.0      189.1      214.1       11582156        30766      9  0.481  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_brand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "cape,fixed,capeH,capePoint,capeBudget,globalSparse,global,capeCost,capeAdmission,costPoint,capeMatched", "--label", "pdc_100k_brand_W3_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_brand_W3_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 37037 partitions, 2548425 pairs in 409 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           58.8       22.4       81.2        6146504        15485      8  0.523  OK
+fixed           9.2       44.9       54.1        5193368        15485      0  0.523  OK
+capeH          26.3       22.2       48.5        6139019        15485      7  0.523  OK
+capePoint       26.4       23.0       49.4        6337432        15485     14  0.523  OK
+capeBudget       20.2       24.2       44.4        6216862        15485      0  0.523  OK
+globalSparse       27.1       23.2       50.3        6216862        15485      0  0.523  OK
+global         25.5       22.8       48.3        6216862        15485      0  0.523  OK
+capeCost       20.2       22.4       42.6        6216862        15485      0  0.523  OK
+capeAdmission       26.7       22.3       49.0        6241044        15485      4  0.523  OK
+costPoint       21.1       23.0       44.1        6216862        15485      0  0.523  OK
+capeMatched       31.1       29.3       60.4        6244334        15485      7  0.523  OK
+pdc_100k_catbrand.tsv 8d28113870696102a5f3a88017126ae91a7f39bbcdec2cbb1f72dff665d99e7c
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "costPoint,cape,capeBudget,capeH,globalSparse,fixed,capeMatched,capeCost,global,capeAdmission,capePoint", "--label", "pdc_100k_catbrand_W1_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W1_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 406 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+costPoint       22.9       59.6       82.5        1546170       132123      0  0.746  OK
+cape           36.7        5.7       42.4        1546170       132123      0  0.746  OK
+capeBudget       24.9        6.0       30.9        1546170       132123      0  0.746  OK
+capeH          29.0        5.9       34.9        1546170       132123      0  0.746  OK
+globalSparse       25.4        8.8       34.2        1546170       132123      0  0.746  OK
+fixed          21.7       24.4       46.1        2839403       132123      0  0.746  OK
+capeMatched       25.7        5.5       31.2        1546170       132123      0  0.746  OK
+capeCost       25.2        6.1       31.3        1546170       132123      0  0.746  OK
+global         33.1        5.7       38.8        1546170       132123      0  0.746  OK
+capeAdmission       25.0        5.9       30.9        1546170       132123      0  0.746  OK
+capePoint       28.6        5.7       34.3        1546170       132123      0  0.746  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeMatched,fixed,capeBudget,costPoint,capeH,capeCost,capePoint,globalSparse,cape,capeAdmission,global", "--label", "pdc_100k_catbrand_W2_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W2_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 404 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeMatched       90.1       50.1      140.2        1642445        29569      0  0.517  OK
+fixed          11.4       55.0       66.4        3601513        29569      0  0.517  OK
+capeBudget       19.9       46.7       66.6        1642445        29569      0  0.517  OK
+costPoint       21.8       49.1       70.9        1642445        29569      0  0.517  OK
+capeH          35.1       46.6       81.7        1642445        29569      0  0.517  OK
+capeCost       21.1       47.1       68.2        1642445        29569      0  0.517  OK
+capePoint       30.1       46.2       76.3        1642445        29569      0  0.517  OK
+globalSparse       21.7       46.6       68.3        1642445        29569      0  0.517  OK
+cape           35.0       46.2       81.2        1642445        29569      0  0.517  OK
+capeAdmission       22.6       48.3       70.8        1642445        29569      0  0.517  OK
+global         32.3       46.1       78.4        1642445        29569      0  0.517  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capeBudget,fixed,capeMatched,capeH,costPoint,globalSparse,global,capePoint,cape,capeAdmission,capeCost", "--label", "pdc_100k_catbrand_W3_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W3_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 409 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeBudget       18.3       62.1       80.3        1647623        13219      0  0.579  OK
+fixed          11.4       15.2       26.6        1405437        13219      0  0.579  OK
+capeMatched       24.6       10.1       34.6        1647623        13219      0  0.579  OK
+capeH          27.2       19.2       46.5        1647623        13219      0  0.579  OK
+costPoint       23.3        9.7       33.0        1647623        13219      0  0.579  OK
+globalSparse       19.0       10.0       29.0        1647623        13219      0  0.579  OK
+global         26.5       10.6       37.1        1647623        13219      0  0.579  OK
+capePoint       23.3        9.1       32.5        1609981        13219      2  0.579  OK
+cape           23.5       10.6       34.1        1647623        13219      0  0.579  OK
+capeAdmission       23.0       15.6       38.7        1647623        13219      0  0.579  OK
+capeCost       21.6       10.3       31.9        1647623        13219      0  0.579  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "fixed,capePoint,capeCost,globalSparse,global,capeMatched,costPoint,capeAdmission,capeH,capeBudget,cape", "--label", "pdc_100k_catbrand_W1_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W1_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 405 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed          13.7       61.2       74.9        2839403       132123      0  0.746  OK
+capePoint       31.2        6.0       37.2        1546170       132123      0  0.746  OK
+capeCost       24.2        5.9       30.1        1546170       132123      0  0.746  OK
+globalSparse       25.2       10.7       35.9        1546170       132123      0  0.746  OK
+global         43.0        7.2       50.1        1546170       132123      0  0.746  OK
+capeMatched       26.1        5.7       31.8        1546170       132123      0  0.746  OK
+costPoint       25.4        6.0       31.3        1546170       132123      0  0.746  OK
+capeAdmission       25.4        6.2       31.6        1546170       132123      0  0.746  OK
+capeH          29.4        5.6       35.0        1546170       132123      0  0.746  OK
+capeBudget       25.1        6.0       31.1        1546170       132123      0  0.746  OK
+cape           32.6        5.9       38.6        1546170       132123      0  0.746  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeCost,capeAdmission,fixed,capeBudget,capeH,cape,global,costPoint,capeMatched,globalSparse,capePoint", "--label", "pdc_100k_catbrand_W2_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W2_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 409 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeCost       33.4       51.1       84.5        1642445        29569      0  0.517  OK
+capeAdmission       24.8       54.5       79.3        1642445        29569      0  0.517  OK
+fixed          11.5       53.8       65.2        3601513        29569      0  0.517  OK
+capeBudget       25.8       59.0       84.8        1642445        29569      0  0.517  OK
+capeH          29.5       46.7       76.2        1642445        29569      0  0.517  OK
+cape           27.5       46.9       74.4        1642445        29569      0  0.517  OK
+global         29.7       47.2       76.9        1642445        29569      0  0.517  OK
+costPoint       22.2       54.1       76.3        1642445        29569      0  0.517  OK
+capeMatched       39.7       52.8       92.4        1642445        29569      0  0.517  OK
+globalSparse       25.5       46.4       71.9        1642445        29569      0  0.517  OK
+capePoint       29.2       46.7       75.9        1642445        29569      0  0.517  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capeMatched,costPoint,fixed,capePoint,global,capeBudget,cape,capeAdmission,capeCost,capeH,globalSparse", "--label", "pdc_100k_catbrand_W3_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W3_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 421 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeMatched       52.1       12.9       65.0        1647623        13219      0  0.579  OK
+costPoint       28.2       10.4       38.6        1647623        13219      0  0.579  OK
+fixed          12.9       15.4       28.3        1405437        13219      0  0.579  OK
+capePoint       25.8        9.4       35.3        1609981        13219      2  0.579  OK
+global         25.9       10.5       36.4        1647623        13219      0  0.579  OK
+capeBudget       19.3        9.6       28.9        1647623        13219      0  0.579  OK
+cape           25.2        9.6       34.8        1647623        13219      0  0.579  OK
+capeAdmission       20.8       16.9       37.7        1647623        13219      0  0.579  OK
+capeCost       20.0       11.0       31.0        1647623        13219      0  0.579  OK
+capeH          38.1       13.1       51.2        1647623        13219      0  0.579  OK
+globalSparse       20.1       10.6       30.7        1647623        13219      0  0.579  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "global,capeAdmission,capePoint,costPoint,capeMatched,capeBudget,capeH,capeCost,cape,globalSparse,fixed", "--label", "pdc_100k_catbrand_W1_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W1_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 431 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         34.8       20.2       55.1        1546170       132123      0  0.746  OK
+capeAdmission       26.2        5.9       32.1        1546170       132123      0  0.746  OK
+capePoint       33.4        6.1       39.6        1546170       132123      0  0.746  OK
+costPoint       25.4        5.7       31.1        1546170       132123      0  0.746  OK
+capeMatched       28.2       11.5       39.7        1546170       132123      0  0.746  OK
+capeBudget       33.6        5.8       39.4        1546170       132123      0  0.746  OK
+capeH          29.3        6.5       35.8        1546170       132123      0  0.746  OK
+capeCost       25.3        5.9       31.1        1546170       132123      0  0.746  OK
+cape           29.0        5.9       34.9        1546170       132123      0  0.746  OK
+globalSparse       26.6        6.0       32.6        1546170       132123      0  0.746  OK
+fixed          10.9       27.9       38.8        2839403       132123      0  0.746  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeAdmission,capeMatched,global,capeCost,fixed,capeH,capeBudget,costPoint,cape,capePoint,globalSparse", "--label", "pdc_100k_catbrand_W2_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W2_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 412 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeAdmission       58.3       49.1      107.4        1642445        29569      0  0.517  OK
+capeMatched       33.9       57.3       91.3        1642445        29569      0  0.517  OK
+global         30.4       46.3       76.7        1642445        29569      0  0.517  OK
+capeCost       20.9       52.9       73.8        1642445        29569      0  0.517  OK
+fixed           7.9       51.5       59.4        3601513        29569      0  0.517  OK
+capeH          30.8       52.1       83.0        1642445        29569      0  0.517  OK
+capeBudget       22.5       47.3       69.8        1642445        29569      0  0.517  OK
+costPoint       24.2       49.0       73.1        1642445        29569      0  0.517  OK
+cape           33.0       47.8       80.8        1642445        29569      0  0.517  OK
+capePoint       28.7       48.0       76.7        1642445        29569      0  0.517  OK
+globalSparse       21.3       48.9       70.1        1642445        29569      0  0.517  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "global,globalSparse,capeCost,capeH,cape,capeMatched,costPoint,capeBudget,fixed,capePoint,capeAdmission", "--label", "pdc_100k_catbrand_W3_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W3_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 420 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         27.0       48.0       75.0        1647623        13219      0  0.579  OK
+globalSparse       20.2       10.3       30.5        1647623        13219      0  0.579  OK
+capeCost       21.6       11.2       32.7        1647623        13219      0  0.579  OK
+capeH          30.6        9.3       39.9        1647623        13219      0  0.579  OK
+cape           26.0        9.3       35.3        1647623        13219      0  0.579  OK
+capeMatched       22.4       10.7       33.1        1647623        13219      0  0.579  OK
+costPoint       20.7        9.9       30.6        1647623        13219      0  0.579  OK
+capeBudget       20.3        9.6       29.9        1647623        13219      0  0.579  OK
+fixed           8.4       14.5       22.9        1405437        13219      0  0.579  OK
+capePoint       25.8       10.8       36.6        1645247        13219      1  0.579  OK
+capeAdmission       21.9       16.8       38.7        1647623        13219      0  0.579  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "capeH,globalSparse,costPoint,capeMatched,capePoint,fixed,global,capeAdmission,capeBudget,cape,capeCost", "--label", "pdc_100k_catbrand_W1_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W1_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 424 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH          61.8        6.4       68.3        1546170       132123      0  0.746  OK
+globalSparse       27.7        5.8       33.5        1546170       132123      0  0.746  OK
+costPoint       28.1       10.6       38.7        1546170       132123      0  0.746  OK
+capeMatched       40.6       12.8       53.4        1546170       132123      0  0.746  OK
+capePoint       35.0        7.7       42.7        1546170       132123      0  0.746  OK
+fixed          12.5       29.3       41.8        2839403       132123      0  0.746  OK
+global         34.5        7.8       42.4        1546170       132123      0  0.746  OK
+capeAdmission       25.6       12.4       38.0        1546170       132123      0  0.746  OK
+capeBudget       25.9        6.1       32.0        1546170       132123      0  0.746  OK
+cape           29.1        5.9       35.1        1546170       132123      0  0.746  OK
+capeCost       25.0        5.7       30.7        1546170       132123      0  0.746  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "globalSparse,cape,global,capeAdmission,costPoint,capePoint,capeMatched,capeCost,capeH,capeBudget,fixed", "--label", "pdc_100k_catbrand_W2_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W2_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 426 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+globalSparse       18.8       84.5      103.3        1642445        29569      0  0.517  OK
+cape           30.4       46.7       77.1        1642445        29569      0  0.517  OK
+global         27.1       46.4       73.5        1642445        29569      0  0.517  OK
+capeAdmission       21.0       54.1       75.1        1642445        29569      0  0.517  OK
+costPoint       26.1       47.1       73.1        1642445        29569      0  0.517  OK
+capePoint       29.1       46.8       75.9        1642445        29569      0  0.517  OK
+capeMatched       38.0       71.6      109.6        1642445        29569      0  0.517  OK
+capeCost       25.5       48.1       73.6        1642445        29569      0  0.517  OK
+capeH          31.8       51.9       83.7        1642445        29569      0  0.517  OK
+capeBudget       26.8       50.0       76.8        1642445        29569      0  0.517  OK
+fixed           9.0       50.6       59.6        3601513        29569      0  0.517  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capeMatched,capeH,cape,costPoint,capePoint,fixed,capeAdmission,globalSparse,capeCost,global,capeBudget", "--label", "pdc_100k_catbrand_W3_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W3_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 413 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeMatched       51.9       13.8       65.7        1644068        13219      1  0.579  OK
+capeH          25.9        9.6       35.5        1646438        13219      0  0.579  OK
+cape           24.5       10.0       34.5        1644068        13219      1  0.579  OK
+costPoint       18.3        9.7       28.0        1646438        13219      0  0.579  OK
+capePoint       24.3        9.3       33.5        1608864        13219      2  0.579  OK
+fixed           9.3       14.5       23.8        1405437        13219      0  0.579  OK
+capeAdmission       22.2       15.2       37.4        1646438        13219      0  0.579  OK
+globalSparse       20.3       15.9       36.2        1646438        13219      0  0.579  OK
+capeCost       25.7        9.8       35.5        1646438        13219      0  0.579  OK
+global         27.6        9.6       37.2        1646438        13219      0  0.579  OK
+capeBudget       19.3       10.9       30.1        1646438        13219      0  0.579  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "capePoint,capeH,capeCost,fixed,capeAdmission,costPoint,capeMatched,globalSparse,cape,capeBudget,global", "--label", "pdc_100k_catbrand_W1_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W1_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 410 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capePoint       72.8        6.3       79.1        1546170       132123      0  0.746  OK
+capeH          29.0        5.6       34.6        1546170       132123      0  0.746  OK
+capeCost       25.0        6.2       31.2        1546170       132123      0  0.746  OK
+fixed          12.6       24.5       37.1        2839403       132123      0  0.746  OK
+capeAdmission       24.9        5.8       30.8        1546170       132123      0  0.746  OK
+costPoint       25.6        6.0       31.6        1546170       132123      0  0.746  OK
+capeMatched       28.4       11.6       40.0        1546170       132123      0  0.746  OK
+globalSparse       30.1        5.9       36.0        1546170       132123      0  0.746  OK
+cape           28.0        5.5       33.6        1546170       132123      0  0.746  OK
+capeBudget       26.3        6.0       32.3        1546170       132123      0  0.746  OK
+global         33.0        6.0       39.0        1546170       132123      0  0.746  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeMatched,globalSparse,costPoint,capeH,cape,global,capeAdmission,capeCost,capeBudget,capePoint,fixed", "--label", "pdc_100k_catbrand_W2_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W2_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 416 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeMatched       80.2       52.6      132.9        1642445        29569      0  0.517  OK
+globalSparse       20.1       47.3       67.4        1642445        29569      0  0.517  OK
+costPoint       23.4       50.1       73.4        1642445        29569      0  0.517  OK
+capeH          33.3       46.6       79.9        1642445        29569      0  0.517  OK
+cape           29.1       46.4       75.6        1642445        29569      0  0.517  OK
+global         28.3       46.3       74.6        1642445        29569      0  0.517  OK
+capeAdmission       21.2       52.0       73.2        1642445        29569      0  0.517  OK
+capeCost       22.3       48.2       70.5        1642445        29569      0  0.517  OK
+capeBudget       23.0       48.4       71.4        1642445        29569      0  0.517  OK
+capePoint       31.8       46.3       78.2        1642445        29569      0  0.517  OK
+fixed           6.5       50.6       57.0        3601513        29569      0  0.517  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "cape,global,costPoint,capePoint,capeH,globalSparse,capeMatched,capeCost,capeBudget,capeAdmission,fixed", "--label", "pdc_100k_catbrand_W3_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catbrand_W3_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 55549 partitions, 673511 pairs in 411 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape           80.0       15.0       95.0        1647623        13219      0  0.579  OK
+global         32.4        9.5       41.8        1647623        13219      0  0.579  OK
+costPoint       21.0       13.6       34.6        1647623        13219      0  0.579  OK
+capePoint       28.3        9.9       38.2        1645247        13219      1  0.579  OK
+capeH          26.1       11.0       37.0        1647623        13219      0  0.579  OK
+globalSparse       19.3       10.0       29.2        1647623        13219      0  0.579  OK
+capeMatched       43.5       10.5       54.0        1647623        13219      0  0.579  OK
+capeCost       26.3       11.0       37.3        1647623        13219      0  0.579  OK
+capeBudget       19.0       10.1       29.1        1647623        13219      0  0.579  OK
+capeAdmission       21.8       16.2       37.9        1647623        13219      0  0.579  OK
+fixed           9.9       14.4       24.3        1405437        13219      0  0.579  OK
+pdc_100k_catprice.tsv bd35af7e694a541c284f696e4c2c4f6db3c9ed5e00172b9504776aa8e9755126
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "costPoint,globalSparse,cape,fixed,capeH,capeAdmission,global,capeMatched,capeBudget,capeCost,capePoint", "--label", "pdc_100k_catprice_W1_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W1_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 417 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+costPoint       64.3      418.6      482.8      159642463     11431819      1  0.747  OK
+globalSparse       31.7      410.7      442.4      159675154     11431819      0  0.747  OK
+cape           59.6      408.7      468.2      159647367     11431819     14  0.747  OK
+fixed           0.3     1001.2     1001.4      212087906     11431819      0  0.747  OK
+capeH          54.8      432.5      487.3      159623772     11431819      6  0.747  OK
+capeAdmission      108.8      407.0      515.7      159704356     11431819      2  0.747  OK
+global         33.4      409.5      442.8      159675154     11431819      0  0.747  OK
+capeMatched      109.6      412.0      521.6      159691739     11431819      5  0.747  OK
+capeBudget       39.5      415.0      454.5      159684517     11431819      1  0.747  OK
+capeCost       35.2      417.2      452.4      159675154     11431819      0  0.747  OK
+capePoint       53.9      413.1      467.0      159818555     11431819     29  0.747  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeH,globalSparse,capeMatched,fixed,costPoint,capeAdmission,global,capeBudget,cape,capePoint,capeCost", "--label", "pdc_100k_catprice_W2_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W2_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 415 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeH         111.0     3718.7     3829.7      236326919       536547     74  0.543  OK
+globalSparse       19.9     3725.6     3745.5      240801304       536547      0  0.543  OK
+capeMatched      132.9     3681.9     3814.8      235634866       536547     84  0.543  OK
+fixed           0.5     3654.1     3654.5      240801304       536547      0  0.543  OK
+costPoint       67.9     3647.2     3715.1      234809706       536547     60  0.543  OK
+capeAdmission      119.9     3827.6     3947.4      235752002       536547     51  0.543  OK
+global         23.9     3644.9     3668.8      240801304       536547      0  0.543  OK
+capeBudget       66.9     3671.1     3738.0      236028609       536547     77  0.543  OK
+cape           85.7     3630.6     3716.3      234666569       536547     99  0.543  OK
+capePoint       75.3     3631.6     3706.9      233594063       536547    114  0.543  OK
+capeCost       63.6     3598.6     3662.3      235962471       536547     46  0.543  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capePoint,costPoint,cape,capeBudget,globalSparse,capeMatched,capeH,fixed,capeCost,global,capeAdmission", "--label", "pdc_100k_catprice_W3_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W3_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 410 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capePoint       69.6      452.1      521.7      127045009       240297      4  0.569  OK
+costPoint       32.8      453.9      486.7      127195599       240297      0  0.569  OK
+cape           31.7      453.7      485.5      127104594       240297      2  0.569  OK
+capeBudget       31.3      454.2      485.5      127184862       240297      1  0.569  OK
+globalSparse       19.4      454.3      473.8      127195599       240297      0  0.569  OK
+capeMatched       55.3      462.0      517.3      127184862       240297      1  0.569  OK
+capeH          39.9      454.9      494.7      127184862       240297      1  0.569  OK
+fixed           0.3      863.6      863.8      100705722       240297      0  0.569  OK
+capeCost       29.6      455.3      484.9      127195599       240297      0  0.569  OK
+global         23.3      487.0      510.3      127195599       240297      0  0.569  OK
+capeAdmission       53.6      476.3      529.9      127195599       240297      0  0.569  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "globalSparse,global,capeAdmission,cape,fixed,capeMatched,capePoint,capeCost,costPoint,capeH,capeBudget", "--label", "pdc_100k_catprice_W1_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W1_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 424 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+globalSparse       25.4      438.7      464.2      159675154     11431819      0  0.747  OK
+global         34.7      412.4      447.1      159675154     11431819      0  0.747  OK
+capeAdmission       92.2      419.3      511.4      159704356     11431819      2  0.747  OK
+cape           60.2      406.5      466.8      159647367     11431819     14  0.747  OK
+fixed           0.3     1093.0     1093.2      212087906     11431819      0  0.747  OK
+capeMatched      108.1      415.6      523.7      159691739     11431819      5  0.747  OK
+capePoint       50.5      418.9      469.4      159873224     11431819     30  0.747  OK
+capeCost       43.4      410.8      454.3      159675154     11431819      0  0.747  OK
+costPoint       41.3      431.5      472.8      159818022     11431819      7  0.747  OK
+capeH          54.1      413.4      467.5      159672842     11431819      7  0.747  OK
+capeBudget       37.3      413.9      451.2      159675154     11431819      0  0.747  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capePoint,capeMatched,cape,costPoint,capeBudget,fixed,capeAdmission,capeH,capeCost,globalSparse,global", "--label", "pdc_100k_catprice_W2_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W2_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 422 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capePoint       82.0     3740.4     3822.3      225301377       536547    155  0.543  OK
+capeMatched      141.2     3685.2     3826.3      233338183       536547    106  0.543  OK
+cape           85.3     3708.9     3794.2      230331150       536547    123  0.543  OK
+costPoint       78.5     3769.5     3848.0      230902025       536547     78  0.543  OK
+capeBudget       75.6     3747.1     3822.8      234254431       536547     97  0.543  OK
+fixed           0.4     3666.7     3667.1      240801304       536547      0  0.543  OK
+capeAdmission      118.8     3675.6     3794.4      233474184       536547     67  0.543  OK
+capeH          87.8     3672.4     3760.1      232744208       536547    108  0.543  OK
+capeCost       64.0     3600.9     3664.9      233989201       536547     61  0.543  OK
+globalSparse       20.3     3609.2     3629.5      240801304       536547      0  0.543  OK
+global         20.8     3649.6     3670.4      240801304       536547      0  0.543  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "fixed,globalSparse,capeCost,global,cape,capeMatched,capeBudget,capeAdmission,costPoint,capePoint,capeH", "--label", "pdc_100k_catprice_W3_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W3_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 410 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+fixed           0.3      893.1      893.4      100705722       240297      0  0.569  OK
+globalSparse       23.8      461.4      485.2      127195599       240297      0  0.569  OK
+capeCost       28.0      487.2      515.2      127195599       240297      0  0.569  OK
+global         24.4      465.9      490.2      127195599       240297      0  0.569  OK
+cape           31.5      473.9      505.4      127184862       240297      1  0.569  OK
+capeMatched       57.0      475.7      532.7      127184862       240297      1  0.569  OK
+capeBudget       33.1      475.5      508.6      127195599       240297      0  0.569  OK
+capeAdmission       48.8      476.1      524.9      127195599       240297      0  0.569  OK
+costPoint       29.9      458.7      488.6      127195599       240297      0  0.569  OK
+capePoint       37.5      467.6      505.2      127104434       240297      3  0.569  OK
+capeH          35.0      466.6      501.6      127184862       240297      1  0.569  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "costPoint,globalSparse,global,capeCost,capeBudget,fixed,capeMatched,capeH,cape,capePoint,capeAdmission", "--label", "pdc_100k_catprice_W1_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W1_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 432 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+costPoint       41.3      412.2      453.4      159616967     11431819      2  0.747  OK
+globalSparse       31.5      407.5      439.0      159675154     11431819      0  0.747  OK
+global         29.4      402.7      432.1      159675154     11431819      0  0.747  OK
+capeCost       36.2      407.4      443.6      159651652     11431819      1  0.747  OK
+capeBudget       42.6      399.0      441.6      159661015     11431819      2  0.747  OK
+fixed           0.3     1005.7     1006.1      212087906     11431819      0  0.747  OK
+capeMatched      107.3      411.2      518.5      159663699     11431819     10  0.747  OK
+capeH          55.3      401.9      457.2      159617787     11431819     11  0.747  OK
+cape           58.2      415.7      474.0      159671818     11431819     20  0.747  OK
+capePoint       49.4      412.5      461.8      160092820     11431819     39  0.747  OK
+capeAdmission       91.3      411.8      503.2      159667011     11431819      4  0.747  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "global,globalSparse,cape,capeCost,capeMatched,capePoint,capeH,capeBudget,costPoint,fixed,capeAdmission", "--label", "pdc_100k_catprice_W2_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W2_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 411 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+global         17.5     3643.8     3661.3      240801304       536547      0  0.543  OK
+globalSparse       27.0     3621.7     3648.7      240801304       536547      0  0.543  OK
+cape           82.9     3596.6     3679.5      234334450       536547    104  0.543  OK
+capeCost       63.3     3597.2     3660.6      235730302       536547     48  0.543  OK
+capeMatched      135.1     3604.3     3739.4      235175286       536547     85  0.543  OK
+capePoint       75.5     3587.8     3663.3      232389690       536547    125  0.543  OK
+capeH          87.5     3623.6     3711.0      235770538       536547     78  0.543  OK
+capeBudget       68.8     3629.3     3698.1      235795252       536547     78  0.543  OK
+costPoint       62.9     3616.1     3678.9      233808446       536547     67  0.543  OK
+fixed           0.4     3617.2     3617.7      240801304       536547      0  0.543  OK
+capeAdmission      120.7     3610.3     3731.0      235327864       536547     50  0.543  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capeAdmission,capePoint,globalSparse,capeBudget,capeH,costPoint,global,capeCost,capeMatched,cape,fixed", "--label", "pdc_100k_catprice_W3_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W3_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 410 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeAdmission       85.6      457.1      542.7      127195599       240297      0  0.569  OK
+capePoint       31.0      452.1      483.1      127104434       240297      3  0.569  OK
+globalSparse       20.5      451.6      472.1      127195599       240297      0  0.569  OK
+capeBudget       32.5      453.4      485.9      127195599       240297      0  0.569  OK
+capeH          31.7      462.2      493.9      127184862       240297      1  0.569  OK
+costPoint       38.4      479.2      517.7      127195599       240297      0  0.569  OK
+global         19.7      455.3      475.1      127195599       240297      0  0.569  OK
+capeCost       37.8      457.1      494.9      127195599       240297      0  0.569  OK
+capeMatched       49.6      458.5      508.0      127184862       240297      1  0.569  OK
+cape           38.1      454.1      492.2      127184862       240297      1  0.569  OK
+fixed           0.3      858.8      859.1      100705722       240297      0  0.569  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "capeMatched,costPoint,capeBudget,cape,capePoint,capeCost,fixed,global,globalSparse,capeAdmission,capeH", "--label", "pdc_100k_catprice_W1_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W1_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 406 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeMatched      134.3      433.4      567.7      159691739     11431819      5  0.747  OK
+costPoint       40.0      416.2      456.2      159818415     11431819      1  0.747  OK
+capeBudget       37.6      413.5      451.1      159684517     11431819      1  0.747  OK
+cape           62.3      401.6      463.9      159647367     11431819     14  0.747  OK
+capePoint       52.5      402.6      455.1      159818555     11431819     29  0.747  OK
+capeCost       36.8      404.6      441.4      159675154     11431819      0  0.747  OK
+fixed           0.4      981.0      981.4      212087906     11431819      0  0.747  OK
+global         27.9      405.0      432.9      159675154     11431819      0  0.747  OK
+globalSparse       34.8      401.2      436.0      159675154     11431819      0  0.747  OK
+capeAdmission       86.0      414.1      500.0      159704356     11431819      2  0.747  OK
+capeH          57.1      403.5      460.6      159623772     11431819      6  0.747  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "cape,capeAdmission,globalSparse,fixed,capeH,capeCost,capeBudget,capePoint,capeMatched,costPoint,global", "--label", "pdc_100k_catprice_W2_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W2_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 417 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+cape          121.2     3598.1     3719.3      234492165       536547    100  0.543  OK
+capeAdmission      121.4     3595.9     3717.3      235726622       536547     51  0.543  OK
+globalSparse       20.6     3627.1     3647.6      240801304       536547      0  0.543  OK
+fixed           0.4     3623.4     3623.8      240801304       536547      0  0.543  OK
+capeH          93.8     3614.0     3707.8      236014877       536547     76  0.543  OK
+capeCost       64.0     3602.4     3666.4      235853371       536547     49  0.543  OK
+capeBudget       64.1     3604.9     3669.0      235878948       536547     82  0.543  OK
+capePoint       72.9     3653.0     3725.9      232324727       536547    123  0.543  OK
+capeMatched      135.8     3640.0     3775.8      235583820       536547     86  0.543  OK
+costPoint       61.2     3698.0     3759.2      234200743       536547     67  0.543  OK
+global         21.0     3604.2     3625.2      240801304       536547      0  0.543  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capePoint,global,capeBudget,capeAdmission,capeH,capeMatched,fixed,capeCost,globalSparse,costPoint,cape", "--label", "pdc_100k_catprice_W3_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W3_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 406 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capePoint       55.7      452.0      507.7      127104434       240297      3  0.569  OK
+global         19.8      453.8      473.6      127195599       240297      0  0.569  OK
+capeBudget       37.3      453.5      490.8      127184862       240297      1  0.569  OK
+capeAdmission       51.9      477.3      529.2      127195599       240297      0  0.569  OK
+capeH          37.7      453.6      491.4      127184862       240297      1  0.569  OK
+capeMatched       50.8      462.0      512.7      127184862       240297      1  0.569  OK
+fixed           0.3      863.2      863.5      100705722       240297      0  0.569  OK
+capeCost       28.7      452.3      481.0      127195599       240297      0  0.569  OK
+globalSparse       19.9      451.5      471.4      127195599       240297      0  0.569  OK
+costPoint       28.8      452.9      481.7      127195599       240297      0  0.569  OK
+cape           31.7      452.5      484.2      127184862       240297      1  0.569  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "capeAdmission,capeCost,cape,capeMatched,global,globalSparse,capePoint,fixed,costPoint,capeH,capeBudget", "--label", "pdc_100k_catprice_W1_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W1_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 407 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+capeAdmission      168.0      416.8      584.8      159680854     11431819      3  0.747  OK
+capeCost       36.1      413.4      449.4      159651652     11431819      1  0.747  OK
+cape           56.5      427.5      484.1      159648675     11431819     15  0.747  OK
+capeMatched      107.2      437.0      544.2      159691739     11431819      5  0.747  OK
+global         28.6      416.6      445.2      159675154     11431819      0  0.747  OK
+globalSparse       27.8      405.3      433.0      159675154     11431819      0  0.747  OK
+capePoint       49.2      401.9      451.1      159871848     11431819     30  0.747  OK
+fixed           0.3      978.6      978.9      212087906     11431819      0  0.747  OK
+costPoint       37.6      410.8      448.4      159920199     11431819     10  0.747  OK
+capeH          59.7      403.8      463.5      159620283     11431819      9  0.747  OK
+capeBudget       38.4      402.7      441.1      159651652     11431819      1  0.747  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "costPoint,capeAdmission,capePoint,capeH,capeCost,globalSparse,cape,capeMatched,capeBudget,fixed,global", "--label", "pdc_100k_catprice_W2_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W2_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 409 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+costPoint       77.0     3588.9     3665.9      232595095       536547     68  0.543  OK
+capeAdmission      122.8     3737.7     3860.6      235786256       536547     48  0.543  OK
+capePoint       78.3     3746.1     3824.4      233591702       536547    115  0.543  OK
+capeH          88.3     3613.4     3701.8      236326919       536547     74  0.543  OK
+capeCost       63.1     3605.8     3668.9      236135970       536547     44  0.543  OK
+globalSparse       21.6     3660.4     3682.0      240801304       536547      0  0.543  OK
+cape           88.7     3745.5     3834.2      234666569       536547     99  0.543  OK
+capeMatched      139.0     3776.7     3915.7      235632306       536547     84  0.543  OK
+capeBudget       69.9     3754.0     3823.9      236026049       536547     77  0.543  OK
+fixed           0.4     3719.6     3720.0      240801304       536547      0  0.543  OK
+global         21.0     3722.2     3743.2      240801304       536547      0  0.543  OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/snapshot/cape_cost", "--data", "/tmp/cape-cost-0rfzy7p_/pdc_100k_catprice.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "costPoint,cape,fixed,capeH,capeMatched,capeBudget,globalSparse,global,capeAdmission,capeCost,capePoint", "--label", "pdc_100k_catprice_W3_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0/pdc_100k_catprice_W3_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0"]
+loaded 100012 records, 517 partitions, 49633267 pairs in 417 ms; threads=20
+strategy    plan_ms    exec_ms   total_ms     pred_evals   candidates  local     PC  hash-check
+costPoint       61.4      453.1      514.5      127195599       240297      0  0.569  OK
+cape           32.1      453.9      486.1      127184862       240297      1  0.569  OK
+fixed           0.3      861.9      862.1      100705722       240297      0  0.569  OK
+capeH          31.9      452.9      484.8      127184862       240297      1  0.569  OK
+capeMatched       51.0      452.5      503.5      127184862       240297      1  0.569  OK
+capeBudget       30.6      454.8      485.4      127184862       240297      1  0.569  OK
+globalSparse       19.7      455.2      474.9      127195599       240297      0  0.569  OK
+global         20.2      453.3      473.5      127195599       240297      0  0.569  OK
+capeAdmission       39.1      463.7      502.8      127195599       240297      0  0.569  OK
+capeCost       34.2      462.6      496.7      127195599       240297      0  0.569  OK
+capePoint       30.6      450.5      481.1      127104434       240297      3  0.569  OK

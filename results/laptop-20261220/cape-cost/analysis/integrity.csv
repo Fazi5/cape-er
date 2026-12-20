@@ -1,0 +1,7 @@
+stage,blocks,rows,expected_rows,configs,max_outputs_per_config,hash_match_cpu_all
+A_pilot,45,495,495,9,1,True
+C_synthetic,135,1485,1485,27,1,True
+D1_scale_250k500k_brand_catbrand,60,660,660,12,1,True
+D2_scale_250k_catprice,15,165,165,3,1,True
+D3_scale_500k_catprice,15,165,165,3,1,True
+E_gpu,30,660,660,6,1,True

@@ -1,0 +1,72 @@
+Rule: 
+  Preconditions: 
+    Relation l: 0 0 1 2 3 4 
+    Relation r: 1 0 1 2 3 4 
+    Equalities: 0 1 4 4 
+    Sim: 0 1 1 1 2 2 
+    Threshold: pred: 2 - threshold: 0.79, pred: 1 - threshold: 0.81, 
+  Conseq: 
+    Equality: 0 1 0 0 
+#Rule 
+Scheduler: CHBL.
+HyperBlocker.Initialize() elapsed: 0.107952
+Host Producer running on 1 devices.
+Actual number of partitions: 9
+Hosr Producer, Partition elapsed time: 0.006691
+PLAN global 2 15.0011 1 4096 0 0
+ORDER 0 81216 1 -1
+ORDER 1 42427 1 -1
+ORDER 2 50127 1 -1
+ORDER 3 59511 1 -1
+ORDER 4 59511 1 -1
+ORDER 5 226962 1 -1
+ORDER 6 71276 1 -1
+ORDER 7 51480 1 -1
+ORDER 8 71604 1 -1
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 0, table 1 size - 288, table 2 size - 282, Device_id - 0 time: 0.010599
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 1, table 1 size - 209, table 2 size - 203, Device_id - 0 time: 0.003145
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 2, table 1 size - 231, table 2 size - 217, Device_id - 0 time: 0.003188
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 3, table 1 size - 249, table 2 size - 239, Device_id - 0 time: 0.004146
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 4, table 1 size - 249, table 2 size - 239, Device_id - 0 time: 0.00321
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 5, table 1 size - 486, table 2 size - 467, Device_id - 0 time: 0.003184
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 6, table 1 size - 346, table 2 size - 206, Device_id - 0 time: 0.004075
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 7, table 1 size - 234, table 2 size - 220, Device_id - 0 time: 0.005659
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 8, table 1 size - 324, table 2 size - 221, Device_id - 0 time: 0.005256
+KERNEL 0 89.3704
+KERNEL 1 63.5863
+KERNEL 2 57.132
+KERNEL 3 44.8091
+KERNEL 4 58.624
+KERNEL 5 89.4205
+KERNEL 6 56.7489
+KERNEL 7 61.8588
+KERNEL 8 46.7026
+Host Reducer running
+Ball id 8/9 output: 256
+Ball id 7/8 output: 238
+Ball id 6/7 output: 223
+Ball id 5/6 output: 507
+Ball id 4/5 output: 255
+Ball id 3/4 output: 233
+Ball id 2/3 output: 229
+Ball id 1/2 output: 232
+Ball id 0/1 output: 303
+HyperBlocker.Run() elapsed: 0.609403

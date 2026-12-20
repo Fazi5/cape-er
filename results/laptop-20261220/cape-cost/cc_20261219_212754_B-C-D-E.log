@@ -1,0 +1,301 @@
+
+######## B1_diag_250k_catbrand_W2: bench.py --suite diagnostic --sizes 250k --keys catbrand --workloads W2 (21:27:54)
+battery_status=2 charge=79%
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)power_mode_overlay=ded574b5-45a0-4f42-8737-46345c09c238
+load: 0.01 0.04 0.24
+New run in /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/diagnostic-20261219-212755-yu3j0yn1
+pdc_250k_catbrand_W2_s1_r1
+B1_diag_250k_catbrand_W2 COMPLETE: /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/diagnostic-20261219-212755-yu3j0yn1  ->  /mnt/c/programs/PDC/cape-cost-results/B1_diag_250k_catbrand_W2/diagnostic-20261219-212755-yu3j0yn1
+blocks: 1
+
+######## B2_diag_500k_brand_W2: bench.py --suite diagnostic --sizes 500k --keys brand --workloads W2 (21:28:06)
+battery_status=2 charge=79%
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)power_mode_overlay=ded574b5-45a0-4f42-8737-46345c09c238
+load: 1.68 0.39 0.35
+New run in /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/diagnostic-20261219-212807-wwhfwzrs
+pdc_500k_brand_W2_s1_r1
+B2_diag_500k_brand_W2 COMPLETE: /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/diagnostic-20261219-212807-wwhfwzrs  ->  /mnt/c/programs/PDC/cape-cost-results/B2_diag_500k_brand_W2/diagnostic-20261219-212807-wwhfwzrs
+blocks: 1
+
+######## B3_diag_250k_catprice_W2: bench.py --suite diagnostic --sizes 250k --keys catprice --workloads W2 (21:29:11)
+battery_status=2 charge=79%
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)power_mode_overlay=ded574b5-45a0-4f42-8737-46345c09c238
+load: 12.61 3.69 1.49
+New run in /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/diagnostic-20261219-212912-43682jgu
+pdc_250k_catprice_W2_s1_r1
+B3_diag_250k_catprice_W2 COMPLETE: /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/diagnostic-20261219-212912-43682jgu  ->  /mnt/c/programs/PDC/cape-cost-results/B3_diag_250k_catprice_W2/diagnostic-20261219-212912-43682jgu
+blocks: 1
+
+######## C_synthetic: bench.py --suite synthetic (21:33:32)
+battery_status=2 charge=79%
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)power_mode_overlay=ded574b5-45a0-4f42-8737-46345c09c238
+load: 19.89 13.06 5.95
+New run in /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/synthetic-20261219-213333-_4__d4rj
+synthetic_h0_s4_W1_s1_r1
+synthetic_h0_s4_W2_s1_r1
+synthetic_h0_s4_W3_s1_r1
+synthetic_h0_s4_W1_s1_r2
+synthetic_h0_s4_W2_s1_r2
+synthetic_h0_s4_W3_s1_r2
+synthetic_h0_s4_W1_s1_r3
+synthetic_h0_s4_W2_s1_r3
+synthetic_h0_s4_W3_s1_r3
+synthetic_h0_s4_W1_s1_r4
+synthetic_h0_s4_W2_s1_r4
+synthetic_h0_s4_W3_s1_r4
+synthetic_h0_s4_W1_s1_r5
+synthetic_h0_s4_W2_s1_r5
+synthetic_h0_s4_W3_s1_r5
+synthetic_h0_s5_W1_s1_r1
+synthetic_h0_s5_W2_s1_r1
+synthetic_h0_s5_W3_s1_r1
+synthetic_h0_s5_W1_s1_r2
+synthetic_h0_s5_W2_s1_r2
+synthetic_h0_s5_W3_s1_r2
+synthetic_h0_s5_W1_s1_r3
+synthetic_h0_s5_W2_s1_r3
+synthetic_h0_s5_W3_s1_r3
+synthetic_h0_s5_W1_s1_r4
+synthetic_h0_s5_W2_s1_r4
+synthetic_h0_s5_W3_s1_r4
+synthetic_h0_s5_W1_s1_r5
+synthetic_h0_s5_W2_s1_r5
+synthetic_h0_s5_W3_s1_r5
+synthetic_h0_s6_W1_s1_r1
+synthetic_h0_s6_W2_s1_r1
+synthetic_h0_s6_W3_s1_r1
+synthetic_h0_s6_W1_s1_r2
+synthetic_h0_s6_W2_s1_r2
+synthetic_h0_s6_W3_s1_r2
+synthetic_h0_s6_W1_s1_r3
+synthetic_h0_s6_W2_s1_r3
+synthetic_h0_s6_W3_s1_r3
+synthetic_h0_s6_W1_s1_r4
+synthetic_h0_s6_W2_s1_r4
+synthetic_h0_s6_W3_s1_r4
+synthetic_h0_s6_W1_s1_r5
+synthetic_h0_s6_W2_s1_r5
+synthetic_h0_s6_W3_s1_r5
+synthetic_h0.5_s4_W1_s1_r1
+synthetic_h0.5_s4_W2_s1_r1
+synthetic_h0.5_s4_W3_s1_r1
+synthetic_h0.5_s4_W1_s1_r2
+synthetic_h0.5_s4_W2_s1_r2
+synthetic_h0.5_s4_W3_s1_r2
+synthetic_h0.5_s4_W1_s1_r3
+synthetic_h0.5_s4_W2_s1_r3
+synthetic_h0.5_s4_W3_s1_r3
+synthetic_h0.5_s4_W1_s1_r4
+synthetic_h0.5_s4_W2_s1_r4
+synthetic_h0.5_s4_W3_s1_r4
+synthetic_h0.5_s4_W1_s1_r5
+synthetic_h0.5_s4_W2_s1_r5
+synthetic_h0.5_s4_W3_s1_r5
+synthetic_h0.5_s5_W1_s1_r1
+synthetic_h0.5_s5_W2_s1_r1
+synthetic_h0.5_s5_W3_s1_r1
+synthetic_h0.5_s5_W1_s1_r2
+synthetic_h0.5_s5_W2_s1_r2
+synthetic_h0.5_s5_W3_s1_r2
+synthetic_h0.5_s5_W1_s1_r3
+synthetic_h0.5_s5_W2_s1_r3
+synthetic_h0.5_s5_W3_s1_r3
+synthetic_h0.5_s5_W1_s1_r4
+synthetic_h0.5_s5_W2_s1_r4
+synthetic_h0.5_s5_W3_s1_r4
+synthetic_h0.5_s5_W1_s1_r5
+synthetic_h0.5_s5_W2_s1_r5
+synthetic_h0.5_s5_W3_s1_r5
+synthetic_h0.5_s6_W1_s1_r1
+synthetic_h0.5_s6_W2_s1_r1
+synthetic_h0.5_s6_W3_s1_r1
+synthetic_h0.5_s6_W1_s1_r2
+synthetic_h0.5_s6_W2_s1_r2
+synthetic_h0.5_s6_W3_s1_r2
+synthetic_h0.5_s6_W1_s1_r3
+synthetic_h0.5_s6_W2_s1_r3
+synthetic_h0.5_s6_W3_s1_r3
+synthetic_h0.5_s6_W1_s1_r4
+synthetic_h0.5_s6_W2_s1_r4
+synthetic_h0.5_s6_W3_s1_r4
+synthetic_h0.5_s6_W1_s1_r5
+synthetic_h0.5_s6_W2_s1_r5
+synthetic_h0.5_s6_W3_s1_r5
+synthetic_h1_s4_W1_s1_r1
+synthetic_h1_s4_W2_s1_r1
+synthetic_h1_s4_W3_s1_r1
+synthetic_h1_s4_W1_s1_r2
+synthetic_h1_s4_W2_s1_r2
+synthetic_h1_s4_W3_s1_r2
+synthetic_h1_s4_W1_s1_r3
+synthetic_h1_s4_W2_s1_r3
+synthetic_h1_s4_W3_s1_r3
+synthetic_h1_s4_W1_s1_r4
+synthetic_h1_s4_W2_s1_r4
+synthetic_h1_s4_W3_s1_r4
+synthetic_h1_s4_W1_s1_r5
+synthetic_h1_s4_W2_s1_r5
+synthetic_h1_s4_W3_s1_r5
+synthetic_h1_s5_W1_s1_r1
+synthetic_h1_s5_W2_s1_r1
+synthetic_h1_s5_W3_s1_r1
+synthetic_h1_s5_W1_s1_r2
+synthetic_h1_s5_W2_s1_r2
+synthetic_h1_s5_W3_s1_r2
+synthetic_h1_s5_W1_s1_r3
+synthetic_h1_s5_W2_s1_r3
+synthetic_h1_s5_W3_s1_r3
+synthetic_h1_s5_W1_s1_r4
+synthetic_h1_s5_W2_s1_r4
+synthetic_h1_s5_W3_s1_r4
+synthetic_h1_s5_W1_s1_r5
+synthetic_h1_s5_W2_s1_r5
+synthetic_h1_s5_W3_s1_r5
+synthetic_h1_s6_W1_s1_r1
+synthetic_h1_s6_W2_s1_r1
+synthetic_h1_s6_W3_s1_r1
+synthetic_h1_s6_W1_s1_r2
+synthetic_h1_s6_W2_s1_r2
+synthetic_h1_s6_W3_s1_r2
+synthetic_h1_s6_W1_s1_r3
+synthetic_h1_s6_W2_s1_r3
+synthetic_h1_s6_W3_s1_r3
+synthetic_h1_s6_W1_s1_r4
+synthetic_h1_s6_W2_s1_r4
+synthetic_h1_s6_W3_s1_r4
+synthetic_h1_s6_W1_s1_r5
+synthetic_h1_s6_W2_s1_r5
+synthetic_h1_s6_W3_s1_r5
+C_synthetic COMPLETE: /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/synthetic-20261219-213333-_4__d4rj  ->  /mnt/c/programs/PDC/cape-cost-results/C_synthetic/synthetic-20261219-213333-_4__d4rj
+blocks: 135
+
+######## D1_scale_250k500k_brand_catbrand: bench.py --suite scale --sizes 250k 500k --keys brand catbrand (21:53:28)
+battery_status=2 charge=79%
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)power_mode_overlay=ded574b5-45a0-4f42-8737-46345c09c238
+load: 19.54 18.41 14.80
+New run in /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/scale-20261219-215329-iw6oml5g
+pdc_250k_brand_W1_s1_r1
+pdc_250k_brand_W2_s1_r1
+pdc_250k_brand_W3_s1_r1
+pdc_250k_brand_W1_s1_r2
+pdc_250k_brand_W2_s1_r2
+pdc_250k_brand_W3_s1_r2
+pdc_250k_brand_W1_s1_r3
+pdc_250k_brand_W2_s1_r3
+pdc_250k_brand_W3_s1_r3
+pdc_250k_brand_W1_s1_r4
+pdc_250k_brand_W2_s1_r4
+pdc_250k_brand_W3_s1_r4
+pdc_250k_brand_W1_s1_r5
+pdc_250k_brand_W2_s1_r5
+pdc_250k_brand_W3_s1_r5
+pdc_250k_catbrand_W1_s1_r1
+pdc_250k_catbrand_W2_s1_r1
+pdc_250k_catbrand_W3_s1_r1
+pdc_250k_catbrand_W1_s1_r2
+pdc_250k_catbrand_W2_s1_r2
+pdc_250k_catbrand_W3_s1_r2
+pdc_250k_catbrand_W1_s1_r3
+pdc_250k_catbrand_W2_s1_r3
+pdc_250k_catbrand_W3_s1_r3
+pdc_250k_catbrand_W1_s1_r4
+pdc_250k_catbrand_W2_s1_r4
+pdc_250k_catbrand_W3_s1_r4
+pdc_250k_catbrand_W1_s1_r5
+pdc_250k_catbrand_W2_s1_r5
+pdc_250k_catbrand_W3_s1_r5
+pdc_500k_brand_W1_s1_r1
+pdc_500k_brand_W2_s1_r1
+pdc_500k_brand_W3_s1_r1
+pdc_500k_brand_W1_s1_r2
+pdc_500k_brand_W2_s1_r2
+pdc_500k_brand_W3_s1_r2
+pdc_500k_brand_W1_s1_r3
+pdc_500k_brand_W2_s1_r3
+pdc_500k_brand_W3_s1_r3
+pdc_500k_brand_W1_s1_r4
+pdc_500k_brand_W2_s1_r4
+pdc_500k_brand_W3_s1_r4
+pdc_500k_brand_W1_s1_r5
+pdc_500k_brand_W2_s1_r5
+pdc_500k_brand_W3_s1_r5
+pdc_500k_catbrand_W1_s1_r1
+pdc_500k_catbrand_W2_s1_r1
+pdc_500k_catbrand_W3_s1_r1
+pdc_500k_catbrand_W1_s1_r2
+pdc_500k_catbrand_W2_s1_r2
+pdc_500k_catbrand_W3_s1_r2
+pdc_500k_catbrand_W1_s1_r3
+pdc_500k_catbrand_W2_s1_r3
+pdc_500k_catbrand_W3_s1_r3
+pdc_500k_catbrand_W1_s1_r4
+pdc_500k_catbrand_W2_s1_r4
+pdc_500k_catbrand_W3_s1_r4
+pdc_500k_catbrand_W1_s1_r5
+pdc_500k_catbrand_W2_s1_r5
+pdc_500k_catbrand_W3_s1_r5
+D1_scale_250k500k_brand_catbrand COMPLETE: /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/scale-20261219-215329-iw6oml5g  ->  /mnt/c/programs/PDC/cape-cost-results/D1_scale_250k500k_brand_catbrand/scale-20261219-215329-iw6oml5g
+blocks: 60
+
+######## D2_scale_250k_catprice: bench.py --suite scale --sizes 250k --keys catprice (22:04:50)
+battery_status=2 charge=79%
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)power_mode_overlay=ded574b5-45a0-4f42-8737-46345c09c238
+load: 13.77 14.99 14.60
+New run in /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/scale-20261219-220450-2ce5c535
+pdc_250k_catprice_W1_s1_r1
+pdc_250k_catprice_W2_s1_r1
+pdc_250k_catprice_W3_s1_r1
+pdc_250k_catprice_W1_s1_r2
+pdc_250k_catprice_W2_s1_r2
+pdc_250k_catprice_W3_s1_r2
+pdc_250k_catprice_W1_s1_r3
+pdc_250k_catprice_W2_s1_r3
+pdc_250k_catprice_W3_s1_r3
+pdc_250k_catprice_W1_s1_r4
+pdc_250k_catprice_W2_s1_r4
+pdc_250k_catprice_W3_s1_r4
+pdc_250k_catprice_W1_s1_r5
+pdc_250k_catprice_W2_s1_r5
+pdc_250k_catprice_W3_s1_r5
+D2_scale_250k_catprice COMPLETE: /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/scale-20261219-220450-2ce5c535  ->  /mnt/c/programs/PDC/cape-cost-results/D2_scale_250k_catprice/scale-20261219-220450-2ce5c535
+blocks: 15
+
+######## E_gpu: bench.py --suite gpu --sizes 100k 250k (22:31:58)
+battery_status=2 charge=79%
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)power_mode_overlay=ded574b5-45a0-4f42-8737-46345c09c238
+load: 18.52 19.53 18.82
+New run in /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn
+pdc_100k_catbrand_W1_s1_r1
+pdc_100k_catbrand_W2_s1_r1
+pdc_100k_catbrand_W3_s1_r1
+pdc_100k_catbrand_W1_s1_r2
+pdc_100k_catbrand_W2_s1_r2
+pdc_100k_catbrand_W3_s1_r2
+pdc_100k_catbrand_W1_s1_r3
+pdc_100k_catbrand_W2_s1_r3
+pdc_100k_catbrand_W3_s1_r3
+pdc_100k_catbrand_W1_s1_r4
+pdc_100k_catbrand_W2_s1_r4
+pdc_100k_catbrand_W3_s1_r4
+pdc_100k_catbrand_W1_s1_r5
+pdc_100k_catbrand_W2_s1_r5
+pdc_100k_catbrand_W3_s1_r5
+pdc_250k_catbrand_W1_s1_r1
+pdc_250k_catbrand_W2_s1_r1
+pdc_250k_catbrand_W3_s1_r1
+pdc_250k_catbrand_W1_s1_r2
+pdc_250k_catbrand_W2_s1_r2
+pdc_250k_catbrand_W3_s1_r2
+pdc_250k_catbrand_W1_s1_r3
+pdc_250k_catbrand_W2_s1_r3
+pdc_250k_catbrand_W3_s1_r3
+pdc_250k_catbrand_W1_s1_r4
+pdc_250k_catbrand_W2_s1_r4
+pdc_250k_catbrand_W3_s1_r4
+pdc_250k_catbrand_W1_s1_r5
+pdc_250k_catbrand_W2_s1_r5
+pdc_250k_catbrand_W3_s1_r5
+E_gpu COMPLETE: /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn  ->  /mnt/c/programs/PDC/cape-cost-results/E_gpu/gpu-20261219-223159-amvofoyn
+blocks: 30
+
+Stages finished: B C D E   Log: /mnt/c/programs/PDC/cape-cost-results/cc_20261219_212754_B-C-D-E.log

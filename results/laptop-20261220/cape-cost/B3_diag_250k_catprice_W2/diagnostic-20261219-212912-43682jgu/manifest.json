@@ -1,0 +1,88 @@
+{
+  "options": {
+    "execute": true,
+    "suite": "diagnostic",
+    "sizes": [
+      "250k"
+    ],
+    "keys": [
+      "catprice"
+    ],
+    "workloads": [
+      "W2"
+    ],
+    "threads": 20,
+    "repeats": 1,
+    "seeds": [
+      1
+    ],
+    "include_slow": false,
+    "s0": 128,
+    "smax": 2048,
+    "budget": 0.03,
+    "opportunity": 0.1,
+    "switch_ns": 0.0,
+    "exec_lanes": 0.0,
+    "plan_lanes": 0.0
+  },
+  "inputs": [
+    {
+      "name": "pdc_250k_catprice",
+      "sha256": "1a91020691bbf65b3ced5635b518cc52c08b83905586085c21e4c15ec88d1128",
+      "pairs": 309028239,
+      "records": 250224,
+      "partitions": 564,
+      "blocking_recall": 0.42129746
+    }
+  ],
+  "skipped": [],
+  "blocks": [
+    {
+      "label": "pdc_250k_catprice_W2_s1_r1",
+      "dataset": "pdc_250k_catprice",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W2",
+      "order": [
+        "capeCost",
+        "capeAdmission",
+        "cape",
+        "costPoint",
+        "capePoint",
+        "capeBudget",
+        "capeMatched",
+        "global",
+        "fixed",
+        "capeH",
+        "globalSparse"
+      ]
+    }
+  ],
+  "rules": {
+    "W1": "0,3;2,5,1;3,4,5;4,6,2",
+    "W2": "3,4,5;0,1,4;2,5,6",
+    "W3": "3,4,5,0;4,5,2;3,6,1"
+  },
+  "pair_cap": 4000000000,
+  "data_dir": "/home/faizan/hb-replica/PDC2020-C/runner",
+  "sources": {
+    "report.py": "9fbc8004660a8d48b92f26fa0ddfdfc6db9837990559a1ecd45e5d4ed0c2b92a",
+    "build.sh": "7cab02b8b518844f407e75303875e91e35d7c44deb3d009d1b95d095289febfb",
+    "bench.py": "4caf35eca07f6468ceb4c725dd4717f9e36e50936676fd5c3a70d2b3b9e8f886",
+    "baseline.sha256": "6ddcc021d6ea42aa97d9bb2428bfb8e21ce44618c5913d08ba99b5c3910a405e",
+    "src/cape.cpp": "e27e57b6e8f6bbb703533aa7e058dfde2bedd253ccb200b361b1b8b51076b8f9",
+    "src/cape_gpu.cu": "e3837db8f20f2113e8f5c1b803d88239ef2c38cb52d7a04cef1bf7db81229e3f",
+    "src/discovery.hpp": "1765e84d7bbb25028b5f6b092c2c57edbc38a66480e71bb8910ad025b1a9b0e6",
+    "src/cost.hpp": "e1d612cef0d014e7be851b98b58f3dca7d558a1ca4c02d44fc6617695553e2e7",
+    "gen/gen_synth.py": "cca4252ba36b930f59076a27874f68eb5d7ef8d68b5e31dd567b111b5200e5c6"
+  },
+  "host": [
+    "Fazi",
+    "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  ],
+  "openmp": {
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_NUM_THREADS": "20"
+  }
+}

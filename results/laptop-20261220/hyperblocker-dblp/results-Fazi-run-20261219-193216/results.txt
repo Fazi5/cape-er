@@ -1,0 +1,39 @@
+bounded reference 2470 gold 2217 hits 2094 recall 0.9445196211096076
+full reference 2476 gold 2224 hits 2099 recall 0.9437949640287769
+full 8
+HB-Original 683.1425 0.001 972.4238 TTTTTT
+HB-Global 504.3745 7.7279 789.4089 AAAAAA
+HB-CAPE 506.4495 8.8709 880.7594 AAAAAA
+HB-Original -> HB-Global 26.14 25.98 26.26
+HB-Original -> HB-CAPE 25.99 25.54 26.08
+HB-Global -> HB-CAPE -0.19 -0.87 0.17
+full 1
+HB-Original 573.643 0.001 832.3884 T
+HB-Global 379.4065 1.6217 626.0218 A
+HB-CAPE 378.297 2.1394 631.232 A
+HB-Original -> HB-Global 34.1 33.79 34.62
+HB-Original -> HB-CAPE 34.28 33.7 35.18
+HB-Global -> HB-CAPE 0.42 -0.15 0.85
+full 32
+HB-Original 824.9865 0.0009 1172.1962 TTTTTTTTT
+HB-Global 605.2645 12.3011 896.6133 AAAAAAAAA
+HB-CAPE 605.8395 14.0164 933.6216 AAAAAAAAA
+HB-Original -> HB-Global 26.66 26.65 26.88
+HB-Original -> HB-CAPE 26.56 26.54 26.74
+HB-Global -> HB-CAPE -0.17 -0.43 -0.14
+bounded 8
+HB-Original 674.065 0.001 943.2588 TTTTTT
+HB-Global 488.248 8.1493 788.0171 AAAAAA
+HB-CAPE 486.8475 8.7171 743.8402 AAAAAA
+Upstream-CLI 658.4275  919.8911 
+HB-Original -> HB-Global 27.75 27.23 27.86
+HB-Original -> HB-CAPE 27.78 27.77 27.84
+HB-Global -> HB-CAPE 0.04 -0.1 0.73
+{'requested': 8, 'task': 0, 'pairs': '42427', 'HB-Original': 89.6374, 'HB-Global': 67.0029, 'HB-CAPE': 67.1294, 'authors_first_faster': 18}
+{'requested': 8, 'task': 1, 'pairs': '494640', 'HB-Original': 162.6715, 'HB-Global': 114.811, 'HB-CAPE': 114.8045, 'authors_first_faster': 18}
+{'requested': 8, 'task': 2, 'pairs': '258981', 'HB-Original': 134.476, 'HB-Global': 108.056, 'HB-CAPE': 108.0495, 'authors_first_faster': 18}
+{'requested': 8, 'task': 3, 'pairs': '71276', 'HB-Original': 72.3083, 'HB-Global': 56.1013, 'HB-CAPE': 56.0926, 'authors_first_faster': 18}
+{'requested': 8, 'task': 4, 'pairs': '263580', 'HB-Original': 118.483, 'HB-Global': 72.4192, 'HB-CAPE': 72.4078, 'authors_first_faster': 18}
+{'requested': 8, 'task': 5, 'pairs': '59511', 'HB-Original': 85.7952, 'HB-Global': 58.0521, 'HB-CAPE': 58.0373, 'authors_first_faster': 18}
+Verified 114 runs. 0 adoptions across 204 tasks incl. repeats.
+Calibration process ms 1276.973509

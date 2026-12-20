@@ -1,0 +1,54 @@
+Rule: 
+  Preconditions: 
+    Relation l: 0 0 1 2 3 4 
+    Relation r: 1 0 1 2 3 4 
+    Equalities: 0 1 4 4 
+    Sim: 0 1 1 1 2 2 
+    Threshold: pred: 2 - threshold: 0.79, pred: 1 - threshold: 0.81, 
+  Conseq: 
+    Equality: 0 1 0 0 
+#Rule 
+Scheduler: CHBL.
+HyperBlocker.Initialize() elapsed: 0.106513
+Host Producer running on 1 devices.
+Actual number of partitions: 6
+Hosr Producer, Partition elapsed time: 0.005518
+PLAN fixed 2 0.00117 0 0 0 0
+ORDER 0 42427 0 -1
+ORDER 1 493920 0 -1
+ORDER 2 254904 0 -1
+ORDER 3 71070 0 -1
+ORDER 4 262548 0 -1
+ORDER 5 59272 0 -1
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 0, table 1 size - 209, table 2 size - 203, Device_id - 0 time: 0.010453
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 1, table 1 size - 720, table 2 size - 686, Device_id - 0 time: 0.003272
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 2, table 1 size - 516, table 2 size - 494, Device_id - 0 time: 0.003438
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 3, table 1 size - 345, table 2 size - 206, Device_id - 0 time: 0.00326
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 4, table 1 size - 572, table 2 size - 459, Device_id - 0 time: 0.003714
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 5, table 1 size - 248, table 2 size - 239, Device_id - 0 time: 0.003369
+KERNEL 0 91.0029
+KERNEL 1 162.385
+KERNEL 2 128.388
+KERNEL 3 70.9612
+KERNEL 4 117.655
+KERNEL 5 86.6888
+Host Reducer running
+Ball id 5/6 output: 254
+Ball id 4/5 output: 488
+Ball id 3/4 output: 223
+Ball id 2/3 output: 529
+Ball id 1/2 output: 744
+Ball id 0/1 output: 232
+HyperBlocker.Run() elapsed: 0.676893

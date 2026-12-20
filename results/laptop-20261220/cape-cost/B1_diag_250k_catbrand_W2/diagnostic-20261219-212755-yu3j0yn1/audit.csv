@@ -1,0 +1,11 @@
+label,strategy,partitions,worth_specialising,adopted,adopted_worth,adopted_outside_worth,positive_model_gain,nonpositive_model_gain,missed,correct_keep,not_sampled,achievable_model_ms,achievable_all_model_ms,realized_model_ms,nonpositive_loss_model_ms,global_model_ms,plan_ms
+pdc_250k_catbrand_W2_s1_r1,capeCost,111698,0,0,0,0,0,0,0,31317,31297,0.000,1.670,0.000,0.000,3700.480,85.764
+pdc_250k_catbrand_W2_s1_r1,costPoint,111698,0,0,0,0,0,0,0,31317,31257,0.000,1.670,0.000,0.000,3700.480,28.838
+pdc_250k_catbrand_W2_s1_r1,globalSparse,111698,0,0,0,0,0,0,0,31317,31317,0.000,1.670,0.000,0.000,3700.480,22.193
+pdc_250k_catbrand_W2_s1_r1,cape,111698,0,0,0,0,0,0,0,31317,30845,0.000,1.670,0.000,0.000,3700.480,58.651
+pdc_250k_catbrand_W2_s1_r1,capeAdmission,111698,0,0,0,0,0,0,0,31317,31245,0.000,1.670,0.000,0.000,3700.480,28.665
+pdc_250k_catbrand_W2_s1_r1,capeBudget,111698,0,0,0,0,0,0,0,31317,31237,0.000,1.670,0.000,0.000,3700.480,34.308
+pdc_250k_catbrand_W2_s1_r1,capePoint,111698,0,1,0,1,1,0,0,31316,30845,0.000,1.670,0.030,0.000,3700.480,52.056
+pdc_250k_catbrand_W2_s1_r1,capeMatched,111698,0,0,0,0,0,0,0,31317,30845,0.000,1.670,0.000,0.000,3700.480,82.714
+pdc_250k_catbrand_W2_s1_r1,global,111698,0,0,0,0,0,0,0,31317,31317,0.000,1.670,0.000,0.000,3700.480,46.186
+pdc_250k_catbrand_W2_s1_r1,capeH,111698,0,0,0,0,0,0,0,31317,30845,0.000,1.670,0.000,0.000,3700.480,48.364

@@ -1,0 +1,106 @@
+-- The CXX compiler identification is GNU 15.2.0
+-- The CUDA compiler identification is NVIDIA 13.3.73 with host compiler GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- [HyperBlocker] will build in type: Release
+-- Using compiler: /usr/bin/g++ - 15.2.0, /usr/local/cuda/bin/nvcc - 13.3.73
+-- The C compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found apps: /home/faizan/hb-replica/HyperBlocker-audit/upstream/examples/run_hyperblocker.cu
+-- Configuring done (4.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/faizan/hb-replica/HyperBlocker-audit/build-upstream
+[  2%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/contrib/graphbuilderadapter.cpp.o
+[  5%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/binary.cpp.o
+[  8%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/convert.cpp.o
+[ 11%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/contrib/graphbuilder.cpp.o
+[ 14%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/depthguard.cpp.o
+[ 17%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/directives.cpp.o
+[ 20%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/emit.cpp.o
+[ 22%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/emitfromevents.cpp.o
+[ 25%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/emitter.cpp.o
+[ 28%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/emitterstate.cpp.o
+[ 31%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/emitterutils.cpp.o
+[ 34%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/exceptions.cpp.o
+[ 37%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/exp.cpp.o
+[ 40%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/memory.cpp.o
+[ 42%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/node.cpp.o
+[ 45%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/node_data.cpp.o
+[ 48%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/nodebuilder.cpp.o
+[ 51%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/nodeevents.cpp.o
+[ 54%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/null.cpp.o
+[ 57%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/ostream_wrapper.cpp.o
+[ 60%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/parse.cpp.o
+[ 62%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/parser.cpp.o
+[ 65%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/regex_yaml.cpp.o
+[ 68%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/scanner.cpp.o
+[ 71%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/scanscalar.cpp.o
+[ 74%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/scantag.cpp.o
+[ 77%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/scantoken.cpp.o
+[ 80%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/simplekey.cpp.o
+[ 82%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/singledocparser.cpp.o
+[ 85%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/stream.cpp.o
+[ 88%] Building CXX object third_party/yaml-cpp/CMakeFiles/yaml-cpp.dir/src/tag.cpp.o
+[ 91%] Linking CXX static library /home/faizan/hb-replica/HyperBlocker-audit/upstream/lib/libyaml-cpp.a
+[ 91%] Built target yaml-cpp
+[ 94%] Linking CXX static library /home/faizan/hb-replica/HyperBlocker-audit/upstream/lib/libhyper_blocker.a
+[ 94%] Built target hyper_blocker
+[ 97%] Building CUDA object examples/CMakeFiles/run_hyperblocker_exec.dir/run_hyperblocker.cu.o
+/home/faizan/hb-replica/HyperBlocker-audit/upstream/core/components/execution_plan_generator.h(40): warning #940-D: missing return statement at end of non-void function "sics::hyperblocker::core::components::SerializedExecutionPlan::VerifyPred"
+    }
+    ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/faizan/hb-replica/HyperBlocker-audit/upstream/core/gpu/kernel_data_structures/kernel_bitmap.cuh(19): warning #20012-D: __global__ annotation is ignored on a non-virtual function("KernelBitmap") that is explicitly defaulted on its first declaration
+    __attribute__((global)) KernelBitmap() = default;
+                   ^
+
+/home/faizan/hb-replica/HyperBlocker-audit/upstream/core/gpu/kernel_data_structures/kernel_bitmap.cuh(17): warning #1866-D: attribute does not apply to any entity
+  __attribute__((global)) class KernelBitmap {
+                 ^
+
+/home/faizan/hb-replica/HyperBlocker-audit/upstream/core/gpu/global_func.cuh(14): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  using sics::hyperblocker::core::gpu::KernelBitmap;
+        ^
+
+/home/faizan/hb-replica/HyperBlocker-audit/upstream/core/components/execution_plan_generator.h(40): warning #940-D: missing return statement at end of non-void function "sics::hyperblocker::core::components::SerializedExecutionPlan::VerifyPred"
+    }
+    ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/faizan/hb-replica/HyperBlocker-audit/upstream/core/gpu/kernel_data_structures/kernel_bitmap.cuh(19): warning #20012-D: __global__ annotation is ignored on a non-virtual function("KernelBitmap") that is explicitly defaulted on its first declaration
+    __attribute__((global)) KernelBitmap() = default;
+                   ^
+
+/home/faizan/hb-replica/HyperBlocker-audit/upstream/core/gpu/kernel_data_structures/kernel_bitmap.cuh(17): warning #1866-D: attribute does not apply to any entity
+  __attribute__((global)) class KernelBitmap {
+                 ^
+
+/home/faizan/hb-replica/HyperBlocker-audit/upstream/core/gpu/global_func.cuh(14): warning #737-D: using-declaration ignored -- it refers to the current namespace
+  using sics::hyperblocker::core::gpu::KernelBitmap;
+        ^
+
+/home/faizan/hb-replica/HyperBlocker-audit/upstream/core/hyperblocker.cuh(158): warning #550-D: variable "cudaStatus" was set but never used
+      cudaError_t cudaStatus;
+                  ^
+
+/home/faizan/hb-replica/HyperBlocker-audit/upstream/core/components/execution_plan_generator.h: In member function ‘bool sics::hyperblocker::core::components::SerializedExecutionPlan::VerifyPred(int, int, char, float)’:
+/home/faizan/hb-replica/HyperBlocker-audit/upstream/core/components/execution_plan_generator.h:40:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   40 |   }
+      | ^
+[100%] Linking CXX executable /home/faizan/hb-replica/HyperBlocker-audit/upstream/bin/run_hyperblocker_exec
+[100%] Built target run_hyperblocker_exec

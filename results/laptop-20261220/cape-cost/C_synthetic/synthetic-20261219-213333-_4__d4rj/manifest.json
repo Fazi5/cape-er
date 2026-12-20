@@ -1,0 +1,2809 @@
+{
+  "options": {
+    "execute": true,
+    "suite": "synthetic",
+    "sizes": [
+      "100k"
+    ],
+    "keys": [
+      "brand",
+      "catbrand",
+      "catprice"
+    ],
+    "workloads": [
+      "W1",
+      "W2",
+      "W3"
+    ],
+    "threads": 20,
+    "repeats": 5,
+    "seeds": [
+      1
+    ],
+    "include_slow": false,
+    "s0": 128,
+    "smax": 2048,
+    "budget": 0.03,
+    "opportunity": 0.1,
+    "switch_ns": 0.0,
+    "exec_lanes": 0.0,
+    "plan_lanes": 0.0
+  },
+  "inputs": [
+    {
+      "name": "synthetic_h0_s4",
+      "h": "0",
+      "seed": 4
+    },
+    {
+      "name": "synthetic_h0_s5",
+      "h": "0",
+      "seed": 5
+    },
+    {
+      "name": "synthetic_h0_s6",
+      "h": "0",
+      "seed": 6
+    },
+    {
+      "name": "synthetic_h0.5_s4",
+      "h": "0.5",
+      "seed": 4
+    },
+    {
+      "name": "synthetic_h0.5_s5",
+      "h": "0.5",
+      "seed": 5
+    },
+    {
+      "name": "synthetic_h0.5_s6",
+      "h": "0.5",
+      "seed": 6
+    },
+    {
+      "name": "synthetic_h1_s4",
+      "h": "1",
+      "seed": 4
+    },
+    {
+      "name": "synthetic_h1_s5",
+      "h": "1",
+      "seed": 5
+    },
+    {
+      "name": "synthetic_h1_s6",
+      "h": "1",
+      "seed": 6
+    }
+  ],
+  "skipped": [],
+  "blocks": [
+    {
+      "label": "synthetic_h0_s4_W1_s1_r1",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W1",
+      "order": [
+        "global",
+        "capeMatched",
+        "cape",
+        "fixed",
+        "capeAdmission",
+        "costPoint",
+        "capeCost",
+        "capePoint",
+        "capeBudget",
+        "globalSparse",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W2_s1_r1",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W2",
+      "order": [
+        "cape",
+        "global",
+        "capeBudget",
+        "capeH",
+        "capeAdmission",
+        "capeMatched",
+        "costPoint",
+        "fixed",
+        "globalSparse",
+        "capeCost",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W3_s1_r1",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W3",
+      "order": [
+        "costPoint",
+        "capeMatched",
+        "fixed",
+        "capeBudget",
+        "capeH",
+        "global",
+        "cape",
+        "globalSparse",
+        "capeCost",
+        "capePoint",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W1_s1_r2",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W1",
+      "order": [
+        "capeAdmission",
+        "capeCost",
+        "capeH",
+        "capeBudget",
+        "cape",
+        "globalSparse",
+        "costPoint",
+        "capeMatched",
+        "fixed",
+        "capePoint",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W2_s1_r2",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W2",
+      "order": [
+        "capeH",
+        "costPoint",
+        "globalSparse",
+        "capeCost",
+        "capeMatched",
+        "fixed",
+        "capePoint",
+        "global",
+        "capeAdmission",
+        "capeBudget",
+        "cape"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W3_s1_r2",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W3",
+      "order": [
+        "capeBudget",
+        "globalSparse",
+        "fixed",
+        "capeMatched",
+        "capePoint",
+        "capeCost",
+        "global",
+        "costPoint",
+        "cape",
+        "capeH",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W1_s1_r3",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W1",
+      "order": [
+        "fixed",
+        "capeMatched",
+        "capeAdmission",
+        "global",
+        "globalSparse",
+        "costPoint",
+        "capeH",
+        "cape",
+        "capeCost",
+        "capeBudget",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W2_s1_r3",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W2",
+      "order": [
+        "capeCost",
+        "globalSparse",
+        "capePoint",
+        "capeH",
+        "capeMatched",
+        "capeBudget",
+        "costPoint",
+        "global",
+        "capeAdmission",
+        "cape",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W3_s1_r3",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W3",
+      "order": [
+        "global",
+        "capePoint",
+        "capeBudget",
+        "capeAdmission",
+        "capeH",
+        "cape",
+        "fixed",
+        "capeMatched",
+        "costPoint",
+        "globalSparse",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W1_s1_r4",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W1",
+      "order": [
+        "globalSparse",
+        "capePoint",
+        "costPoint",
+        "capeMatched",
+        "global",
+        "fixed",
+        "cape",
+        "capeAdmission",
+        "capeBudget",
+        "capeH",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W2_s1_r4",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W2",
+      "order": [
+        "globalSparse",
+        "costPoint",
+        "capeH",
+        "capeCost",
+        "fixed",
+        "capeBudget",
+        "capeAdmission",
+        "cape",
+        "global",
+        "capeMatched",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W3_s1_r4",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W3",
+      "order": [
+        "capeBudget",
+        "capeH",
+        "capeAdmission",
+        "globalSparse",
+        "costPoint",
+        "cape",
+        "capeMatched",
+        "global",
+        "capePoint",
+        "capeCost",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W1_s1_r5",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W1",
+      "order": [
+        "capeBudget",
+        "capeH",
+        "costPoint",
+        "cape",
+        "capeCost",
+        "global",
+        "globalSparse",
+        "capeAdmission",
+        "fixed",
+        "capeMatched",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W2_s1_r5",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W2",
+      "order": [
+        "capeAdmission",
+        "capeH",
+        "capePoint",
+        "global",
+        "capeMatched",
+        "cape",
+        "capeBudget",
+        "fixed",
+        "globalSparse",
+        "costPoint",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s4_W3_s1_r5",
+      "dataset": "synthetic_h0_s4",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W3",
+      "order": [
+        "capeCost",
+        "capeAdmission",
+        "capeH",
+        "cape",
+        "capeMatched",
+        "capeBudget",
+        "costPoint",
+        "global",
+        "fixed",
+        "capePoint",
+        "globalSparse"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W1_s1_r1",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W1",
+      "order": [
+        "cape",
+        "capeAdmission",
+        "fixed",
+        "capePoint",
+        "global",
+        "costPoint",
+        "capeCost",
+        "capeH",
+        "globalSparse",
+        "capeMatched",
+        "capeBudget"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W2_s1_r1",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W2",
+      "order": [
+        "capeBudget",
+        "capeAdmission",
+        "cape",
+        "global",
+        "globalSparse",
+        "capeMatched",
+        "costPoint",
+        "capeCost",
+        "capePoint",
+        "capeH",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W3_s1_r1",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W3",
+      "order": [
+        "cape",
+        "capePoint",
+        "capeAdmission",
+        "global",
+        "capeMatched",
+        "capeH",
+        "globalSparse",
+        "capeBudget",
+        "capeCost",
+        "costPoint",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W1_s1_r2",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W1",
+      "order": [
+        "capeMatched",
+        "capeAdmission",
+        "capePoint",
+        "capeH",
+        "globalSparse",
+        "fixed",
+        "capeBudget",
+        "cape",
+        "capeCost",
+        "costPoint",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W2_s1_r2",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W2",
+      "order": [
+        "capeH",
+        "fixed",
+        "capeBudget",
+        "capePoint",
+        "global",
+        "costPoint",
+        "cape",
+        "capeCost",
+        "globalSparse",
+        "capeAdmission",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W3_s1_r2",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W3",
+      "order": [
+        "globalSparse",
+        "fixed",
+        "capeBudget",
+        "capePoint",
+        "global",
+        "capeCost",
+        "capeMatched",
+        "capeAdmission",
+        "costPoint",
+        "capeH",
+        "cape"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W1_s1_r3",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W1",
+      "order": [
+        "capeH",
+        "capeBudget",
+        "capeAdmission",
+        "cape",
+        "capePoint",
+        "globalSparse",
+        "costPoint",
+        "fixed",
+        "capeMatched",
+        "global",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W2_s1_r3",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W2",
+      "order": [
+        "capeAdmission",
+        "capeH",
+        "capeBudget",
+        "capePoint",
+        "fixed",
+        "cape",
+        "capeCost",
+        "global",
+        "globalSparse",
+        "capeMatched",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W3_s1_r3",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W3",
+      "order": [
+        "capePoint",
+        "capeBudget",
+        "cape",
+        "costPoint",
+        "capeAdmission",
+        "capeCost",
+        "capeH",
+        "globalSparse",
+        "fixed",
+        "capeMatched",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W1_s1_r4",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W1",
+      "order": [
+        "capeBudget",
+        "cape",
+        "globalSparse",
+        "fixed",
+        "capeMatched",
+        "costPoint",
+        "capeAdmission",
+        "capeCost",
+        "capePoint",
+        "capeH",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W2_s1_r4",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W2",
+      "order": [
+        "globalSparse",
+        "capeCost",
+        "cape",
+        "capeAdmission",
+        "capeH",
+        "capeMatched",
+        "fixed",
+        "capePoint",
+        "capeBudget",
+        "global",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W3_s1_r4",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W3",
+      "order": [
+        "fixed",
+        "global",
+        "cape",
+        "capeAdmission",
+        "costPoint",
+        "globalSparse",
+        "capeCost",
+        "capePoint",
+        "capeH",
+        "capeBudget",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W1_s1_r5",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W1",
+      "order": [
+        "costPoint",
+        "cape",
+        "globalSparse",
+        "capeH",
+        "global",
+        "capeMatched",
+        "fixed",
+        "capePoint",
+        "capeBudget",
+        "capeCost",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W2_s1_r5",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W2",
+      "order": [
+        "fixed",
+        "global",
+        "capeH",
+        "capeBudget",
+        "capeMatched",
+        "capeAdmission",
+        "capePoint",
+        "capeCost",
+        "costPoint",
+        "globalSparse",
+        "cape"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s5_W3_s1_r5",
+      "dataset": "synthetic_h0_s5",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W3",
+      "order": [
+        "capeAdmission",
+        "capeBudget",
+        "cape",
+        "globalSparse",
+        "global",
+        "costPoint",
+        "capeCost",
+        "capeMatched",
+        "capePoint",
+        "fixed",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W1_s1_r1",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W1",
+      "order": [
+        "global",
+        "capeAdmission",
+        "globalSparse",
+        "capeH",
+        "cape",
+        "capeCost",
+        "capePoint",
+        "capeBudget",
+        "costPoint",
+        "fixed",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W2_s1_r1",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W2",
+      "order": [
+        "global",
+        "fixed",
+        "capeCost",
+        "cape",
+        "capePoint",
+        "costPoint",
+        "capeH",
+        "capeMatched",
+        "globalSparse",
+        "capeAdmission",
+        "capeBudget"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W3_s1_r1",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W3",
+      "order": [
+        "capeCost",
+        "global",
+        "costPoint",
+        "fixed",
+        "cape",
+        "capeBudget",
+        "capePoint",
+        "capeMatched",
+        "capeH",
+        "globalSparse",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W1_s1_r2",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W1",
+      "order": [
+        "capeBudget",
+        "fixed",
+        "capeCost",
+        "capeMatched",
+        "costPoint",
+        "cape",
+        "capeH",
+        "globalSparse",
+        "capePoint",
+        "global",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W2_s1_r2",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W2",
+      "order": [
+        "capeH",
+        "capeCost",
+        "costPoint",
+        "fixed",
+        "globalSparse",
+        "capeMatched",
+        "capeBudget",
+        "capePoint",
+        "capeAdmission",
+        "global",
+        "cape"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W3_s1_r2",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W3",
+      "order": [
+        "cape",
+        "capeAdmission",
+        "capePoint",
+        "capeBudget",
+        "fixed",
+        "global",
+        "globalSparse",
+        "capeH",
+        "capeMatched",
+        "costPoint",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W1_s1_r3",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W1",
+      "order": [
+        "costPoint",
+        "fixed",
+        "capePoint",
+        "capeBudget",
+        "capeMatched",
+        "cape",
+        "global",
+        "capeCost",
+        "globalSparse",
+        "capeAdmission",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W2_s1_r3",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W2",
+      "order": [
+        "cape",
+        "globalSparse",
+        "capeMatched",
+        "fixed",
+        "capeBudget",
+        "capeAdmission",
+        "capeCost",
+        "capePoint",
+        "global",
+        "capeH",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W3_s1_r3",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W3",
+      "order": [
+        "capeCost",
+        "cape",
+        "capeAdmission",
+        "globalSparse",
+        "capeMatched",
+        "capeH",
+        "capeBudget",
+        "global",
+        "capePoint",
+        "costPoint",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W1_s1_r4",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W1",
+      "order": [
+        "global",
+        "capeCost",
+        "cape",
+        "costPoint",
+        "capeH",
+        "globalSparse",
+        "capePoint",
+        "capeBudget",
+        "fixed",
+        "capeAdmission",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W2_s1_r4",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W2",
+      "order": [
+        "globalSparse",
+        "capeMatched",
+        "capeAdmission",
+        "capeCost",
+        "capePoint",
+        "costPoint",
+        "capeH",
+        "capeBudget",
+        "fixed",
+        "cape",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W3_s1_r4",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W3",
+      "order": [
+        "capeCost",
+        "capeBudget",
+        "capeH",
+        "capeAdmission",
+        "costPoint",
+        "globalSparse",
+        "global",
+        "capePoint",
+        "capeMatched",
+        "fixed",
+        "cape"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W1_s1_r5",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W1",
+      "order": [
+        "capeH",
+        "capeBudget",
+        "costPoint",
+        "globalSparse",
+        "fixed",
+        "capeMatched",
+        "capeCost",
+        "cape",
+        "capePoint",
+        "global",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W2_s1_r5",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W2",
+      "order": [
+        "cape",
+        "capeAdmission",
+        "globalSparse",
+        "capeCost",
+        "costPoint",
+        "capeH",
+        "capeMatched",
+        "capeBudget",
+        "capePoint",
+        "global",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h0_s6_W3_s1_r5",
+      "dataset": "synthetic_h0_s6",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W3",
+      "order": [
+        "capeH",
+        "capeMatched",
+        "capePoint",
+        "globalSparse",
+        "costPoint",
+        "capeCost",
+        "capeBudget",
+        "fixed",
+        "cape",
+        "global",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W1_s1_r1",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W1",
+      "order": [
+        "fixed",
+        "capeMatched",
+        "capeAdmission",
+        "capeBudget",
+        "capeCost",
+        "costPoint",
+        "global",
+        "capePoint",
+        "capeH",
+        "cape",
+        "globalSparse"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W2_s1_r1",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W2",
+      "order": [
+        "capeH",
+        "global",
+        "costPoint",
+        "capeMatched",
+        "capeBudget",
+        "capeAdmission",
+        "cape",
+        "globalSparse",
+        "capeCost",
+        "capePoint",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W3_s1_r1",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W3",
+      "order": [
+        "capeMatched",
+        "capeH",
+        "globalSparse",
+        "capePoint",
+        "fixed",
+        "capeAdmission",
+        "cape",
+        "capeBudget",
+        "capeCost",
+        "global",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W1_s1_r2",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W1",
+      "order": [
+        "fixed",
+        "globalSparse",
+        "capeAdmission",
+        "capeBudget",
+        "global",
+        "capePoint",
+        "capeCost",
+        "cape",
+        "capeH",
+        "capeMatched",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W2_s1_r2",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W2",
+      "order": [
+        "capeCost",
+        "globalSparse",
+        "cape",
+        "capeBudget",
+        "capeMatched",
+        "capePoint",
+        "capeAdmission",
+        "costPoint",
+        "global",
+        "capeH",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W3_s1_r2",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W3",
+      "order": [
+        "capeCost",
+        "capeMatched",
+        "capeAdmission",
+        "costPoint",
+        "fixed",
+        "globalSparse",
+        "cape",
+        "capeH",
+        "capeBudget",
+        "global",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W1_s1_r3",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W1",
+      "order": [
+        "costPoint",
+        "capeMatched",
+        "global",
+        "fixed",
+        "capeBudget",
+        "capePoint",
+        "capeCost",
+        "cape",
+        "capeAdmission",
+        "globalSparse",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W2_s1_r3",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W2",
+      "order": [
+        "capeBudget",
+        "capeAdmission",
+        "costPoint",
+        "globalSparse",
+        "capeH",
+        "global",
+        "capeCost",
+        "capeMatched",
+        "cape",
+        "fixed",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W3_s1_r3",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W3",
+      "order": [
+        "capeH",
+        "costPoint",
+        "capeAdmission",
+        "capeBudget",
+        "capeMatched",
+        "capeCost",
+        "fixed",
+        "cape",
+        "globalSparse",
+        "global",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W1_s1_r4",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W1",
+      "order": [
+        "capeAdmission",
+        "cape",
+        "capeMatched",
+        "fixed",
+        "capeBudget",
+        "capeH",
+        "costPoint",
+        "capeCost",
+        "capePoint",
+        "globalSparse",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W2_s1_r4",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W2",
+      "order": [
+        "capeCost",
+        "capePoint",
+        "fixed",
+        "capeH",
+        "cape",
+        "global",
+        "costPoint",
+        "globalSparse",
+        "capeBudget",
+        "capeAdmission",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W3_s1_r4",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W3",
+      "order": [
+        "capePoint",
+        "fixed",
+        "capeBudget",
+        "capeAdmission",
+        "capeMatched",
+        "cape",
+        "global",
+        "capeCost",
+        "capeH",
+        "globalSparse",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W1_s1_r5",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W1",
+      "order": [
+        "globalSparse",
+        "cape",
+        "capeH",
+        "global",
+        "capeMatched",
+        "fixed",
+        "capeAdmission",
+        "capeBudget",
+        "capeCost",
+        "costPoint",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W2_s1_r5",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W2",
+      "order": [
+        "global",
+        "globalSparse",
+        "capeAdmission",
+        "capeBudget",
+        "capeH",
+        "costPoint",
+        "fixed",
+        "capeMatched",
+        "capePoint",
+        "cape",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s4_W3_s1_r5",
+      "dataset": "synthetic_h0.5_s4",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W3",
+      "order": [
+        "global",
+        "cape",
+        "fixed",
+        "costPoint",
+        "capePoint",
+        "capeBudget",
+        "capeH",
+        "capeCost",
+        "globalSparse",
+        "capeAdmission",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W1_s1_r1",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W1",
+      "order": [
+        "capePoint",
+        "globalSparse",
+        "fixed",
+        "capeAdmission",
+        "capeMatched",
+        "costPoint",
+        "cape",
+        "capeBudget",
+        "capeCost",
+        "capeH",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W2_s1_r1",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W2",
+      "order": [
+        "capeH",
+        "capeMatched",
+        "globalSparse",
+        "fixed",
+        "capeBudget",
+        "capeCost",
+        "capePoint",
+        "global",
+        "capeAdmission",
+        "costPoint",
+        "cape"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W3_s1_r1",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W3",
+      "order": [
+        "cape",
+        "globalSparse",
+        "capeH",
+        "capeCost",
+        "capeAdmission",
+        "costPoint",
+        "capeBudget",
+        "capeMatched",
+        "fixed",
+        "global",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W1_s1_r2",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W1",
+      "order": [
+        "global",
+        "cape",
+        "costPoint",
+        "capeAdmission",
+        "capeH",
+        "capeCost",
+        "fixed",
+        "capeBudget",
+        "capePoint",
+        "globalSparse",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W2_s1_r2",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W2",
+      "order": [
+        "globalSparse",
+        "capeBudget",
+        "costPoint",
+        "capeAdmission",
+        "cape",
+        "capeCost",
+        "capeH",
+        "fixed",
+        "capePoint",
+        "global",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W3_s1_r2",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W3",
+      "order": [
+        "globalSparse",
+        "capePoint",
+        "capeCost",
+        "cape",
+        "global",
+        "fixed",
+        "costPoint",
+        "capeMatched",
+        "capeH",
+        "capeBudget",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W1_s1_r3",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W1",
+      "order": [
+        "cape",
+        "global",
+        "capeAdmission",
+        "costPoint",
+        "capeH",
+        "capeCost",
+        "capeMatched",
+        "fixed",
+        "capePoint",
+        "globalSparse",
+        "capeBudget"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W2_s1_r3",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W2",
+      "order": [
+        "global",
+        "cape",
+        "fixed",
+        "capeCost",
+        "costPoint",
+        "capeBudget",
+        "globalSparse",
+        "capeMatched",
+        "capePoint",
+        "capeAdmission",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W3_s1_r3",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W3",
+      "order": [
+        "costPoint",
+        "capeMatched",
+        "global",
+        "capeBudget",
+        "capeH",
+        "capePoint",
+        "capeCost",
+        "fixed",
+        "cape",
+        "capeAdmission",
+        "globalSparse"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W1_s1_r4",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W1",
+      "order": [
+        "fixed",
+        "capeH",
+        "capeMatched",
+        "costPoint",
+        "capeAdmission",
+        "cape",
+        "globalSparse",
+        "global",
+        "capePoint",
+        "capeBudget",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W2_s1_r4",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W2",
+      "order": [
+        "cape",
+        "costPoint",
+        "capeMatched",
+        "capeAdmission",
+        "capePoint",
+        "global",
+        "globalSparse",
+        "capeH",
+        "capeBudget",
+        "capeCost",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W3_s1_r4",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W3",
+      "order": [
+        "cape",
+        "capeH",
+        "capeCost",
+        "costPoint",
+        "capePoint",
+        "globalSparse",
+        "capeAdmission",
+        "capeBudget",
+        "fixed",
+        "global",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W1_s1_r5",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W1",
+      "order": [
+        "capeH",
+        "capeBudget",
+        "cape",
+        "capeMatched",
+        "capePoint",
+        "capeAdmission",
+        "globalSparse",
+        "global",
+        "fixed",
+        "costPoint",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W2_s1_r5",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W2",
+      "order": [
+        "cape",
+        "capeBudget",
+        "costPoint",
+        "capeAdmission",
+        "capePoint",
+        "fixed",
+        "capeCost",
+        "capeH",
+        "globalSparse",
+        "capeMatched",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s5_W3_s1_r5",
+      "dataset": "synthetic_h0.5_s5",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W3",
+      "order": [
+        "capeMatched",
+        "capeAdmission",
+        "global",
+        "capePoint",
+        "globalSparse",
+        "fixed",
+        "costPoint",
+        "cape",
+        "capeBudget",
+        "capeH",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W1_s1_r1",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W1",
+      "order": [
+        "capeAdmission",
+        "globalSparse",
+        "capeBudget",
+        "global",
+        "capeMatched",
+        "costPoint",
+        "cape",
+        "capeCost",
+        "fixed",
+        "capePoint",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W2_s1_r1",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W2",
+      "order": [
+        "capeH",
+        "capeBudget",
+        "capeCost",
+        "capePoint",
+        "global",
+        "costPoint",
+        "fixed",
+        "capeMatched",
+        "globalSparse",
+        "capeAdmission",
+        "cape"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W3_s1_r1",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W3",
+      "order": [
+        "costPoint",
+        "global",
+        "fixed",
+        "capeMatched",
+        "cape",
+        "globalSparse",
+        "capeBudget",
+        "capeAdmission",
+        "capeCost",
+        "capeH",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W1_s1_r2",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W1",
+      "order": [
+        "capeBudget",
+        "capeAdmission",
+        "capePoint",
+        "fixed",
+        "capeMatched",
+        "globalSparse",
+        "global",
+        "capeH",
+        "capeCost",
+        "costPoint",
+        "cape"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W2_s1_r2",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W2",
+      "order": [
+        "capeAdmission",
+        "globalSparse",
+        "capeCost",
+        "global",
+        "capeBudget",
+        "cape",
+        "costPoint",
+        "capeH",
+        "fixed",
+        "capeMatched",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W3_s1_r2",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W3",
+      "order": [
+        "costPoint",
+        "capePoint",
+        "capeAdmission",
+        "fixed",
+        "capeCost",
+        "capeH",
+        "globalSparse",
+        "cape",
+        "global",
+        "capeBudget",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W1_s1_r3",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W1",
+      "order": [
+        "capeBudget",
+        "capeCost",
+        "globalSparse",
+        "global",
+        "cape",
+        "capeMatched",
+        "costPoint",
+        "capeH",
+        "capeAdmission",
+        "capePoint",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W2_s1_r3",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W2",
+      "order": [
+        "costPoint",
+        "fixed",
+        "cape",
+        "capePoint",
+        "capeBudget",
+        "capeCost",
+        "global",
+        "globalSparse",
+        "capeMatched",
+        "capeH",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W3_s1_r3",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W3",
+      "order": [
+        "capeBudget",
+        "globalSparse",
+        "capeAdmission",
+        "costPoint",
+        "global",
+        "fixed",
+        "capeCost",
+        "cape",
+        "capeH",
+        "capePoint",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W1_s1_r4",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W1",
+      "order": [
+        "capeAdmission",
+        "capePoint",
+        "globalSparse",
+        "fixed",
+        "cape",
+        "capeCost",
+        "global",
+        "capeBudget",
+        "capeMatched",
+        "capeH",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W2_s1_r4",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W2",
+      "order": [
+        "costPoint",
+        "capeMatched",
+        "capePoint",
+        "fixed",
+        "capeCost",
+        "cape",
+        "globalSparse",
+        "global",
+        "capeAdmission",
+        "capeBudget",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W3_s1_r4",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W3",
+      "order": [
+        "fixed",
+        "capeBudget",
+        "globalSparse",
+        "global",
+        "capeMatched",
+        "capeH",
+        "capeCost",
+        "capeAdmission",
+        "capePoint",
+        "costPoint",
+        "cape"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W1_s1_r5",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W1",
+      "order": [
+        "global",
+        "costPoint",
+        "fixed",
+        "globalSparse",
+        "capePoint",
+        "capeBudget",
+        "capeH",
+        "capeAdmission",
+        "cape",
+        "capeMatched",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W2_s1_r5",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W2",
+      "order": [
+        "capeBudget",
+        "capeMatched",
+        "costPoint",
+        "fixed",
+        "capePoint",
+        "global",
+        "globalSparse",
+        "cape",
+        "capeCost",
+        "capeH",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h0.5_s6_W3_s1_r5",
+      "dataset": "synthetic_h0.5_s6",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W3",
+      "order": [
+        "cape",
+        "capeCost",
+        "fixed",
+        "capeAdmission",
+        "costPoint",
+        "capeMatched",
+        "global",
+        "globalSparse",
+        "capeBudget",
+        "capePoint",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W1_s1_r1",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W1",
+      "order": [
+        "cape",
+        "capeMatched",
+        "capeCost",
+        "capeAdmission",
+        "global",
+        "capePoint",
+        "capeH",
+        "capeBudget",
+        "fixed",
+        "globalSparse",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W2_s1_r1",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W2",
+      "order": [
+        "capeH",
+        "capePoint",
+        "cape",
+        "globalSparse",
+        "global",
+        "fixed",
+        "capeAdmission",
+        "costPoint",
+        "capeMatched",
+        "capeBudget",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W3_s1_r1",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W3",
+      "order": [
+        "global",
+        "fixed",
+        "globalSparse",
+        "capeCost",
+        "capeH",
+        "capeBudget",
+        "cape",
+        "capePoint",
+        "capeAdmission",
+        "capeMatched",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W1_s1_r2",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W1",
+      "order": [
+        "capeMatched",
+        "global",
+        "globalSparse",
+        "capeH",
+        "cape",
+        "fixed",
+        "capeCost",
+        "capeBudget",
+        "costPoint",
+        "capePoint",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W2_s1_r2",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W2",
+      "order": [
+        "capeCost",
+        "capePoint",
+        "fixed",
+        "capeH",
+        "costPoint",
+        "capeMatched",
+        "capeAdmission",
+        "cape",
+        "capeBudget",
+        "globalSparse",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W3_s1_r2",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W3",
+      "order": [
+        "capeH",
+        "cape",
+        "capeCost",
+        "globalSparse",
+        "costPoint",
+        "capePoint",
+        "capeBudget",
+        "fixed",
+        "capeMatched",
+        "capeAdmission",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W1_s1_r3",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W1",
+      "order": [
+        "capeH",
+        "globalSparse",
+        "capeBudget",
+        "cape",
+        "capeMatched",
+        "capePoint",
+        "costPoint",
+        "capeCost",
+        "fixed",
+        "capeAdmission",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W2_s1_r3",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W2",
+      "order": [
+        "capeBudget",
+        "capePoint",
+        "global",
+        "costPoint",
+        "capeH",
+        "fixed",
+        "capeAdmission",
+        "capeCost",
+        "cape",
+        "capeMatched",
+        "globalSparse"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W3_s1_r3",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W3",
+      "order": [
+        "capeCost",
+        "costPoint",
+        "capeMatched",
+        "capeBudget",
+        "global",
+        "capeH",
+        "capeAdmission",
+        "cape",
+        "globalSparse",
+        "fixed",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W1_s1_r4",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W1",
+      "order": [
+        "capeCost",
+        "cape",
+        "capeAdmission",
+        "capePoint",
+        "costPoint",
+        "global",
+        "fixed",
+        "globalSparse",
+        "capeMatched",
+        "capeBudget",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W2_s1_r4",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W2",
+      "order": [
+        "fixed",
+        "costPoint",
+        "capeAdmission",
+        "global",
+        "globalSparse",
+        "capeH",
+        "capePoint",
+        "capeCost",
+        "capeBudget",
+        "cape",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W3_s1_r4",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W3",
+      "order": [
+        "cape",
+        "global",
+        "capeAdmission",
+        "capePoint",
+        "capeBudget",
+        "costPoint",
+        "capeH",
+        "globalSparse",
+        "capeMatched",
+        "capeCost",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W1_s1_r5",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W1",
+      "order": [
+        "capeBudget",
+        "fixed",
+        "capeAdmission",
+        "global",
+        "globalSparse",
+        "capePoint",
+        "cape",
+        "capeH",
+        "capeMatched",
+        "costPoint",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W2_s1_r5",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W2",
+      "order": [
+        "costPoint",
+        "capeMatched",
+        "capeCost",
+        "capePoint",
+        "capeH",
+        "capeAdmission",
+        "capeBudget",
+        "fixed",
+        "global",
+        "globalSparse",
+        "cape"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s4_W3_s1_r5",
+      "dataset": "synthetic_h1_s4",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W3",
+      "order": [
+        "cape",
+        "capeMatched",
+        "costPoint",
+        "fixed",
+        "capePoint",
+        "capeCost",
+        "global",
+        "globalSparse",
+        "capeH",
+        "capeAdmission",
+        "capeBudget"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W1_s1_r1",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W1",
+      "order": [
+        "fixed",
+        "capeAdmission",
+        "capeMatched",
+        "globalSparse",
+        "capeH",
+        "cape",
+        "capeBudget",
+        "capeCost",
+        "costPoint",
+        "capePoint",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W2_s1_r1",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W2",
+      "order": [
+        "capeMatched",
+        "capeH",
+        "global",
+        "capeCost",
+        "globalSparse",
+        "capeAdmission",
+        "capePoint",
+        "fixed",
+        "cape",
+        "capeBudget",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W3_s1_r1",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W3",
+      "order": [
+        "capeCost",
+        "capeH",
+        "capeAdmission",
+        "global",
+        "capeBudget",
+        "capePoint",
+        "costPoint",
+        "globalSparse",
+        "capeMatched",
+        "fixed",
+        "cape"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W1_s1_r2",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W1",
+      "order": [
+        "fixed",
+        "costPoint",
+        "capeH",
+        "global",
+        "capeCost",
+        "capePoint",
+        "cape",
+        "capeBudget",
+        "globalSparse",
+        "capeAdmission",
+        "capeMatched"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W2_s1_r2",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W2",
+      "order": [
+        "costPoint",
+        "global",
+        "fixed",
+        "capeCost",
+        "capeAdmission",
+        "capePoint",
+        "globalSparse",
+        "capeMatched",
+        "capeBudget",
+        "cape",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W3_s1_r2",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W3",
+      "order": [
+        "capeBudget",
+        "capePoint",
+        "globalSparse",
+        "capeH",
+        "fixed",
+        "global",
+        "capeCost",
+        "costPoint",
+        "capeMatched",
+        "cape",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W1_s1_r3",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W1",
+      "order": [
+        "global",
+        "capeCost",
+        "globalSparse",
+        "fixed",
+        "capeBudget",
+        "cape",
+        "capePoint",
+        "capeAdmission",
+        "capeMatched",
+        "capeH",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W2_s1_r3",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W2",
+      "order": [
+        "capeMatched",
+        "fixed",
+        "capeCost",
+        "capeH",
+        "capeAdmission",
+        "cape",
+        "global",
+        "globalSparse",
+        "capePoint",
+        "capeBudget",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W3_s1_r3",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W3",
+      "order": [
+        "costPoint",
+        "global",
+        "fixed",
+        "globalSparse",
+        "capeMatched",
+        "capeBudget",
+        "cape",
+        "capePoint",
+        "capeH",
+        "capeAdmission",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W1_s1_r4",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W1",
+      "order": [
+        "cape",
+        "capeMatched",
+        "capePoint",
+        "globalSparse",
+        "global",
+        "fixed",
+        "capeCost",
+        "capeH",
+        "costPoint",
+        "capeBudget",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W2_s1_r4",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W2",
+      "order": [
+        "fixed",
+        "capeCost",
+        "cape",
+        "capePoint",
+        "global",
+        "globalSparse",
+        "capeH",
+        "costPoint",
+        "capeBudget",
+        "capeMatched",
+        "capeAdmission"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W3_s1_r4",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W3",
+      "order": [
+        "fixed",
+        "capeBudget",
+        "cape",
+        "capePoint",
+        "global",
+        "capeCost",
+        "capeMatched",
+        "capeH",
+        "globalSparse",
+        "capeAdmission",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W1_s1_r5",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W1",
+      "order": [
+        "capeH",
+        "capeAdmission",
+        "globalSparse",
+        "costPoint",
+        "cape",
+        "capeBudget",
+        "capeMatched",
+        "capeCost",
+        "global",
+        "capePoint",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W2_s1_r5",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W2",
+      "order": [
+        "global",
+        "capeAdmission",
+        "fixed",
+        "costPoint",
+        "cape",
+        "capeBudget",
+        "capePoint",
+        "capeCost",
+        "globalSparse",
+        "capeMatched",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s5_W3_s1_r5",
+      "dataset": "synthetic_h1_s5",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W3",
+      "order": [
+        "capeH",
+        "capeMatched",
+        "capeAdmission",
+        "capeBudget",
+        "capePoint",
+        "cape",
+        "fixed",
+        "global",
+        "capeCost",
+        "globalSparse",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W1_s1_r1",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W1",
+      "order": [
+        "capeAdmission",
+        "costPoint",
+        "fixed",
+        "capeMatched",
+        "globalSparse",
+        "capeBudget",
+        "global",
+        "capePoint",
+        "capeH",
+        "cape",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W2_s1_r1",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W2",
+      "order": [
+        "capeCost",
+        "capeAdmission",
+        "cape",
+        "costPoint",
+        "global",
+        "fixed",
+        "capeMatched",
+        "capePoint",
+        "capeH",
+        "globalSparse",
+        "capeBudget"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W3_s1_r1",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 1,
+      "workload": "W3",
+      "order": [
+        "global",
+        "fixed",
+        "cape",
+        "globalSparse",
+        "capeH",
+        "capeMatched",
+        "capeCost",
+        "capeAdmission",
+        "costPoint",
+        "capeBudget",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W1_s1_r2",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W1",
+      "order": [
+        "capeMatched",
+        "capeH",
+        "capeBudget",
+        "global",
+        "capePoint",
+        "capeAdmission",
+        "costPoint",
+        "globalSparse",
+        "cape",
+        "capeCost",
+        "fixed"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W2_s1_r2",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W2",
+      "order": [
+        "capeCost",
+        "capeH",
+        "capeMatched",
+        "cape",
+        "global",
+        "fixed",
+        "globalSparse",
+        "capeAdmission",
+        "costPoint",
+        "capePoint",
+        "capeBudget"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W3_s1_r2",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 2,
+      "workload": "W3",
+      "order": [
+        "fixed",
+        "capeBudget",
+        "globalSparse",
+        "cape",
+        "capeH",
+        "capeAdmission",
+        "capePoint",
+        "capeMatched",
+        "global",
+        "costPoint",
+        "capeCost"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W1_s1_r3",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W1",
+      "order": [
+        "capeAdmission",
+        "capeH",
+        "globalSparse",
+        "cape",
+        "capePoint",
+        "capeCost",
+        "costPoint",
+        "capeMatched",
+        "capeBudget",
+        "fixed",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W2_s1_r3",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W2",
+      "order": [
+        "capeH",
+        "globalSparse",
+        "costPoint",
+        "fixed",
+        "capeAdmission",
+        "capeBudget",
+        "capeMatched",
+        "capePoint",
+        "cape",
+        "capeCost",
+        "global"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W3_s1_r3",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 3,
+      "workload": "W3",
+      "order": [
+        "capeCost",
+        "globalSparse",
+        "capeAdmission",
+        "capeH",
+        "cape",
+        "costPoint",
+        "capeMatched",
+        "capeBudget",
+        "fixed",
+        "global",
+        "capePoint"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W1_s1_r4",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W1",
+      "order": [
+        "capePoint",
+        "cape",
+        "globalSparse",
+        "capeMatched",
+        "capeAdmission",
+        "capeBudget",
+        "global",
+        "fixed",
+        "costPoint",
+        "capeCost",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W2_s1_r4",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W2",
+      "order": [
+        "capeAdmission",
+        "costPoint",
+        "capeBudget",
+        "capeMatched",
+        "fixed",
+        "global",
+        "capeCost",
+        "capePoint",
+        "capeH",
+        "cape",
+        "globalSparse"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W3_s1_r4",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 4,
+      "workload": "W3",
+      "order": [
+        "globalSparse",
+        "capeMatched",
+        "costPoint",
+        "cape",
+        "capePoint",
+        "capeAdmission",
+        "capeBudget",
+        "global",
+        "fixed",
+        "capeCost",
+        "capeH"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W1_s1_r5",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W1",
+      "order": [
+        "capeBudget",
+        "capeCost",
+        "capeAdmission",
+        "capeH",
+        "global",
+        "globalSparse",
+        "capeMatched",
+        "capePoint",
+        "cape",
+        "fixed",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W2_s1_r5",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W2",
+      "order": [
+        "fixed",
+        "capeCost",
+        "capePoint",
+        "capeH",
+        "cape",
+        "global",
+        "capeBudget",
+        "globalSparse",
+        "capeAdmission",
+        "capeMatched",
+        "costPoint"
+      ]
+    },
+    {
+      "label": "synthetic_h1_s6_W3_s1_r5",
+      "dataset": "synthetic_h1_s6",
+      "seed": 1,
+      "repeat": 5,
+      "workload": "W3",
+      "order": [
+        "fixed",
+        "capeCost",
+        "cape",
+        "capePoint",
+        "globalSparse",
+        "global",
+        "capeMatched",
+        "capeH",
+        "costPoint",
+        "capeBudget",
+        "capeAdmission"
+      ]
+    }
+  ],
+  "rules": {
+    "W1": "0,3;2,5,1;3,4,5;4,6,2",
+    "W2": "3,4,5;0,1,4;2,5,6",
+    "W3": "3,4,5,0;4,5,2;3,6,1"
+  },
+  "pair_cap": 4000000000,
+  "data_dir": null,
+  "sources": {
+    "report.py": "9fbc8004660a8d48b92f26fa0ddfdfc6db9837990559a1ecd45e5d4ed0c2b92a",
+    "build.sh": "7cab02b8b518844f407e75303875e91e35d7c44deb3d009d1b95d095289febfb",
+    "bench.py": "4caf35eca07f6468ceb4c725dd4717f9e36e50936676fd5c3a70d2b3b9e8f886",
+    "baseline.sha256": "6ddcc021d6ea42aa97d9bb2428bfb8e21ce44618c5913d08ba99b5c3910a405e",
+    "src/cape.cpp": "e27e57b6e8f6bbb703533aa7e058dfde2bedd253ccb200b361b1b8b51076b8f9",
+    "src/cape_gpu.cu": "e3837db8f20f2113e8f5c1b803d88239ef2c38cb52d7a04cef1bf7db81229e3f",
+    "src/discovery.hpp": "1765e84d7bbb25028b5f6b092c2c57edbc38a66480e71bb8910ad025b1a9b0e6",
+    "src/cost.hpp": "e1d612cef0d014e7be851b98b58f3dca7d558a1ca4c02d44fc6617695553e2e7",
+    "gen/gen_synth.py": "cca4252ba36b930f59076a27874f68eb5d7ef8d68b5e31dd567b111b5200e5c6"
+  },
+  "host": [
+    "Fazi",
+    "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  ],
+  "openmp": {
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_NUM_THREADS": "20"
+  }
+}

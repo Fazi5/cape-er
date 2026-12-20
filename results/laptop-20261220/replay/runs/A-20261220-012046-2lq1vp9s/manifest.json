@@ -1,0 +1,39 @@
+{
+  "options": {
+    "case": "A",
+    "threads": 20,
+    "repeats": 6,
+    "seed": 1,
+    "execute": true
+  },
+  "inputs": [
+    {
+      "name": "pdc_250k_catbrand",
+      "sha256": "26f9a6c59caf9e92925b75bf035bd723e4408ad92a182654c1235def03402139",
+      "pairs": 4230435,
+      "records": 250224,
+      "partitions": 111698,
+      "blocking_recall": 0.3382474
+    }
+  ],
+  "rules": "3,4,5;0,1,4;2,5,6",
+  "build": [
+    "g++",
+    "-O3",
+    "-march=native",
+    "-std=c++17",
+    "-fopenmp",
+    "/home/faizan/hb-replica/cape-er-45b80d0/CAPE-Replay/replay.cpp"
+  ],
+  "sources": {
+    "CAPE-Replay/run.py": "36a36016f5fe3a14eac06c0a3db0c7b12cd0d74856a42c74caf0db7e0e891673",
+    "CAPE-Replay/replay.cpp": "e5ddebcac1fca0c0f07736988d26b495fe65df4affb6e163c86b909791a6e025",
+    "CAPE-Cost/bench.py": "4caf35eca07f6468ceb4c725dd4717f9e36e50936676fd5c3a70d2b3b9e8f886",
+    "CAPE-Cost/gen/gen_synth.py": "cca4252ba36b930f59076a27874f68eb5d7ef8d68b5e31dd567b111b5200e5c6",
+    "CAPE-Cost/src/cape.cpp": "e27e57b6e8f6bbb703533aa7e058dfde2bedd253ccb200b361b1b8b51076b8f9",
+    "CAPE-Cost/src/cost.hpp": "e1d612cef0d014e7be851b98b58f3dca7d558a1ca4c02d44fc6617695553e2e7",
+    "CAPE-Cost/src/discovery.hpp": "1765e84d7bbb25028b5f6b092c2c57edbc38a66480e71bb8910ad025b1a9b0e6"
+  },
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  20\nOn-line CPU(s) list:                     0-19\nVendor ID:                               GenuineIntel\nModel name:                              13th Gen Intel(R) Core(TM) i7-13650HX\nCPU family:                              6\nModel:                                   183\nThread(s) per core:                      2\nCore(s) per socket:                      10\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                5606.40\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               480 KiB (10 instances)\nL1i cache:                               320 KiB (10 instances)\nL2 cache:                                12.5 MiB (10 instances)\nL3 cache:                                24 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-19\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+}

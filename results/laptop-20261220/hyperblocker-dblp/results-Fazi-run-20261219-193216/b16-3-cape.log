@@ -1,0 +1,24 @@
+Rule: 
+  Preconditions: 
+    Relation l: 0 0 1 2 3 4 
+    Relation r: 1 0 1 2 3 4 
+    Equalities: 0 1 4 4 
+    Sim: 0 1 1 1 2 2 
+    Threshold: pred: 2 - threshold: 0.79, pred: 1 - threshold: 0.81, 
+  Conseq: 
+    Equality: 0 1 0 0 
+#Rule 
+Scheduler: CHBL.
+HyperBlocker.Initialize() elapsed: 0.132756
+Host Producer running on 1 devices.
+Actual number of partitions: 1
+Hosr Producer, Partition elapsed time: 0.006361
+PLAN cape 2 2.09353 1 4224 1 0
+ORDER 0 6001104 1 0
+AsyncSubmit
+AsyncSubmit finished.
+Submit Info:  ball_id - 0, table 1 size - 2616, table 2 size - 2294, Device_id - 0 time: 0.00855
+KERNEL 0 360.19
+Host Reducer running
+Ball id 0/1 output: 2476
+HyperBlocker.Run() elapsed: 0.376905

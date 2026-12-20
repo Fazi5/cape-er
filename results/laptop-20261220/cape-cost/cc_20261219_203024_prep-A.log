@@ -1,0 +1,148 @@
+== P0 machine (Sat Dec 19 20:30:24 PKT 2026)
+Fazi
+6.18.58.1-microsoft-standard-WSL2
+CPU(s):                                  20
+Model name:                              13th Gen Intel(R) Core(TM) i7-13650HX
+Thread(s) per core:                      2
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.7Gi        13Gi        52Mi       292Mi        13Gi
+20
+affinity 20
+-- .wslconfig
+[wsl2]
+networkingMode=mirrored
+firewall=true
+processors=20
+memory=16GB
+swap=4GB
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Python 3.14.4
+Build cuda_13.3.r13.3/compiler.38244171_0
+NVIDIA GeForce RTX 4050 Laptop GPU, 8.9, 6141 MiB, 617.71, 31
+== P1 current workload
+idle
+== P2 repositories
+-- existing checkout C:\programs\PDC\cape-er (left untouched):
+e7ccde6 Add reproduction results and benchmark findings
+ M .gitattributes
+ M results/findings.md
+ M results/hyperblocker-dblp/data.log
+ M results/hyperblocker-dblp/data.sha256
+ M results/hyperblocker-dblp/local-test.log
+ M results/hyperblocker-dblp/meta.json
+ M results/hyperblocker-dblp/paired.csv
+ M results/hyperblocker-dblp/summary.csv
+ M results/hyperblocker-dblp/tasks.csv
+ M results/hyperblocker-dblp/timings.csv
+ M results/hyperblocker-dblp/trials.log
+ M results/hyperblocker-dblp/units.txt
+ M results/pdc2020c-inputs.csv
+ M results/repro/r0_20261219_171549.csv
+ M results/repro/repro_DESKTOP-PJKJHSJ_20261219_171549.csv
+ M results/repro/repro_DESKTOP-PJKJHSJ_20261219_171549.log
+ M results/repro/repro_DESKTOP-PJKJHSJ_20261219_171549.manifest.txt
+ M results/repro/repro_audit_DESKTOP-PJKJHSJ_20261219_171549.csv
+ M results/repro/repro_gpu_DESKTOP-PJKJHSJ_20261219_171549.csv
+?? results/pdc/
+clone: /home/faizan/hb-replica/cape-er-41b5fce at 41b5fce1459aa87ac0a8b530eb1dd5fec95674c5
+Add CAPE-Cost planner and benchmarks
+CAPE-Cost files: all 12 present
+== P3 dataset (/home/faizan/hb-replica/PDC2020-C/runner)
+SHA256SUMS pinned hash OK
+pdc_100k_brand.tsv: OK
+pdc_100k_catbrand.tsv: OK
+pdc_100k_catprice.tsv: OK
+pdc_1m_brand.tsv: OK
+pdc_1m_catbrand.tsv: OK
+pdc_1m_catprice.tsv: OK
+pdc_250k_brand.tsv: OK
+pdc_250k_catbrand.tsv: OK
+pdc_250k_catprice.tsv: OK
+pdc_2m_brand.tsv: OK
+pdc_2m_catbrand.tsv: OK
+pdc_2m_catprice.tsv: OK
+pdc_500k_brand.tsv: OK
+pdc_500k_catbrand.tsv: OK
+pdc_500k_catprice.tsv: OK
+stats.json: OK
+summary.csv: OK
+runner: 17/17 files OK
+-- the earlier '11 listed files could not be read' warning came from the PARENT manifest:
+   not on laptop: subsets/category/pdc2020c_100k.tsv
+   not on laptop: subsets/category/pdc2020c_1m.tsv
+   not on laptop: subsets/category/pdc2020c_250k.tsv
+   not on laptop: subsets/category/pdc2020c_2m.tsv
+   not on laptop: subsets/category/pdc2020c_500k.tsv
+   not on laptop: subsets/currency/pdc2020c_100k.tsv
+   not on laptop: subsets/currency/pdc2020c_1m.tsv
+   not on laptop: subsets/currency/pdc2020c_250k.tsv
+   not on laptop: subsets/currency/pdc2020c_2m.tsv
+   not on laptop: subsets/currency/pdc2020c_500k.tsv
+   not on laptop: subsets/membership.tsv.gz
+== P4 preflight
+build.sh syntax OK
+Python syntax, input manifest, suite designs, paired arithmetic and row checks passed
+policy tests OK
+  "data_dir": "/home/faizan/hb-replica/PDC2020-C/runner"
+}
+Plan only. 45 blocks. No build or experiment started.
+Plan only. 9 blocks. No build or experiment started.
+Plan only. 135 blocks. No build or experiment started.
+Plan only. 15 blocks. No build or experiment started.
+Plan only. 60 blocks. No build or experiment started.
+Plan only. 15 blocks. No build or experiment started.
+
+######## A_pilot: bench.py --suite pilot (20:30:44)
+battery_status=2 charge=79%
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)power_mode_overlay=ded574b5-45a0-4f42-8737-46345c09c238
+load: 0.27 0.13 0.10
+New run in /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0
+pdc_100k_brand_W1_s1_r1
+pdc_100k_brand_W2_s1_r1
+pdc_100k_brand_W3_s1_r1
+pdc_100k_brand_W1_s1_r2
+pdc_100k_brand_W2_s1_r2
+pdc_100k_brand_W3_s1_r2
+pdc_100k_brand_W1_s1_r3
+pdc_100k_brand_W2_s1_r3
+pdc_100k_brand_W3_s1_r3
+pdc_100k_brand_W1_s1_r4
+pdc_100k_brand_W2_s1_r4
+pdc_100k_brand_W3_s1_r4
+pdc_100k_brand_W1_s1_r5
+pdc_100k_brand_W2_s1_r5
+pdc_100k_brand_W3_s1_r5
+pdc_100k_catbrand_W1_s1_r1
+pdc_100k_catbrand_W2_s1_r1
+pdc_100k_catbrand_W3_s1_r1
+pdc_100k_catbrand_W1_s1_r2
+pdc_100k_catbrand_W2_s1_r2
+pdc_100k_catbrand_W3_s1_r2
+pdc_100k_catbrand_W1_s1_r3
+pdc_100k_catbrand_W2_s1_r3
+pdc_100k_catbrand_W3_s1_r3
+pdc_100k_catbrand_W1_s1_r4
+pdc_100k_catbrand_W2_s1_r4
+pdc_100k_catbrand_W3_s1_r4
+pdc_100k_catbrand_W1_s1_r5
+pdc_100k_catbrand_W2_s1_r5
+pdc_100k_catbrand_W3_s1_r5
+pdc_100k_catprice_W1_s1_r1
+pdc_100k_catprice_W2_s1_r1
+pdc_100k_catprice_W3_s1_r1
+pdc_100k_catprice_W1_s1_r2
+pdc_100k_catprice_W2_s1_r2
+pdc_100k_catprice_W3_s1_r2
+pdc_100k_catprice_W1_s1_r3
+pdc_100k_catprice_W2_s1_r3
+pdc_100k_catprice_W3_s1_r3
+pdc_100k_catprice_W1_s1_r4
+pdc_100k_catprice_W2_s1_r4
+pdc_100k_catprice_W3_s1_r4
+pdc_100k_catprice_W1_s1_r5
+pdc_100k_catprice_W2_s1_r5
+pdc_100k_catprice_W3_s1_r5
+A_pilot COMPLETE: /home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/pilot-20261219-203044-6_382df0  ->  /mnt/c/programs/PDC/cape-cost-results/A_pilot/pilot-20261219-203044-6_382df0
+blocks: 45
+
+Stages finished: prep A   Log: /mnt/c/programs/PDC/cape-cost-results/cc_20261219_203024_prep-A.log

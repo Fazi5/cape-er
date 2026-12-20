@@ -1,0 +1,873 @@
+["g++", "--version"]
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+["lscpu"]
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  20
+On-line CPU(s) list:                     0-19
+Vendor ID:                               GenuineIntel
+Model name:                              13th Gen Intel(R) Core(TM) i7-13650HX
+CPU family:                              6
+Model:                                   183
+Thread(s) per core:                      2
+Core(s) per socket:                      10
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                5606.40
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities
+Virtualization:                          VT-x
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               480 KiB (10 instances)
+L1i cache:                               320 KiB (10 instances)
+L2 cache:                                12.5 MiB (10 instances)
+L3 cache:                                24 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-19
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Mitigation; Clear Register File
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+["nvcc", "--version"]
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Jun_09_02:43:40_PM_PDT_2026
+Cuda compilation tools, release 13.3, V13.3.73
+Build cuda_13.3.r13.3/compiler.38244171_0
+["nvidia-smi", "-L"]
+GPU 0: NVIDIA GeForce RTX 4050 Laptop GPU (UUID: GPU-c58dbbad-b6b8-db16-67cd-4f2e271d99c8)
+["bash", "build.sh", "gpu"]
+binary 177a375dab547867ad3702ff27240e6a1249feaa2815e9cbcc4aa057590abe62
+pdc_100k_catbrand.tsv 8d28113870696102a5f3a88017126ae91a7f39bbcdec2cbb1f72dff665d99e7c
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "costPoint,cape,capeBudget,capeH,globalSparse,fixed,capeMatched,capeCost,global,capeAdmission,capePoint", "--label", "pdc_100k_catbrand_W1_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W1_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 223.9 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=5.002 cat_eq=3.942 price_close=5.116 title_jac=6.281 desc_jac=4.672 model_ed=2.192 title_ed=1.239
+  ns/unit  GPU: brand_eq=0.0384 cat_eq=0.0402 price_close=0.0430 title_jac=0.0198 desc_jac=0.0451 model_ed=0.0255 title_ed=0.0251
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+costPoint cpu       24.1      21.5      45.6        1546170       132123      0 
+costPoint gpu       34.7       1.7      36.4        1546170       132123      0 OK
+cape     cpu       32.0      12.5      44.5        1546170       132123      0 
+cape     gpu       27.9       1.3      29.2        1546170       132123      0 OK
+capeBudget cpu       23.2       7.3      30.5        1546170       132123      0 
+capeBudget gpu       25.2       1.3      26.4        1546170       132123      0 OK
+capeH    cpu       33.6       7.6      41.2        1546170       132123      0 
+capeH    gpu       30.3       1.4      31.6        1546170       132123      0 OK
+globalSparse cpu       23.2       6.7      29.8        1546170       132123      0 
+globalSparse gpu       25.5       1.2      26.7        1546170       132123      0 OK
+fixed    cpu        9.2      34.6      43.8        2839403       132123      0 
+fixed    gpu        9.1       3.3      12.4        2839403       132123      0 OK
+capeMatched cpu       29.3      14.2      43.5        1546170       132123      0 
+capeMatched gpu       32.9       1.3      34.1        1546170       132123      0 OK
+capeCost cpu       23.3       6.8      30.1        1546170       132123      0 
+capeCost gpu       25.2       1.3      26.5        1546170       132123      0 OK
+global   cpu       30.0       8.7      38.6        1546170       132123      0 
+global   gpu       31.6       1.3      32.9        1546170       132123      0 OK
+capeAdmission cpu       23.7       7.1      30.9        1546170       132123      0 
+capeAdmission gpu       32.0       1.3      33.3        1546170       132123      0 OK
+capePoint cpu       29.9       7.7      37.6        1546170       132123      0 
+capePoint gpu       31.9       1.4      33.3        1546170       132123      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeMatched,fixed,capeBudget,costPoint,capeH,capeCost,capePoint,globalSparse,cape,capeAdmission,global", "--label", "pdc_100k_catbrand_W2_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W2_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 156.7 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=5.037 cat_eq=4.221 price_close=5.760 title_jac=6.754 desc_jac=4.725 model_ed=2.241 title_ed=1.232
+  ns/unit  GPU: brand_eq=0.0384 cat_eq=0.1126 price_close=0.1133 title_jac=0.0191 desc_jac=0.0449 model_ed=0.0254 title_ed=0.0251
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeMatched cpu       53.9      60.2     114.1        1642445        29569      0 
+capeMatched gpu       23.2      10.6      33.7        3452302        29569      1 OK
+fixed    cpu        9.1      75.0      84.1        3601513        29569      0 
+fixed    gpu        6.8      10.6      17.4        3601513        29569      0 OK
+capeBudget cpu       24.2      47.6      71.7        1642445        29569      0 
+capeBudget gpu       20.9      10.4      31.4        3601513        29569      0 OK
+costPoint cpu       24.6      50.9      75.5        1642445        29569      0 
+costPoint gpu       21.0      10.1      31.1        3601513        29569      0 OK
+capeH    cpu       40.1      52.8      92.9        1642445        29569      0 
+capeH    gpu       23.2       9.8      33.0        3452302        29569      1 OK
+capeCost cpu       24.0      48.9      72.9        1642445        29569      0 
+capeCost gpu       20.9       9.7      30.6        3601513        29569      0 OK
+capePoint cpu       32.9      46.0      78.8        1642445        29569      0 
+capePoint gpu       25.1       9.8      35.0        3452302        29569      1 OK
+globalSparse cpu       18.0      49.5      67.5        1642445        29569      0 
+globalSparse gpu       22.1       9.8      31.9        3601513        29569      0 OK
+cape     cpu       30.9      45.5      76.4        1642445        29569      0 
+cape     gpu       24.0       9.8      33.8        3452302        29569      1 OK
+capeAdmission cpu       26.4      47.7      74.1        1642445        29569      0 
+capeAdmission gpu       21.9       9.9      31.8        3282454        29569      3 OK
+global   cpu       24.8      58.5      83.3        1642445        29569      0 
+global   gpu       27.5       9.8      37.3        3601513        29569      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capeBudget,fixed,capeMatched,capeH,costPoint,globalSparse,global,capePoint,cape,capeAdmission,capeCost", "--label", "pdc_100k_catbrand_W3_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W3_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 85.5 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.087 cat_eq=2.694 price_close=5.539 title_jac=7.433 desc_jac=4.729 model_ed=2.117 title_ed=1.235
+  ns/unit  GPU: brand_eq=0.0384 cat_eq=0.0384 price_close=0.0380 title_jac=0.0192 desc_jac=0.0453 model_ed=0.0252 title_ed=0.0223
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeBudget cpu       18.9      33.0      51.9        1647623        13219      0 
+capeBudget gpu       23.2       2.1      25.3        1532657        13219      0 OK
+fixed    cpu        8.9      14.7      23.6        1405437        13219      0 
+fixed    gpu        6.9       2.2       9.1        1405437        13219      0 OK
+capeMatched cpu       28.9      17.4      46.3        1647623        13219      0 
+capeMatched gpu       23.7       2.1      25.8        1532657        13219      0 OK
+capeH    cpu       27.7      15.4      43.1        1647623        13219      0 
+capeH    gpu       25.8       2.1      27.9        1532657        13219      0 OK
+costPoint cpu       18.3      14.8      33.1        1647623        13219      0 
+costPoint gpu       20.8       2.1      22.9        1532657        13219      0 OK
+globalSparse cpu       19.0       9.8      28.8        1647623        13219      0 
+globalSparse gpu       20.4       2.1      22.6        1532657        13219      0 OK
+global   cpu       24.3       9.6      34.0        1647623        13219      0 
+global   gpu       24.7       2.1      26.8        1532657        13219      0 OK
+capePoint cpu       26.5      18.5      45.0        1609981        13219      2 
+capePoint gpu       22.8       2.2      25.0        1532657        13219      0 OK
+cape     cpu       24.7      10.1      34.8        1647623        13219      0 
+cape     gpu       21.6       2.1      23.7        1532657        13219      0 OK
+capeAdmission cpu       19.4      14.4      33.9        1647623        13219      0 
+capeAdmission gpu       20.7       2.1      22.8        1532657        13219      0 OK
+capeCost cpu       18.9      12.7      31.6        1647623        13219      0 
+capeCost gpu       22.6       2.1      24.7        1532657        13219      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "fixed,capePoint,capeCost,globalSparse,global,capeMatched,costPoint,capeAdmission,capeH,capeBudget,cape", "--label", "pdc_100k_catbrand_W1_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W1_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 114.2 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.705 cat_eq=4.318 price_close=5.466 title_jac=6.373 desc_jac=5.122 model_ed=2.124 title_ed=1.226
+  ns/unit  GPU: brand_eq=0.0358 cat_eq=0.1127 price_close=0.1152 title_jac=0.0191 desc_jac=0.0449 model_ed=0.0255 title_ed=0.0250
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu       11.4      56.8      68.2        2839403       132123      0 
+fixed    gpu        8.4       3.2      11.6        2839403       132123      0 OK
+capePoint cpu       29.6       5.7      35.4        1546170       132123      0 
+capePoint gpu       30.1       1.3      31.4        1546170       132123      0 OK
+capeCost cpu       24.3       7.1      31.4        1546170       132123      0 
+capeCost gpu       25.2       1.4      26.5        1546170       132123      0 OK
+globalSparse cpu       23.4       5.9      29.3        1546170       132123      0 
+globalSparse gpu       25.2       1.3      26.5        1546170       132123      0 OK
+global   cpu       29.7       8.2      37.9        1546170       132123      0 
+global   gpu       31.8       1.4      33.2        1546170       132123      0 OK
+capeMatched cpu       24.3       5.9      30.2        1546170       132123      0 
+capeMatched gpu       25.2       1.2      26.4        1546170       132123      0 OK
+costPoint cpu       23.3      17.3      40.6        1546170       132123      0 
+costPoint gpu       32.7       1.3      34.0        1546170       132123      0 OK
+capeAdmission cpu       24.1       7.0      31.0        1546170       132123      0 
+capeAdmission gpu       27.2       1.3      28.5        1546170       132123      0 OK
+capeH    cpu       31.1      10.5      41.6        1546170       132123      0 
+capeH    gpu       26.6       1.4      28.0        1546170       132123      0 OK
+capeBudget cpu       24.7       6.1      30.8        1546170       132123      0 
+capeBudget gpu       26.5       1.3      27.8        1546170       132123      0 OK
+cape     cpu       34.5      11.4      45.9        1546170       132123      0 
+cape     gpu       29.3       1.4      30.7        1546170       132123      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeCost,capeAdmission,fixed,capeBudget,capeH,cape,global,costPoint,capeMatched,globalSparse,capePoint", "--label", "pdc_100k_catbrand_W2_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W2_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 209.8 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=3.955 cat_eq=3.501 price_close=4.554 title_jac=6.395 desc_jac=4.753 model_ed=2.109 title_ed=1.238
+  ns/unit  GPU: brand_eq=0.0435 cat_eq=0.0379 price_close=0.0380 title_jac=0.0194 desc_jac=0.0449 model_ed=0.0255 title_ed=0.0230
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeCost cpu       40.6      54.3      94.9        1642445        29569      0 
+capeCost gpu       20.4      11.9      32.3        3601513        29569      0 OK
+capeAdmission cpu       23.0      58.4      81.4        1642445        29569      0 
+capeAdmission gpu       28.8      11.3      40.0        3356171        29569      2 OK
+fixed    cpu       10.0      68.3      78.4        3601513        29569      0 
+fixed    gpu        8.7      11.4      20.1        3601513        29569      0 OK
+capeBudget cpu       28.3      50.1      78.4        1642445        29569      0 
+capeBudget gpu       20.7       9.9      30.6        3601513        29569      0 OK
+capeH    cpu       39.5      46.4      85.9        1642445        29569      0 
+capeH    gpu       26.0       9.9      35.9        3452302        29569      1 OK
+cape     cpu       26.1      45.9      72.0        1642445        29569      0 
+cape     gpu       26.1       9.7      35.8        3452302        29569      1 OK
+global   cpu       23.6      47.3      71.0        1642445        29569      0 
+global   gpu       26.9       9.8      36.7        3601513        29569      0 OK
+costPoint cpu       26.8      48.3      75.0        1642445        29569      0 
+costPoint gpu       21.1       9.7      30.8        3601513        29569      0 OK
+capeMatched cpu       40.8      54.7      95.5        1642445        29569      0 
+capeMatched gpu       21.8       9.9      31.7        3452302        29569      1 OK
+globalSparse cpu       19.1      67.0      86.1        1642445        29569      0 
+globalSparse gpu       20.9       9.9      30.8        3601513        29569      0 OK
+capePoint cpu       29.7      45.7      75.4        1642445        29569      0 
+capePoint gpu       23.0       9.9      32.9        3452302        29569      1 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capeMatched,costPoint,fixed,capePoint,global,capeBudget,cape,capeAdmission,capeCost,capeH,globalSparse", "--label", "pdc_100k_catbrand_W3_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W3_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 96.4 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.901 cat_eq=4.367 price_close=5.885 title_jac=6.715 desc_jac=4.992 model_ed=2.171 title_ed=1.224
+  ns/unit  GPU: brand_eq=0.0380 cat_eq=0.0384 price_close=0.0358 title_jac=0.0192 desc_jac=0.0451 model_ed=0.0254 title_ed=0.0252
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeMatched cpu       65.8      10.7      76.5        1647623        13219      0 
+capeMatched gpu       20.4       2.3      22.7        1532657        13219      0 OK
+costPoint cpu       23.3      10.7      33.9        1647623        13219      0 
+costPoint gpu       20.4       1.8      22.2        1532657        13219      0 OK
+fixed    cpu        7.9      14.2      22.1        1405437        13219      0 
+fixed    gpu        6.9       2.0       8.8        1405437        13219      0 OK
+capePoint cpu       22.8      12.8      35.6        1609981        13219      2 
+capePoint gpu       21.9       1.9      23.8        1532657        13219      0 OK
+global   cpu       23.4      11.5      34.8        1647623        13219      0 
+global   gpu       29.3       1.9      31.1        1532657        13219      0 OK
+capeBudget cpu       18.0      16.6      34.6        1647623        13219      0 
+capeBudget gpu       21.5       1.9      23.3        1532657        13219      0 OK
+cape     cpu       26.6      15.6      42.1        1647623        13219      0 
+cape     gpu       22.6       1.9      24.5        1532657        13219      0 OK
+capeAdmission cpu       20.3      14.1      34.4        1647623        13219      0 
+capeAdmission gpu       20.6       1.9      22.5        1532657        13219      0 OK
+capeCost cpu       19.6       9.7      29.3        1647623        13219      0 
+capeCost gpu       20.8       1.9      22.7        1532657        13219      0 OK
+capeH    cpu       22.6       9.5      32.0        1647623        13219      0 
+capeH    gpu       21.8       1.9      23.7        1532657        13219      0 OK
+globalSparse cpu       18.1      11.4      29.5        1647623        13219      0 
+globalSparse gpu       20.5       1.8      22.4        1532657        13219      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "global,capeAdmission,capePoint,costPoint,capeMatched,capeBudget,capeH,capeCost,cape,globalSparse,fixed", "--label", "pdc_100k_catbrand_W1_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W1_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 110.8 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=3.759 cat_eq=2.676 price_close=5.607 title_jac=6.597 desc_jac=4.580 model_ed=2.387 title_ed=1.241
+  ns/unit  GPU: brand_eq=0.0384 cat_eq=0.0408 price_close=0.0384 title_jac=0.0189 desc_jac=0.0448 model_ed=0.0256 title_ed=0.0252
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+global   cpu       36.3      33.1      69.4        1546170       132123      0 
+global   gpu       33.2       1.4      34.6        1546170       132123      0 OK
+capeAdmission cpu       23.8       5.9      29.7        1546170       132123      0 
+capeAdmission gpu       24.7       1.3      26.0        1546170       132123      0 OK
+capePoint cpu       34.6       6.5      41.2        1546170       132123      0 
+capePoint gpu       32.1       1.3      33.4        1546170       132123      0 OK
+costPoint cpu       22.7       8.1      30.9        1546170       132123      0 
+costPoint gpu       25.5       1.3      26.8        1546170       132123      0 OK
+capeMatched cpu       25.4       5.5      30.9        1546170       132123      0 
+capeMatched gpu       25.2       1.3      26.5        1546170       132123      0 OK
+capeBudget cpu       23.3      10.7      34.1        1546170       132123      0 
+capeBudget gpu       25.4       1.3      26.7        1546170       132123      0 OK
+capeH    cpu       26.9       6.3      33.2        1546170       132123      0 
+capeH    gpu       27.7       1.3      29.0        1546170       132123      0 OK
+capeCost cpu       23.0       5.9      28.9        1546170       132123      0 
+capeCost gpu       25.5       1.3      26.8        1546170       132123      0 OK
+cape     cpu       27.2       5.5      32.7        1546170       132123      0 
+cape     gpu       26.5       1.3      27.7        1546170       132123      0 OK
+globalSparse cpu       22.5       6.7      29.2        1546170       132123      0 
+globalSparse gpu       26.2       1.3      27.5        1546170       132123      0 OK
+fixed    cpu        9.2      24.4      33.6        2839403       132123      0 
+fixed    gpu        8.6       3.2      11.8        2839403       132123      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeAdmission,capeMatched,global,capeCost,fixed,capeH,capeBudget,costPoint,cape,capePoint,globalSparse", "--label", "pdc_100k_catbrand_W2_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W2_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 143.8 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=5.041 cat_eq=2.648 price_close=5.783 title_jac=6.612 desc_jac=4.673 model_ed=2.120 title_ed=1.224
+  ns/unit  GPU: brand_eq=0.0384 cat_eq=0.0384 price_close=0.0410 title_jac=0.0192 desc_jac=0.0451 model_ed=0.0255 title_ed=0.0251
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeAdmission cpu       35.8      56.2      92.0        1642445        29569      0 
+capeAdmission gpu       28.5       9.8      38.3        3356171        29569      2 OK
+capeMatched cpu       40.6      55.9      96.6        1642445        29569      0 
+capeMatched gpu       22.8       9.9      32.8        3452302        29569      1 OK
+global   cpu       29.1      55.4      84.5        1642445        29569      0 
+global   gpu       26.8       9.6      36.4        3601513        29569      0 OK
+capeCost cpu       27.3      51.6      78.8        1642445        29569      0 
+capeCost gpu       21.1       9.7      30.7        3601513        29569      0 OK
+fixed    cpu        7.1      53.9      61.0        3601513        29569      0 
+fixed    gpu        6.9       9.7      16.6        3601513        29569      0 OK
+capeH    cpu       42.1      56.6      98.7        1642445        29569      0 
+capeH    gpu       27.0       9.8      36.8        3452302        29569      1 OK
+capeBudget cpu       23.9      45.9      69.8        1642445        29569      0 
+capeBudget gpu       21.4       9.8      31.2        3601513        29569      0 OK
+costPoint cpu       26.9      47.3      74.2        1642445        29569      0 
+costPoint gpu       27.3       9.7      37.0        3601513        29569      0 OK
+cape     cpu       29.3      48.7      78.0        1642445        29569      0 
+cape     gpu       25.4       9.8      35.2        3452302        29569      1 OK
+capePoint cpu       28.6      45.6      74.2        1642445        29569      0 
+capePoint gpu       22.0       9.8      31.8        3452302        29569      1 OK
+globalSparse cpu       18.1      47.6      65.7        1642445        29569      0 
+globalSparse gpu       21.9       9.8      31.7        3601513        29569      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "global,globalSparse,capeCost,capeH,cape,capeMatched,costPoint,capeBudget,fixed,capePoint,capeAdmission", "--label", "pdc_100k_catbrand_W3_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W3_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 130.2 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=5.007 cat_eq=4.313 price_close=5.579 title_jac=6.667 desc_jac=4.638 model_ed=2.182 title_ed=1.224
+  ns/unit  GPU: brand_eq=0.1126 cat_eq=0.1126 price_close=0.1101 title_jac=0.0189 desc_jac=0.0452 model_ed=0.0252 title_ed=0.0252
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+global   cpu       27.0      35.9      62.8        1647623        13219      0 
+global   gpu       27.4       1.8      29.2        1532657        13219      0 OK
+globalSparse cpu       18.1       9.6      27.7        1647623        13219      0 
+globalSparse gpu       20.2       1.8      21.9        1532657        13219      0 OK
+capeCost cpu       19.1      13.5      32.7        1647623        13219      0 
+capeCost gpu       27.7       1.7      29.4        1532657        13219      0 OK
+capeH    cpu       27.3      10.6      37.9        1647623        13219      0 
+capeH    gpu       21.6       1.8      23.4        1532657        13219      0 OK
+cape     cpu       21.9      10.7      32.6        1647623        13219      0 
+cape     gpu       23.4       1.8      25.2        1532657        13219      0 OK
+capeMatched cpu       22.7      10.0      32.7        1645247        13219      1 
+capeMatched gpu       20.3       1.8      22.1        1532657        13219      0 OK
+costPoint cpu       19.0       8.6      27.6        1647623        13219      0 
+costPoint gpu       20.2       1.8      22.0        1532657        13219      0 OK
+capeBudget cpu       18.9       9.9      28.7        1647623        13219      0 
+capeBudget gpu       25.9       1.8      27.6        1532657        13219      0 OK
+fixed    cpu        6.7      14.2      20.9        1405437        13219      0 
+fixed    gpu        6.9       1.8       8.7        1405437        13219      0 OK
+capePoint cpu       25.1      12.5      37.6        1609981        13219      2 
+capePoint gpu       23.5       1.9      25.4        1532657        13219      0 OK
+capeAdmission cpu       19.9      15.7      35.6        1647623        13219      0 
+capeAdmission gpu       20.6       1.8      22.4        1532657        13219      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "capeH,globalSparse,costPoint,capeMatched,capePoint,fixed,global,capeAdmission,capeBudget,cape,capeCost", "--label", "pdc_100k_catbrand_W1_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W1_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 90.9 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=3.229 cat_eq=2.655 price_close=5.304 title_jac=6.503 desc_jac=4.663 model_ed=2.102 title_ed=1.227
+  ns/unit  GPU: brand_eq=0.0333 cat_eq=0.0384 price_close=0.0384 title_jac=0.0191 desc_jac=0.0451 model_ed=0.0253 title_ed=0.0252
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeH    cpu       72.7       8.0      80.6        1546170       132123      0 
+capeH    gpu       28.6       1.3      29.9        1546170       132123      0 OK
+globalSparse cpu       23.2       5.8      29.0        1546170       132123      0 
+globalSparse gpu       24.8       1.3      26.1        1546170       132123      0 OK
+costPoint cpu       23.4       5.7      29.1        1546170       132123      0 
+costPoint gpu       25.2       1.4      26.5        1546170       132123      0 OK
+capeMatched cpu       37.9       8.0      45.9        1546170       132123      0 
+capeMatched gpu       32.5       1.3      33.8        1546170       132123      0 OK
+capePoint cpu       27.1       5.6      32.8        1546170       132123      0 
+capePoint gpu       26.8       1.3      28.0        1546170       132123      0 OK
+fixed    cpu       10.3      29.6      39.9        2839403       132123      0 
+fixed    gpu       10.8       3.3      14.1        2839403       132123      0 OK
+global   cpu       30.3      12.0      42.2        1546170       132123      0 
+global   gpu       32.3       1.3      33.6        1546170       132123      0 OK
+capeAdmission cpu       23.7       5.9      29.6        1546170       132123      0 
+capeAdmission gpu       25.3       1.2      26.5        1546170       132123      0 OK
+capeBudget cpu       23.8      11.7      35.5        1546170       132123      0 
+capeBudget gpu       28.0       1.4      29.4        1546170       132123      0 OK
+cape     cpu       27.2       8.3      35.4        1546170       132123      0 
+cape     gpu       31.0       1.3      32.3        1546170       132123      0 OK
+capeCost cpu       24.1       6.2      30.3        1546170       132123      0 
+capeCost gpu       25.8       1.2      27.0        1546170       132123      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "globalSparse,cape,global,capeAdmission,costPoint,capePoint,capeMatched,capeCost,capeH,capeBudget,fixed", "--label", "pdc_100k_catbrand_W2_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W2_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 439.4 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=5.147 cat_eq=2.556 price_close=3.664 title_jac=6.382 desc_jac=4.632 model_ed=2.550 title_ed=1.223
+  ns/unit  GPU: brand_eq=0.0384 cat_eq=0.1045 price_close=0.0384 title_jac=0.0195 desc_jac=0.0447 model_ed=0.0252 title_ed=0.0252
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+globalSparse cpu       18.2      73.5      91.7        1642445        29569      0 
+globalSparse gpu       25.2      12.3      37.5        3601513        29569      0 OK
+cape     cpu       29.5      45.4      74.9        1642445        29569      0 
+cape     gpu       24.8      12.4      37.2        3452302        29569      1 OK
+global   cpu       25.8      48.4      74.2        1642445        29569      0 
+global   gpu       24.6      11.9      36.5        3601513        29569      0 OK
+capeAdmission cpu       27.4      54.5      81.9        1642445        29569      0 
+capeAdmission gpu       27.8      12.3      40.1        3356171        29569      2 OK
+costPoint cpu       29.9      56.5      86.4        1642445        29569      0 
+costPoint gpu       20.6      11.4      32.0        3601513        29569      0 OK
+capePoint cpu       32.4      46.2      78.6        1642445        29569      0 
+capePoint gpu       22.7      10.7      33.4        3452302        29569      1 OK
+capeMatched cpu       37.2      68.8     106.1        1642445        29569      0 
+capeMatched gpu       30.7      10.6      41.3        3452302        29569      1 OK
+capeCost cpu       35.4      56.6      92.1        1642445        29569      0 
+capeCost gpu       27.7      10.4      38.1        3601513        29569      0 OK
+capeH    cpu       33.0      47.7      80.7        1642445        29569      0 
+capeH    gpu       25.9      10.5      36.4        3452302        29569      1 OK
+capeBudget cpu       24.1      51.9      75.9        1642445        29569      0 
+capeBudget gpu       21.0      10.3      31.4        3601513        29569      0 OK
+fixed    cpu        6.8      49.8      56.6        3601513        29569      0 
+fixed    gpu        6.9       9.9      16.8        3601513        29569      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capeMatched,capeH,cape,costPoint,capePoint,fixed,capeAdmission,globalSparse,capeCost,global,capeBudget", "--label", "pdc_100k_catbrand_W3_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W3_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 103.3 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=3.346 cat_eq=4.448 price_close=6.339 title_jac=6.513 desc_jac=4.681 model_ed=2.096 title_ed=1.225
+  ns/unit  GPU: brand_eq=0.0326 cat_eq=0.0307 price_close=0.0277 title_jac=0.0149 desc_jac=0.0353 model_ed=0.0195 title_ed=0.0192
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeMatched cpu       50.7      12.5      63.2        1647623        13219      0 
+capeMatched gpu       20.4       1.8      22.2        1532657        13219      0 OK
+capeH    cpu       24.7       9.5      34.2        1647623        13219      0 
+capeH    gpu       21.9       1.8      23.7        1532657        13219      0 OK
+cape     cpu       21.9       9.3      31.2        1647623        13219      0 
+cape     gpu       21.6       1.8      23.4        1532657        13219      0 OK
+costPoint cpu       18.3      12.3      30.6        1647623        13219      0 
+costPoint gpu       20.6       1.8      22.4        1532657        13219      0 OK
+capePoint cpu       25.9      12.7      38.6        1609981        13219      2 
+capePoint gpu       22.0       1.8      23.8        1532657        13219      0 OK
+fixed    cpu        6.6      14.2      20.8        1405437        13219      0 
+fixed    gpu        6.9       1.8       8.7        1405437        13219      0 OK
+capeAdmission cpu       20.0      17.8      37.8        1647623        13219      0 
+capeAdmission gpu       26.7       1.8      28.6        1532657        13219      0 OK
+globalSparse cpu       18.9       9.5      28.4        1647623        13219      0 
+globalSparse gpu       20.5       1.7      22.2        1532657        13219      0 OK
+capeCost cpu       18.8      11.1      29.9        1647623        13219      0 
+capeCost gpu       20.4       1.8      22.2        1532657        13219      0 OK
+global   cpu       23.3      24.5      47.8        1647623        13219      0 
+global   gpu       26.9       1.8      28.7        1532657        13219      0 OK
+capeBudget cpu       18.5       9.6      28.1        1647623        13219      0 
+capeBudget gpu       20.3       1.8      22.0        1532657        13219      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "capePoint,capeH,capeCost,fixed,capeAdmission,costPoint,capeMatched,globalSparse,cape,capeBudget,global", "--label", "pdc_100k_catbrand_W1_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W1_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 91.3 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.819 cat_eq=4.193 price_close=5.621 title_jac=6.271 desc_jac=4.668 model_ed=2.206 title_ed=1.224
+  ns/unit  GPU: brand_eq=0.0384 cat_eq=0.1024 price_close=0.0945 title_jac=0.0192 desc_jac=0.0450 model_ed=0.0257 title_ed=0.0231
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capePoint cpu       73.1       6.5      79.5        1546170       132123      0 
+capePoint gpu       31.8       1.6      33.4        1546170       132123      0 OK
+capeH    cpu       28.9       9.4      38.3        1546170       132123      0 
+capeH    gpu       29.8       1.5      31.3        1546170       132123      0 OK
+capeCost cpu       22.7       5.8      28.5        1546170       132123      0 
+capeCost gpu       26.5       1.7      28.2        1546170       132123      0 OK
+fixed    cpu        9.4      26.8      36.2        2839403       132123      0 
+fixed    gpu       10.6       4.0      14.6        2839403       132123      0 OK
+capeAdmission cpu       23.6       6.1      29.7        1546170       132123      0 
+capeAdmission gpu       25.2       1.6      26.7        1546170       132123      0 OK
+costPoint cpu       23.1       8.2      31.3        1546170       132123      0 
+costPoint gpu       26.5       1.7      28.1        1546170       132123      0 OK
+capeMatched cpu       30.5       9.2      39.7        1546170       132123      0 
+capeMatched gpu       30.9       1.6      32.5        1546170       132123      0 OK
+globalSparse cpu       23.7      18.7      42.4        1546170       132123      0 
+globalSparse gpu       25.9       1.5      27.4        1546170       132123      0 OK
+cape     cpu       26.8       5.7      32.5        1546170       132123      0 
+cape     gpu       26.4       1.6      28.0        1546170       132123      0 OK
+capeBudget cpu       22.8       6.4      29.2        1546170       132123      0 
+capeBudget gpu       23.2       1.7      24.8        1546170       132123      0 OK
+global   cpu       29.8       5.9      35.7        1546170       132123      0 
+global   gpu       30.9       1.6      32.4        1546170       132123      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeMatched,globalSparse,costPoint,capeH,cape,global,capeAdmission,capeCost,capeBudget,capePoint,fixed", "--label", "pdc_100k_catbrand_W2_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W2_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 95.9 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.863 cat_eq=3.653 price_close=4.801 title_jac=6.363 desc_jac=4.649 model_ed=2.078 title_ed=1.237
+  ns/unit  GPU: brand_eq=0.0377 cat_eq=0.0333 price_close=0.1102 title_jac=0.0211 desc_jac=0.0460 model_ed=0.0279 title_ed=0.0251
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeMatched cpu      106.3      53.9     160.2        1642445        29569      0 
+capeMatched gpu       26.9      10.1      37.0        3452302        29569      1 OK
+globalSparse cpu       19.1      55.6      74.7        1642445        29569      0 
+globalSparse gpu       20.4      10.1      30.5        3601513        29569      0 OK
+costPoint cpu       22.1      51.6      73.7        1642445        29569      0 
+costPoint gpu       25.6      10.0      35.6        3601513        29569      0 OK
+capeH    cpu       36.2      48.2      84.4        1642445        29569      0 
+capeH    gpu       25.4      10.1      35.6        3452302        29569      1 OK
+cape     cpu       27.5      47.0      74.5        1642445        29569      0 
+cape     gpu       24.8      10.0      34.9        3452302        29569      1 OK
+global   cpu       26.2      57.2      83.3        1642445        29569      0 
+global   gpu       26.7      10.1      36.9        3601513        29569      0 OK
+capeAdmission cpu       27.3      47.7      75.0        1642445        29569      0 
+capeAdmission gpu       29.1       9.9      39.0        3356171        29569      2 OK
+capeCost cpu       44.4      53.2      97.6        1642445        29569      0 
+capeCost gpu       27.3       9.8      37.1        3601513        29569      0 OK
+capeBudget cpu       27.7      46.4      74.1        1642445        29569      0 
+capeBudget gpu       20.6       9.7      30.3        3601513        29569      0 OK
+capePoint cpu       31.8      52.5      84.3        1642445        29569      0 
+capePoint gpu       26.6       9.9      36.6        3452302        29569      1 OK
+fixed    cpu        5.8      53.0      58.7        3601513        29569      0 
+fixed    gpu        6.9       9.7      16.6        3601513        29569      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_100k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "cape,global,costPoint,capePoint,capeH,globalSparse,capeMatched,capeCost,capeBudget,capeAdmission,fixed", "--label", "pdc_100k_catbrand_W3_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_100k_catbrand_W3_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 100012 records, 55549 partitions, 673511 pairs, uploaded 23.2 MB in 127.0 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.857 cat_eq=4.131 price_close=5.376 title_jac=6.478 desc_jac=4.839 model_ed=2.200 title_ed=1.241
+  ns/unit  GPU: brand_eq=0.1078 cat_eq=0.1126 price_close=0.1101 title_jac=0.0192 desc_jac=0.0449 model_ed=0.0255 title_ed=0.0250
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+cape     cpu       54.4      21.9      76.2        1646438        13219      0 
+cape     gpu       25.7       1.8      27.6        1532657        13219      0 OK
+global   cpu       27.0      11.2      38.2        1646438        13219      0 
+global   gpu       26.4       1.8      28.1        1532657        13219      0 OK
+costPoint cpu       18.7      15.9      34.6        1646438        13219      0 
+costPoint gpu       20.3       1.7      22.0        1532657        13219      0 OK
+capePoint cpu       24.9      13.5      38.4        1608864        13219      2 
+capePoint gpu       25.0       1.8      26.8        1532657        13219      0 OK
+capeH    cpu       22.3      10.1      32.4        1646438        13219      0 
+capeH    gpu       31.3       1.7      33.1        1532657        13219      0 OK
+globalSparse cpu       19.4      11.5      30.9        1646438        13219      0 
+globalSparse gpu       21.6       1.7      23.3        1532657        13219      0 OK
+capeMatched cpu       27.9      15.4      43.3        1646438        13219      0 
+capeMatched gpu       22.9       1.8      24.7        1532657        13219      0 OK
+capeCost cpu       19.1       9.8      28.9        1646438        13219      0 
+capeCost gpu       20.5       1.8      22.3        1532657        13219      0 OK
+capeBudget cpu       18.7      10.2      28.9        1646438        13219      0 
+capeBudget gpu       19.3       1.7      21.0        1532657        13219      0 OK
+capeAdmission cpu       20.3      15.2      35.5        1646438        13219      0 
+capeAdmission gpu       20.4       1.8      22.2        1532657        13219      0 OK
+fixed    cpu        6.2      14.0      20.3        1405437        13219      0 
+fixed    gpu        6.9       1.8       8.8        1405437        13219      0 OK
+pdc_250k_catbrand.tsv 26f9a6c59caf9e92925b75bf035bd723e4408ad92a182654c1235def03402139
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "cape,capeH,global,capeAdmission,globalSparse,capeMatched,capeBudget,costPoint,capePoint,capeCost,fixed", "--label", "pdc_250k_catbrand_W1_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W1_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 137.6 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.904 cat_eq=3.391 price_close=5.080 title_jac=6.777 desc_jac=5.150 model_ed=2.450 title_ed=1.238
+  ns/unit  GPU: brand_eq=0.0410 cat_eq=0.0478 price_close=0.0384 title_jac=0.0192 desc_jac=0.0436 model_ed=0.0268 title_ed=0.0240
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+cape     cpu       64.1      31.9      96.0        9726012       825885      0 
+cape     gpu       30.8       4.8      35.5        9726012       825885      0 OK
+capeH    cpu       41.6      33.2      74.8        9726012       825885      0 
+capeH    gpu       28.4       4.8      33.2        9726012       825885      0 OK
+global   cpu       45.4      33.9      79.3        9726012       825885      0 
+global   gpu       37.9       4.7      42.5        9726012       825885      0 OK
+capeAdmission cpu       27.5      38.2      65.7        9726012       825885      0 
+capeAdmission gpu       28.2       4.7      32.9        9726012       825885      0 OK
+globalSparse cpu       24.6      35.6      60.2        9726012       825885      0 
+globalSparse gpu       26.1       4.8      30.9        9726012       825885      0 OK
+capeMatched cpu       43.5      41.1      84.6        9726012       825885      0 
+capeMatched gpu       34.5       4.8      39.3        9726012       825885      0 OK
+capeBudget cpu       24.8      41.7      66.6        9726012       825885      0 
+capeBudget gpu       34.2       4.7      38.9        9726012       825885      0 OK
+costPoint cpu       25.1      48.4      73.5        9726012       825885      0 
+costPoint gpu       27.1       4.7      31.8        9726012       825885      0 OK
+capePoint cpu       37.9      33.0      70.9        9726012       825885      0 
+capePoint gpu       29.8       4.7      34.5        9726012       825885      0 OK
+capeCost cpu       23.6      32.0      55.6        9726012       825885      0 
+capeCost gpu       27.7       4.8      32.5        9726012       825885      0 OK
+fixed    cpu       18.8     133.6     152.4       17868401       825885      0 
+fixed    gpu       15.5      14.9      30.4       17868401       825885      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeCost,costPoint,globalSparse,cape,capeAdmission,capeBudget,capePoint,capeMatched,global,capeH,fixed", "--label", "pdc_250k_catbrand_W2_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W2_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 112.9 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=6.742 cat_eq=6.165 price_close=6.201 title_jac=6.652 desc_jac=5.544 model_ed=2.497 title_ed=1.237
+  ns/unit  GPU: brand_eq=0.0485 cat_eq=0.0461 price_close=0.1126 title_jac=0.0185 desc_jac=0.0422 model_ed=0.0245 title_ed=0.0242
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeCost cpu       42.3     291.2     333.5       10329904       182620      0 
+capeCost gpu       29.3      59.5      88.8       20420919       182620      6 OK
+costPoint cpu       30.7     301.1     331.9       10329904       182620      0 
+costPoint gpu       25.6      59.1      84.7       20284343       182620      7 OK
+globalSparse cpu       20.8     295.7     316.5       10329904       182620      0 
+globalSparse gpu       21.5      59.4      80.9       22643175       182620      0 OK
+cape     cpu       56.2     290.3     346.5       10329904       182620      0 
+cape     gpu       27.6      59.5      87.1       20163972       182620      7 OK
+capeAdmission cpu       52.1     298.6     350.7       10329904       182620      0 
+capeAdmission gpu       32.7      59.3      92.0       20420919       182620      6 OK
+capeBudget cpu       30.9     294.3     325.2       10329904       182620      0 
+capeBudget gpu       26.0      59.5      85.4       20600833       182620      4 OK
+capePoint cpu       51.6     294.8     346.4       10329752       182620      1 
+capePoint gpu       26.2      59.3      85.5       20163972       182620      7 OK
+capeMatched cpu      113.3     295.5     408.8       10329904       182620      0 
+capeMatched gpu       23.1      59.2      82.3       20600833       182620      4 OK
+global   cpu       34.6     296.4     330.9       10329904       182620      0 
+global   gpu       31.9      59.2      91.1       22643175       182620      0 OK
+capeH    cpu       58.7     291.5     350.2       10329904       182620      0 
+capeH    gpu       24.6      59.5      84.2       20877409       182620      5 OK
+fixed    cpu       12.5     315.1     327.6       22643175       182620      0 
+fixed    gpu       12.7      59.2      71.9       22643175       182620      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capeCost,fixed,cape,capeBudget,costPoint,capeH,capeAdmission,globalSparse,capePoint,capeMatched,global", "--label", "pdc_250k_catbrand_W3_s1_r1", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W3_s1_r1.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 94.2 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.395 cat_eq=3.797 price_close=5.346 title_jac=7.574 desc_jac=5.323 model_ed=2.712 title_ed=1.243
+  ns/unit  GPU: brand_eq=0.0431 cat_eq=0.0410 price_close=0.0434 title_jac=0.0187 desc_jac=0.0420 model_ed=0.0249 title_ed=0.0242
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeCost cpu       38.4      56.0      94.4        9615949        76950      0 
+capeCost gpu       21.9       7.5      29.4        9615949        76950      0 OK
+fixed    cpu       20.9      84.0     104.9        8816956        76950      0 
+fixed    gpu       11.9       8.1      20.0        8816956        76950      0 OK
+cape     cpu       35.9      48.7      84.5        9615735        76950      4 
+cape     gpu       27.8       7.5      35.4        9615949        76950      0 OK
+capeBudget cpu       28.4      52.5      80.9        9615949        76950      0 
+capeBudget gpu       21.9       7.5      29.4        9615949        76950      0 OK
+costPoint cpu       29.2      48.5      77.7        9615949        76950      0 
+costPoint gpu       29.3       7.5      36.8        9615949        76950      0 OK
+capeH    cpu       42.4      52.0      94.4        9613016        76950      3 
+capeH    gpu       25.3       7.4      32.7        9615949        76950      0 OK
+capeAdmission cpu       34.4      52.9      87.3        9615949        76950      0 
+capeAdmission gpu       26.6       7.5      34.2        9615949        76950      0 OK
+globalSparse cpu       20.4      70.0      90.4        9615949        76950      0 
+globalSparse gpu       26.7       7.6      34.3        9615949        76950      0 OK
+capePoint cpu       37.8      46.6      84.5        9617623        76950     13 
+capePoint gpu       24.6       7.7      32.3        9615949        76950      0 OK
+capeMatched cpu       78.6      48.8     127.4        9609082        76950      2 
+capeMatched gpu       22.1       7.5      29.6        9615949        76950      0 OK
+global   cpu       32.6      55.5      88.0        9615949        76950      0 
+global   gpu       33.2       8.9      42.1        9615949        76950      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "globalSparse,capeCost,capeH,capeAdmission,costPoint,capeMatched,capeBudget,fixed,global,cape,capePoint", "--label", "pdc_250k_catbrand_W1_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W1_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 129.7 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=7.073 cat_eq=6.122 price_close=6.610 title_jac=7.916 desc_jac=5.394 model_ed=2.579 title_ed=1.242
+  ns/unit  GPU: brand_eq=0.0430 cat_eq=0.0410 price_close=0.0428 title_jac=0.0187 desc_jac=0.0423 model_ed=0.0245 title_ed=0.0243
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+globalSparse cpu       24.5      46.3      70.8        9726012       825885      0 
+globalSparse gpu       27.0       5.8      32.8        9726012       825885      0 OK
+capeCost cpu       25.5      49.4      74.9        9726012       825885      0 
+capeCost gpu       27.6       5.6      33.2        9726012       825885      0 OK
+capeH    cpu       46.6      32.3      78.8        9726012       825885      0 
+capeH    gpu       30.8       5.7      36.5        9726012       825885      0 OK
+capeAdmission cpu       29.5      37.5      67.0        9726012       825885      0 
+capeAdmission gpu       27.5       5.7      33.2        9726012       825885      0 OK
+costPoint cpu       25.5      39.9      65.4        9726012       825885      0 
+costPoint gpu       28.2       5.6      33.8        9726012       825885      0 OK
+capeMatched cpu       48.9      37.1      86.1        9726012       825885      0 
+capeMatched gpu       27.8       5.5      33.2        9726012       825885      0 OK
+capeBudget cpu       25.3      35.2      60.5        9726012       825885      0 
+capeBudget gpu       33.4       5.5      39.0        9726012       825885      0 OK
+fixed    cpu       20.6     134.8     155.3       17868401       825885      0 
+fixed    gpu       14.6      17.3      31.9       17868401       825885      0 OK
+global   cpu       40.0      40.2      80.1        9726012       825885      0 
+global   gpu       39.4       5.7      45.1        9726012       825885      0 OK
+cape     cpu       41.2      32.4      73.5        9726012       825885      0 
+cape     gpu       29.8       5.6      35.4        9726012       825885      0 OK
+capePoint cpu       37.3      34.0      71.3        9726012       825885      0 
+capePoint gpu       29.8       5.6      35.3        9726012       825885      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "fixed,cape,globalSparse,costPoint,capeAdmission,capeBudget,capeMatched,capePoint,capeH,capeCost,global", "--label", "pdc_250k_catbrand_W2_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W2_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 108.4 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=7.942 cat_eq=7.156 price_close=7.826 title_jac=8.307 desc_jac=5.300 model_ed=2.637 title_ed=1.240
+  ns/unit  GPU: brand_eq=0.0410 cat_eq=0.0410 price_close=0.0429 title_jac=0.0186 desc_jac=0.0421 model_ed=0.0250 title_ed=0.0243
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+fixed    cpu       22.6     340.9     363.5       22643175       182620      0 
+fixed    gpu       12.2      59.9      72.1       22643175       182620      0 OK
+cape     cpu       59.6     286.8     346.3       10329904       182620      0 
+cape     gpu       27.1      59.2      86.3       20163972       182620      7 OK
+globalSparse cpu       19.2     293.2     312.4       10329904       182620      0 
+globalSparse gpu       21.6      59.4      80.9       22643175       182620      0 OK
+costPoint cpu       31.8     317.5     349.3       10329904       182620      0 
+costPoint gpu       32.5      59.5      92.0       20284343       182620      7 OK
+capeAdmission cpu       41.7     288.4     330.1       10329904       182620      0 
+capeAdmission gpu       24.7      59.8      84.5       20090257       182620     11 OK
+capeBudget cpu       37.6     289.1     326.6       10329904       182620      0 
+capeBudget gpu       30.2      59.7      89.9       20600833       182620      4 OK
+capeMatched cpu      156.5     305.9     462.4       10329904       182620      0 
+capeMatched gpu       24.0      59.2      83.3       20600833       182620      4 OK
+capePoint cpu       49.6     293.1     342.6       10329752       182620      1 
+capePoint gpu       25.6      59.2      84.8       20163972       182620      7 OK
+capeH    cpu       51.5     287.7     339.1       10329904       182620      0 
+capeH    gpu       27.1      59.3      86.4       20877409       182620      5 OK
+capeCost cpu       31.2     289.7     320.9       10329904       182620      0 
+capeCost gpu       25.0      59.4      84.4       20420919       182620      6 OK
+global   cpu       35.1     300.7     335.9       10329904       182620      0 
+global   gpu       33.0      59.3      92.3       22643175       182620      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "cape,capeH,globalSparse,capeAdmission,capeBudget,costPoint,capeCost,capePoint,fixed,capeMatched,global", "--label", "pdc_250k_catbrand_W3_s1_r2", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W3_s1_r2.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 91.6 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.627 cat_eq=3.744 price_close=6.446 title_jac=7.973 desc_jac=5.462 model_ed=3.089 title_ed=1.239
+  ns/unit  GPU: brand_eq=0.0434 cat_eq=0.0429 price_close=0.0432 title_jac=0.0186 desc_jac=0.0419 model_ed=0.0249 title_ed=0.0244
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+cape     cpu       71.7      51.7     123.4        9616107        76950      6 
+cape     gpu       25.8       6.8      32.5        9615949        76950      0 OK
+capeH    cpu       33.6      49.8      83.3        9613016        76950      3 
+capeH    gpu       24.6       6.7      31.3        9615949        76950      0 OK
+globalSparse cpu       18.8      49.9      68.7        9615949        76950      0 
+globalSparse gpu       21.6       6.5      28.0        9615949        76950      0 OK
+capeAdmission cpu       36.0      53.1      89.1        9615949        76950      0 
+capeAdmission gpu       24.0       6.6      30.6        9615949        76950      0 OK
+capeBudget cpu       38.7      51.8      90.4        9615949        76950      0 
+capeBudget gpu       22.8       6.5      29.3        9615949        76950      0 OK
+costPoint cpu       30.7      51.2      81.9        9615949        76950      0 
+costPoint gpu       28.5       6.6      35.1        9615949        76950      0 OK
+capeCost cpu       27.9      48.8      76.8        9615949        76950      0 
+capeCost gpu       22.6       6.8      29.4        9615949        76950      0 OK
+capePoint cpu       34.6      48.7      83.3        9618061        76950     14 
+capePoint gpu       24.2       6.7      30.9        9615949        76950      0 OK
+fixed    cpu       14.5      85.3      99.9        8816956        76950      0 
+fixed    gpu       12.8       7.3      20.1        8816956        76950      0 OK
+capeMatched cpu       79.1      61.7     140.8        9609082        76950      2 
+capeMatched gpu       28.4       6.5      35.0        9615949        76950      0 OK
+global   cpu       30.1      53.3      83.5        9615949        76950      0 
+global   gpu       31.4       7.8      39.2        9615949        76950      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "capeH,global,capeMatched,capeAdmission,costPoint,globalSparse,capeCost,fixed,cape,capePoint,capeBudget", "--label", "pdc_250k_catbrand_W1_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W1_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 114.6 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=7.220 cat_eq=6.520 price_close=7.008 title_jac=8.122 desc_jac=5.483 model_ed=2.739 title_ed=1.239
+  ns/unit  GPU: brand_eq=0.0410 cat_eq=0.0435 price_close=0.0410 title_jac=0.0184 desc_jac=0.0422 model_ed=0.0248 title_ed=0.0240
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeH    cpu       68.1      33.1     101.2        9726012       825885      0 
+capeH    gpu       30.1       4.8      34.9        9726012       825885      0 OK
+global   cpu       46.3      34.7      81.1        9726012       825885      0 
+global   gpu       38.5       4.8      43.4        9726012       825885      0 OK
+capeMatched cpu       44.3      34.0      78.3        9726012       825885      0 
+capeMatched gpu       27.6       4.8      32.4        9726012       825885      0 OK
+capeAdmission cpu       29.9      36.6      66.5        9726012       825885      0 
+capeAdmission gpu       29.3       4.9      34.3        9726012       825885      0 OK
+costPoint cpu       25.3      41.1      66.4        9726012       825885      0 
+costPoint gpu       27.6       4.7      32.4        9726012       825885      0 OK
+globalSparse cpu       24.6      31.2      55.8        9726012       825885      0 
+globalSparse gpu       25.3       4.6      30.0        9726012       825885      0 OK
+capeCost cpu       25.6      42.6      68.2        9726012       825885      0 
+capeCost gpu       29.6       4.9      34.5        9726012       825885      0 OK
+fixed    cpu       21.4     135.0     156.4       17868401       825885      0 
+fixed    gpu       14.8      14.9      29.8       17868401       825885      0 OK
+cape     cpu       47.0      40.5      87.6        9726012       825885      0 
+cape     gpu       28.9       4.8      33.7        9726012       825885      0 OK
+capePoint cpu       37.2      31.9      69.1        9726012       825885      0 
+capePoint gpu       29.2       4.7      33.9        9726012       825885      0 OK
+capeBudget cpu       38.6      34.3      72.9        9726012       825885      0 
+capeBudget gpu       27.7       4.7      32.4        9726012       825885      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "cape,capeAdmission,fixed,globalSparse,capeBudget,global,costPoint,capeMatched,capePoint,capeH,capeCost", "--label", "pdc_250k_catbrand_W2_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W2_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 96.0 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=7.271 cat_eq=6.333 price_close=6.939 title_jac=7.966 desc_jac=5.365 model_ed=2.552 title_ed=1.242
+  ns/unit  GPU: brand_eq=0.0435 cat_eq=0.0461 price_close=0.0434 title_jac=0.0219 desc_jac=0.0425 model_ed=0.0247 title_ed=0.0240
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+cape     cpu       72.3     288.1     360.4       10329904       182620      0 
+cape     gpu       25.2      59.8      85.1       20163972       182620      7 OK
+capeAdmission cpu       56.2     291.6     347.8       10329904       182620      0 
+capeAdmission gpu       32.8      59.6      92.4       20284343       182620      7 OK
+fixed    cpu       16.6     315.7     332.3       22643175       182620      0 
+fixed    gpu       13.4      59.2      72.6       22643175       182620      0 OK
+globalSparse cpu       19.3     304.2     323.5       10329904       182620      0 
+globalSparse gpu       23.2      59.1      82.4       22643175       182620      0 OK
+capeBudget cpu       38.1     300.4     338.5       10329904       182620      0 
+capeBudget gpu       23.6      59.4      83.1       20464257       182620      5 OK
+global   cpu       30.2     299.0     329.3       10329904       182620      0 
+global   gpu       32.0      59.3      91.3       22643175       182620      0 OK
+costPoint cpu       31.4     288.1     319.4       10329904       182620      0 
+costPoint gpu       23.7      59.5      83.2       20284343       182620      7 OK
+capeMatched cpu      108.6     290.5     399.1       10329904       182620      0 
+capeMatched gpu       23.4      59.1      82.5       20464257       182620      5 OK
+capePoint cpu       51.1     298.5     349.6       10329752       182620      1 
+capePoint gpu       26.0      59.6      85.6       20163972       182620      7 OK
+capeH    cpu       49.5     293.2     342.7       10329904       182620      0 
+capeH    gpu       26.1      59.4      85.5       20877409       182620      5 OK
+capeCost cpu       39.0     296.6     335.6       10329904       182620      0 
+capeCost gpu       29.8      59.3      89.1       20284343       182620      7 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capePoint,globalSparse,capeBudget,cape,capeAdmission,global,capeH,capeMatched,capeCost,costPoint,fixed", "--label", "pdc_250k_catbrand_W3_s1_r3", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W3_s1_r3.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 142.7 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.539 cat_eq=3.834 price_close=8.041 title_jac=8.000 desc_jac=5.465 model_ed=2.565 title_ed=1.258
+  ns/unit  GPU: brand_eq=0.0410 cat_eq=0.0410 price_close=0.0429 title_jac=0.0187 desc_jac=0.0420 model_ed=0.0249 title_ed=0.0241
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capePoint cpu       76.9      48.5     125.4       10093451        76950      8 
+capePoint gpu       26.9       6.6      33.6        9615949        76950      0 OK
+globalSparse cpu       18.8      56.8      75.6       10335781        76950      0 
+globalSparse gpu       22.1       6.7      28.7        9615949        76950      0 OK
+capeBudget cpu       29.5      58.7      88.2       10335781        76950      0 
+capeBudget gpu       24.5       6.5      31.0        9615949        76950      0 OK
+cape     cpu       44.9      53.1      98.0       10124235        76950      1 
+cape     gpu       26.0       6.7      32.7        9615949        76950      0 OK
+capeAdmission cpu       40.0      71.5     111.5       10335781        76950      0 
+capeAdmission gpu       27.8       6.6      34.4        9615949        76950      0 OK
+global   cpu       37.9      73.0     110.9       10335781        76950      0 
+global   gpu       32.2       6.6      38.8        9615949        76950      0 OK
+capeH    cpu       41.7      50.9      92.6       10335781        76950      0 
+capeH    gpu       25.9       6.5      32.4        9615949        76950      0 OK
+capeMatched cpu       75.1      57.5     132.6       10335781        76950      0 
+capeMatched gpu       23.7       6.7      30.4        9615949        76950      0 OK
+capeCost cpu       27.8      58.9      86.8       10335781        76950      0 
+capeCost gpu       24.2       6.6      30.7        9615949        76950      0 OK
+costPoint cpu       30.7      55.0      85.7       10124235        76950      1 
+costPoint gpu       22.7       9.1      31.8        9615949        76950      0 OK
+fixed    cpu       12.9     101.8     114.7        8816956        76950      0 
+fixed    gpu       13.6       9.8      23.4        8816956        76950      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "global,globalSparse,capeH,capeBudget,capeAdmission,capeMatched,costPoint,capePoint,cape,capeCost,fixed", "--label", "pdc_250k_catbrand_W1_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W1_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 98.4 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=7.157 cat_eq=6.392 price_close=7.147 title_jac=7.597 desc_jac=5.279 model_ed=2.521 title_ed=1.249
+  ns/unit  GPU: brand_eq=0.0410 cat_eq=0.0410 price_close=0.0410 title_jac=0.0183 desc_jac=0.0417 model_ed=0.0244 title_ed=0.0242
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+global   cpu       51.5      60.8     112.4        9726012       825885      0 
+global   gpu       38.6       6.0      44.6        9726012       825885      0 OK
+globalSparse cpu       24.6      33.7      58.3        9726012       825885      0 
+globalSparse gpu       26.2       6.0      32.2        9726012       825885      0 OK
+capeH    cpu       48.8      33.4      82.3        9726012       825885      0 
+capeH    gpu       32.2       6.1      38.3        9726012       825885      0 OK
+capeBudget cpu       23.8      34.3      58.1        9726012       825885      0 
+capeBudget gpu       27.6       6.0      33.5        9726012       825885      0 OK
+capeAdmission cpu       34.1      40.6      74.7        9726012       825885      0 
+capeAdmission gpu       32.8       6.0      38.7        9726012       825885      0 OK
+capeMatched cpu       49.8      39.4      89.2        9726012       825885      0 
+capeMatched gpu       28.8       6.0      34.8        9726012       825885      0 OK
+costPoint cpu       25.7      35.6      61.3        9726012       825885      0 
+costPoint gpu       26.4       5.9      32.4        9726012       825885      0 OK
+capePoint cpu       37.1      31.8      68.9        9726012       825885      0 
+capePoint gpu       30.6       6.0      36.6        9726012       825885      0 OK
+cape     cpu       37.0      32.1      69.1        9726012       825885      0 
+cape     gpu       30.0       6.0      36.0        9726012       825885      0 OK
+capeCost cpu       24.0      34.3      58.3        9726012       825885      0 
+capeCost gpu       30.8       6.0      36.9        9726012       825885      0 OK
+fixed    cpu       18.3     134.9     153.2       17868401       825885      0 
+fixed    gpu       14.4      18.5      32.9       17868401       825885      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeCost,capeMatched,capeAdmission,cape,costPoint,capeH,global,globalSparse,capeBudget,capePoint,fixed", "--label", "pdc_250k_catbrand_W2_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W2_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 106.1 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=5.672 cat_eq=3.768 price_close=5.549 title_jac=7.766 desc_jac=5.457 model_ed=2.691 title_ed=1.245
+  ns/unit  GPU: brand_eq=0.0484 cat_eq=0.0486 price_close=0.1126 title_jac=0.0189 desc_jac=0.0420 model_ed=0.0250 title_ed=0.0242
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeCost cpu       57.3     290.6     347.9       10329904       182620      0 
+capeCost gpu       28.4      59.2      87.6       20420919       182620      6 OK
+capeMatched cpu      108.0     294.5     402.5       10329904       182620      0 
+capeMatched gpu       23.7      59.8      83.5       20600833       182620      4 OK
+capeAdmission cpu       45.2     288.6     333.9       10329904       182620      0 
+capeAdmission gpu       25.0      60.0      85.0       20135831       182620     10 OK
+cape     cpu       66.8     298.4     365.2       10329904       182620      0 
+cape     gpu       29.1      59.7      88.8       20163972       182620      7 OK
+costPoint cpu       32.4     291.3     323.7       10329904       182620      0 
+costPoint gpu       31.8      59.1      90.9       20284343       182620      7 OK
+capeH    cpu       49.8     286.5     336.3       10329904       182620      0 
+capeH    gpu       26.9      59.6      86.5       20877409       182620      5 OK
+global   cpu       37.7     293.9     331.6       10329904       182620      0 
+global   gpu       31.9      59.2      91.1       22643175       182620      0 OK
+globalSparse cpu       19.7     297.8     317.5       10329904       182620      0 
+globalSparse gpu       28.4      59.2      87.6       22643175       182620      0 OK
+capeBudget cpu       33.8     287.1     321.0       10329904       182620      0 
+capeBudget gpu       23.6      59.5      83.1       20600833       182620      4 OK
+capePoint cpu       51.2     286.8     338.0       10329752       182620      1 
+capePoint gpu       27.3      59.5      86.9       20163972       182620      7 OK
+fixed    cpu       12.1     315.6     327.7       22643175       182620      0 
+fixed    gpu       12.2      59.4      71.6       22643175       182620      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capeH,capeMatched,global,cape,capeBudget,capeAdmission,capePoint,globalSparse,capeCost,costPoint,fixed", "--label", "pdc_250k_catbrand_W3_s1_r4", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W3_s1_r4.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 176.7 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=7.673 cat_eq=6.774 price_close=7.609 title_jac=7.913 desc_jac=5.293 model_ed=2.587 title_ed=1.238
+  ns/unit  GPU: brand_eq=0.0434 cat_eq=0.0410 price_close=0.0410 title_jac=0.0186 desc_jac=0.0421 model_ed=0.0248 title_ed=0.0242
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeH    cpu       56.3      48.3     104.6       10335781        76950      0 
+capeH    gpu       26.6       6.8      33.4        9615949        76950      0 OK
+capeMatched cpu       69.4      64.5     133.9       10327295        76950      1 
+capeMatched gpu       23.4       6.7      30.1        9615949        76950      0 OK
+global   cpu       36.7      60.2      96.9       10335781        76950      0 
+global   gpu       32.1       6.6      38.7        9615949        76950      0 OK
+cape     cpu       36.3      52.0      88.3       10124235        76950      1 
+cape     gpu       26.5       6.7      33.2        9615949        76950      0 OK
+capeBudget cpu       27.1      53.0      80.1       10335781        76950      0 
+capeBudget gpu       27.6       6.8      34.4        9615949        76950      0 OK
+capeAdmission cpu       42.9      52.4      95.2       10327295        76950      1 
+capeAdmission gpu       28.1       6.7      34.9        9615949        76950      0 OK
+capePoint cpu       46.1      50.2      96.3       10093451        76950      8 
+capePoint gpu       25.3       6.7      32.0        9615949        76950      0 OK
+globalSparse cpu       18.9      57.3      76.2       10335781        76950      0 
+globalSparse gpu       23.3       6.7      30.0        9615949        76950      0 OK
+capeCost cpu       28.1      50.1      78.2       10335781        76950      0 
+capeCost gpu       29.2       6.7      35.9        9615949        76950      0 OK
+costPoint cpu       29.2      52.7      81.9       10124235        76950      1 
+costPoint gpu       21.4       6.7      28.0        9615949        76950      0 OK
+fixed    cpu       13.4      86.5      99.9        8816956        76950      0 
+fixed    gpu       12.4       7.3      19.8        8816956        76950      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "0,3;2,5,1;3,4,5;4,6,2", "--strategy", "capePoint,capeAdmission,capeMatched,globalSparse,capeH,cape,global,capeBudget,capeCost,costPoint,fixed", "--label", "pdc_250k_catbrand_W1_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W1_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 100.6 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=5.225 cat_eq=4.430 price_close=5.730 title_jac=7.864 desc_jac=5.403 model_ed=2.622 title_ed=1.249
+  ns/unit  GPU: brand_eq=0.0768 cat_eq=0.0410 price_close=0.0435 title_jac=0.0187 desc_jac=0.0425 model_ed=0.0247 title_ed=0.0243
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capePoint cpu       68.0      31.8      99.8        9726012       825885      0 
+capePoint gpu       30.2       5.2      35.4        9726012       825885      0 OK
+capeAdmission cpu       25.6      35.7      61.3        9726012       825885      0 
+capeAdmission gpu       27.2       5.1      32.3        9726012       825885      0 OK
+capeMatched cpu       57.1      33.3      90.4        9726012       825885      0 
+capeMatched gpu       28.0       5.1      33.1        9726012       825885      0 OK
+globalSparse cpu       25.2      35.0      60.1        9726012       825885      0 
+globalSparse gpu       27.2       5.1      32.3        9726012       825885      0 OK
+capeH    cpu       48.5      33.5      82.0        9726012       825885      0 
+capeH    gpu       32.4       5.1      37.6        9726012       825885      0 OK
+cape     cpu       35.8      32.2      68.0        9726012       825885      0 
+cape     gpu       31.6       5.2      36.7        9726012       825885      0 OK
+global   cpu       48.0      36.9      84.9        9726012       825885      0 
+global   gpu       41.0       5.1      46.2        9726012       825885      0 OK
+capeBudget cpu       26.5      36.3      62.8        9726012       825885      0 
+capeBudget gpu       27.9       5.3      33.2        9726012       825885      0 OK
+capeCost cpu       24.8      32.4      57.2        9726012       825885      0 
+capeCost gpu       34.3       5.0      39.3        9726012       825885      0 OK
+costPoint cpu       25.3      42.2      67.5        9726012       825885      0 
+costPoint gpu       27.4       5.2      32.6        9726012       825885      0 OK
+fixed    cpu       20.9     131.2     152.1       17868401       825885      0 
+fixed    gpu       14.6      16.1      30.7       17868401       825885      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "3,4,5;0,1,4;2,5,6", "--strategy", "capeAdmission,capeH,costPoint,global,capePoint,fixed,capeMatched,cape,capeCost,capeBudget,globalSparse", "--label", "pdc_250k_catbrand_W2_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W2_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 100.2 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=4.680 cat_eq=3.835 price_close=7.750 title_jac=8.035 desc_jac=5.253 model_ed=2.672 title_ed=1.243
+  ns/unit  GPU: brand_eq=0.0666 cat_eq=0.1075 price_close=0.0666 title_jac=0.0184 desc_jac=0.0419 model_ed=0.0261 title_ed=0.0242
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capeAdmission cpu       72.4     296.9     369.3       10329904       182620      0 
+capeAdmission gpu       28.9      59.6      88.5       20201198       182620      8 OK
+capeH    cpu       75.7     295.1     370.8       10329904       182620      0 
+capeH    gpu       25.6      59.5      85.1       19688174       182620      6 OK
+costPoint cpu       40.9     291.2     332.1       10329904       182620      0 
+costPoint gpu       32.3      59.6      91.9       19890931       182620      8 OK
+global   cpu       37.0     293.9     330.9       10329904       182620      0 
+global   gpu       31.9      59.2      91.1       22643175       182620      0 OK
+capePoint cpu       50.8     288.6     339.5       10329752       182620      1 
+capePoint gpu       24.8      59.4      84.3       19770560       182620      8 OK
+fixed    cpu       11.8     320.0     331.8       22643175       182620      0 
+fixed    gpu       12.7      59.3      71.9       22643175       182620      0 OK
+capeMatched cpu       88.5     298.3     386.8       10329904       182620      0 
+capeMatched gpu       30.3      59.8      90.1       20464257       182620      5 OK
+cape     cpu       55.1     289.2     344.3       10329904       182620      0 
+cape     gpu       25.6      59.5      85.1       20163972       182620      7 OK
+capeCost cpu       31.4     300.8     332.2       10329904       182620      0 
+capeCost gpu       23.7      59.6      83.2       20284343       182620      7 OK
+capeBudget cpu       36.8     295.4     332.2       10329904       182620      0 
+capeBudget gpu       24.2      59.4      83.6       20464257       182620      5 OK
+globalSparse cpu       20.3     297.6     317.9       10329904       182620      0 
+globalSparse gpu       22.5      59.1      81.6       22643175       182620      0 OK
+["/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/snapshot/cape_cost_gpu", "--data", "/tmp/cape-cost-jealo41v/pdc_250k_catbrand.tsv", "--rules", "3,4,5,0;4,5,2;3,6,1", "--strategy", "capePoint,capeCost,capeBudget,capeH,fixed,costPoint,capeMatched,capeAdmission,globalSparse,global,cape", "--label", "pdc_250k_catbrand_W3_s1_r5", "--csv", "/home/faizan/hb-replica/cape-er-41b5fce/CAPE-Cost/runs/gpu-20261219-223159-amvofoyn/pdc_250k_catbrand_W3_s1_r5.csv", "--seed", "1", "--threads", "20", "--s0", "128", "--smax", "2048", "--budget", "0.03", "--opportunity", "0.1", "--switch-ns", "0.0", "--exec-lanes", "0.0", "--plan-lanes", "0.0", "--gpu-cost", "--reps", "5"]
+GPU NVIDIA GeForce RTX 4050 Laptop GPU (20 SMs), 250224 records, 111698 partitions, 4230435 pairs, uploaded 57.8 MB in 103.4 ms; CPU threads=20
+  ns/unit  CPU: brand_eq=7.126 cat_eq=6.770 price_close=6.919 title_jac=7.127 desc_jac=5.206 model_ed=2.548 title_ed=1.235
+  ns/unit  GPU: brand_eq=0.0427 cat_eq=0.0410 price_close=0.0410 title_jac=0.0186 desc_jac=0.0420 model_ed=0.0252 title_ed=0.0245
+strategy dev    plan_ms   exec_ms  total_ms     pred_evals   candidates  local gpu==cpu
+capePoint cpu       69.9      47.5     117.4       10091261        76950      9 
+capePoint gpu       26.9       6.7      33.6        9615949        76950      0 OK
+capeCost cpu       27.9      56.8      84.7       10335781        76950      0 
+capeCost gpu       22.1       6.7      28.8        9615949        76950      0 OK
+capeBudget cpu       25.3      48.4      73.7       10335781        76950      0 
+capeBudget gpu       29.2       6.8      35.9        9615949        76950      0 OK
+capeH    cpu       36.6      48.7      85.3       10335781        76950      0 
+capeH    gpu       27.0       6.6      33.6        9615949        76950      0 OK
+fixed    cpu       13.8      83.1      96.9        8816956        76950      0 
+fixed    gpu       12.7       7.3      19.9        8816956        76950      0 OK
+costPoint cpu       25.6      53.8      79.4       10124235        76950      1 
+costPoint gpu       29.0       6.7      35.7        9615949        76950      0 OK
+capeMatched cpu       68.6      48.5     117.2       10327295        76950      1 
+capeMatched gpu       23.1       6.7      29.8        9615949        76950      0 OK
+capeAdmission cpu       35.7      56.0      91.6       10327295        76950      1 
+capeAdmission gpu       22.6       6.6      29.2        9615949        76950      0 OK
+globalSparse cpu       19.4      56.6      75.9       10335781        76950      0 
+globalSparse gpu       22.5       6.6      29.1        9615949        76950      0 OK
+global   cpu       30.2      52.0      82.2       10335781        76950      0 
+global   gpu       30.8       6.7      37.4        9615949        76950      0 OK
+cape     cpu       37.0      46.9      83.9       10124235        76950      1 
+cape     gpu       26.2       7.4      33.6        9615949        76950      0 OK

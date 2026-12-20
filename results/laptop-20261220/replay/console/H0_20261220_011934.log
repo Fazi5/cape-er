@@ -1,0 +1,170 @@
+01:19:34 W2 ['synthetic_h0_s4', 'synthetic_h0_s5', 'synthetic_h0_s6'] 20 threads 6 repeats
+01:19:34 Output /home/faizan/hb-replica/cape-er-45b80d0/CAPE-Replay/runs/H0-20261220-011934-q4ksw_0l
+01:19:37 Preparing synthetic_h0_s4
+01:19:39 records=123254 partitions=1000 candidate_pairs=72174951 h=0.00 -> /tmp/replay-k0ltvgzu/synthetic_h0_s4.tsv
+01:19:40 Planning globalSparse
+01:19:40 Planning fixed
+01:19:40 Planning capeCost
+01:19:40 Planning costPoint
+01:19:40 Planning auditSelected
+01:19:42 Warmup 0/6 capeCost
+01:19:42 Warmup 0/6 globalReplay
+01:19:42 Warmup 0/6 globalSparse
+01:19:43 Warmup 0/6 costPoint
+01:19:43 Warmup 0/6 auditSelected
+01:19:44 Warmup 0/6 fixed
+01:19:44 Replay 1/6 costPoint
+01:19:44 Replay 1/6 globalSparse
+01:19:45 Replay 1/6 fixed
+01:19:45 Replay 1/6 capeCost
+01:19:46 Replay 1/6 auditSelected
+01:19:46 Replay 1/6 globalReplay
+01:19:47 Replay 2/6 globalSparse
+01:19:47 Replay 2/6 fixed
+01:19:47 Replay 2/6 capeCost
+01:19:48 Replay 2/6 auditSelected
+01:19:48 Replay 2/6 globalReplay
+01:19:49 Replay 2/6 costPoint
+01:19:49 Replay 3/6 fixed
+01:19:50 Replay 3/6 capeCost
+01:19:50 Replay 3/6 auditSelected
+01:19:50 Replay 3/6 globalReplay
+01:19:51 Replay 3/6 costPoint
+01:19:51 Replay 3/6 globalSparse
+01:19:52 Replay 4/6 capeCost
+01:19:52 Replay 4/6 auditSelected
+01:19:53 Replay 4/6 globalReplay
+01:19:53 Replay 4/6 costPoint
+01:19:53 Replay 4/6 globalSparse
+01:19:54 Replay 4/6 fixed
+01:19:54 Replay 5/6 auditSelected
+01:19:55 Replay 5/6 globalReplay
+01:19:55 Replay 5/6 costPoint
+01:19:56 Replay 5/6 globalSparse
+01:19:56 Replay 5/6 fixed
+01:19:56 Replay 5/6 capeCost
+01:19:57 Replay 6/6 globalReplay
+01:19:57 Replay 6/6 costPoint
+01:19:58 Replay 6/6 globalSparse
+01:19:58 Replay 6/6 fixed
+01:19:59 Replay 6/6 capeCost
+01:19:59 Replay 6/6 auditSelected
+01:19:59 globalReplay    execution saved +0.48%   one-use net +2.03 ms
+01:19:59 fixed           execution saved -0.85%   one-use net +13.00 ms
+01:20:00 capeCost        execution saved -0.13%   one-use net -20.35 ms
+01:20:00 costPoint       execution saved -0.53%   one-use net -15.91 ms
+01:20:00 auditSelected   execution saved -0.52%   one-use net -1636.82 ms
+01:20:00 Preparing synthetic_h0_s5
+01:20:01 records=123254 partitions=1000 candidate_pairs=72174951 h=0.00 -> /tmp/replay-k0ltvgzu/synthetic_h0_s5.tsv
+01:20:02 Planning globalSparse
+01:20:02 Planning fixed
+01:20:02 Planning capeCost
+01:20:02 Planning costPoint
+01:20:02 Planning auditSelected
+01:20:04 Warmup 0/6 capeCost
+01:20:04 Warmup 0/6 globalReplay
+01:20:04 Warmup 0/6 globalSparse
+01:20:05 Warmup 0/6 costPoint
+01:20:05 Warmup 0/6 auditSelected
+01:20:06 Warmup 0/6 fixed
+01:20:06 Replay 1/6 costPoint
+01:20:07 Replay 1/6 globalSparse
+01:20:07 Replay 1/6 fixed
+01:20:07 Replay 1/6 capeCost
+01:20:08 Replay 1/6 auditSelected
+01:20:08 Replay 1/6 globalReplay
+01:20:09 Replay 2/6 globalSparse
+01:20:09 Replay 2/6 fixed
+01:20:10 Replay 2/6 capeCost
+01:20:10 Replay 2/6 auditSelected
+01:20:10 Replay 2/6 globalReplay
+01:20:11 Replay 2/6 costPoint
+01:20:11 Replay 3/6 fixed
+01:20:12 Replay 3/6 capeCost
+01:20:12 Replay 3/6 auditSelected
+01:20:13 Replay 3/6 globalReplay
+01:20:13 Replay 3/6 costPoint
+01:20:13 Replay 3/6 globalSparse
+01:20:14 Replay 4/6 capeCost
+01:20:14 Replay 4/6 auditSelected
+01:20:15 Replay 4/6 globalReplay
+01:20:15 Replay 4/6 costPoint
+01:20:15 Replay 4/6 globalSparse
+01:20:16 Replay 4/6 fixed
+01:20:16 Replay 5/6 auditSelected
+01:20:17 Replay 5/6 globalReplay
+01:20:17 Replay 5/6 costPoint
+01:20:18 Replay 5/6 globalSparse
+01:20:18 Replay 5/6 fixed
+01:20:18 Replay 5/6 capeCost
+01:20:19 Replay 6/6 globalReplay
+01:20:19 Replay 6/6 costPoint
+01:20:20 Replay 6/6 globalSparse
+01:20:20 Replay 6/6 fixed
+01:20:21 Replay 6/6 capeCost
+01:20:21 Replay 6/6 auditSelected
+01:20:21 globalReplay    execution saved -1.45%   one-use net -6.15 ms
+01:20:21 fixed           execution saved +0.44%   one-use net +18.08 ms
+01:20:21 capeCost        execution saved -0.11%   one-use net -27.47 ms
+01:20:21 costPoint       execution saved +1.21%   one-use net -8.21 ms
+01:20:21 auditSelected   execution saved -1.46%   one-use net -1636.77 ms
+01:20:21 Preparing synthetic_h0_s6
+01:20:23 records=123254 partitions=1000 candidate_pairs=72174951 h=0.00 -> /tmp/replay-k0ltvgzu/synthetic_h0_s6.tsv
+01:20:24 Planning globalSparse
+01:20:24 Planning fixed
+01:20:24 Planning capeCost
+01:20:24 Planning costPoint
+01:20:24 Planning auditSelected
+01:20:26 Warmup 0/6 capeCost
+01:20:26 Warmup 0/6 globalReplay
+01:20:26 Warmup 0/6 globalSparse
+01:20:27 Warmup 0/6 costPoint
+01:20:27 Warmup 0/6 auditSelected
+01:20:28 Warmup 0/6 fixed
+01:20:28 Replay 1/6 costPoint
+01:20:29 Replay 1/6 globalSparse
+01:20:29 Replay 1/6 fixed
+01:20:29 Replay 1/6 capeCost
+01:20:30 Replay 1/6 auditSelected
+01:20:30 Replay 1/6 globalReplay
+01:20:31 Replay 2/6 globalSparse
+01:20:31 Replay 2/6 fixed
+01:20:32 Replay 2/6 capeCost
+01:20:32 Replay 2/6 auditSelected
+01:20:32 Replay 2/6 globalReplay
+01:20:33 Replay 2/6 costPoint
+01:20:33 Replay 3/6 fixed
+01:20:34 Replay 3/6 capeCost
+01:20:34 Replay 3/6 auditSelected
+01:20:35 Replay 3/6 globalReplay
+01:20:35 Replay 3/6 costPoint
+01:20:36 Replay 3/6 globalSparse
+01:20:36 Replay 4/6 capeCost
+01:20:36 Replay 4/6 auditSelected
+01:20:37 Replay 4/6 globalReplay
+01:20:37 Replay 4/6 costPoint
+01:20:38 Replay 4/6 globalSparse
+01:20:38 Replay 4/6 fixed
+01:20:39 Replay 5/6 auditSelected
+01:20:39 Replay 5/6 globalReplay
+01:20:39 Replay 5/6 costPoint
+01:20:40 Replay 5/6 globalSparse
+01:20:40 Replay 5/6 fixed
+01:20:41 Replay 5/6 capeCost
+01:20:41 Replay 6/6 globalReplay
+01:20:42 Replay 6/6 costPoint
+01:20:42 Replay 6/6 globalSparse
+01:20:42 Replay 6/6 fixed
+01:20:43 Replay 6/6 capeCost
+01:20:43 Replay 6/6 auditSelected
+01:20:44 globalReplay    execution saved -0.17%   one-use net -0.70 ms
+01:20:44 fixed           execution saved -0.49%   one-use net +14.27 ms
+01:20:44 capeCost        execution saved +0.31%   one-use net -55.17 ms
+01:20:44 costPoint       execution saved +0.47%   one-use net -14.30 ms
+01:20:44 auditSelected   execution saved -1.76%   one-use net -1625.47 ms
+01:20:44 Validated /home/faizan/hb-replica/cape-er-45b80d0/CAPE-Replay/runs/H0-20261220-011934-q4ksw_0l
+return code: 0   elapsed: 70 s
+PASS: H0 synthetic_h0_s4: 42 rows (6 warmup, 36 timed), candidates 75715 hash 18022460590430332310 tp 75715, desktop match True, input match True
+PASS: H0 synthetic_h0_s5: 42 rows (6 warmup, 36 timed), candidates 76830 hash 16878907570923074197 tp 76830, desktop match True, input match True
+PASS: H0 synthetic_h0_s6: 42 rows (6 warmup, 36 timed), candidates 76228 hash 16190836027665564590 tp 76228, desktop match True, input match True
+VALIDATION PASSED: H0 (3 inputs)

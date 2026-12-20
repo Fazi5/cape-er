@@ -1,0 +1,59 @@
+01:20:46 W2 ['pdc_250k_catbrand'] 20 threads 6 repeats
+01:20:46 Output /home/faizan/hb-replica/cape-er-45b80d0/CAPE-Replay/runs/A-20261220-012046-2lq1vp9s
+01:20:49 Preparing pdc_250k_catbrand
+01:20:51 Planning globalSparse
+01:20:51 Planning fixed
+01:20:51 Planning capeCost
+01:20:51 Planning costPoint
+01:20:51 Planning auditSelected
+01:20:52 Warmup 0/6 capeCost
+01:20:52 Warmup 0/6 globalReplay
+01:20:52 Warmup 0/6 globalSparse
+01:20:53 Warmup 0/6 costPoint
+01:20:53 Warmup 0/6 auditSelected
+01:20:53 Warmup 0/6 fixed
+01:20:54 Replay 1/6 costPoint
+01:20:54 Replay 1/6 globalSparse
+01:20:54 Replay 1/6 fixed
+01:20:55 Replay 1/6 capeCost
+01:20:55 Replay 1/6 auditSelected
+01:20:55 Replay 1/6 globalReplay
+01:20:56 Replay 2/6 globalSparse
+01:20:56 Replay 2/6 fixed
+01:20:56 Replay 2/6 capeCost
+01:20:56 Replay 2/6 auditSelected
+01:20:57 Replay 2/6 globalReplay
+01:20:57 Replay 2/6 costPoint
+01:20:57 Replay 3/6 fixed
+01:20:58 Replay 3/6 capeCost
+01:20:58 Replay 3/6 auditSelected
+01:20:58 Replay 3/6 globalReplay
+01:20:59 Replay 3/6 costPoint
+01:20:59 Replay 3/6 globalSparse
+01:20:59 Replay 4/6 capeCost
+01:21:00 Replay 4/6 auditSelected
+01:21:00 Replay 4/6 globalReplay
+01:21:00 Replay 4/6 costPoint
+01:21:00 Replay 4/6 globalSparse
+01:21:01 Replay 4/6 fixed
+01:21:01 Replay 5/6 auditSelected
+01:21:01 Replay 5/6 globalReplay
+01:21:02 Replay 5/6 costPoint
+01:21:02 Replay 5/6 globalSparse
+01:21:02 Replay 5/6 fixed
+01:21:03 Replay 5/6 capeCost
+01:21:03 Replay 6/6 globalReplay
+01:21:03 Replay 6/6 costPoint
+01:21:03 Replay 6/6 globalSparse
+01:21:04 Replay 6/6 fixed
+01:21:04 Replay 6/6 capeCost
+01:21:04 Replay 6/6 auditSelected
+01:21:05 globalReplay    execution saved -0.80%   one-use net -2.35 ms
+01:21:05 fixed           execution saved -8.37%   one-use net -25.16 ms
+01:21:05 capeCost        execution saved -0.64%   one-use net -50.75 ms
+01:21:05 costPoint       execution saved +0.26%   one-use net -12.03 ms
+01:21:05 auditSelected   execution saved -2.83%   one-use net -886.56 ms
+01:21:05 Validated /home/faizan/hb-replica/cape-er-45b80d0/CAPE-Replay/runs/A-20261220-012046-2lq1vp9s
+return code: 0   elapsed: 20 s
+PASS: A pdc_250k_catbrand: 42 rows (6 warmup, 36 timed), candidates 182620 hash 1322157393101466657 tp 4710, desktop match True, input match True
+VALIDATION PASSED: A (1 inputs)

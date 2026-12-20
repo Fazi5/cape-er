@@ -1,0 +1,10 @@
+case,input,rows,warmups,timed,strategies,outputs_identical,evals_stable,replay_evals_equal_sparse,positions_balanced,summary_recomputed,input_hash_matches_desktop,output_matches_desktop,candidates,hash,tp,status
+H1,synthetic_h1_s4,42,6,36,6,True,True,True,True,True,True,True,134133,3699673595405353337,76296,PASS
+H1,synthetic_h1_s5,42,6,36,6,True,True,True,True,True,True,True,251737,1495338878155193574,76841,PASS
+H1,synthetic_h1_s6,42,6,36,6,True,True,True,True,True,True,True,106655,1367623092366341926,76483,PASS
+H0,synthetic_h0_s4,42,6,36,6,True,True,True,True,True,True,True,75715,18022460590430332310,75715,PASS
+H0,synthetic_h0_s5,42,6,36,6,True,True,True,True,True,True,True,76830,16878907570923074197,76830,PASS
+H0,synthetic_h0_s6,42,6,36,6,True,True,True,True,True,True,True,76228,16190836027665564590,76228,PASS
+A,pdc_250k_catbrand,42,6,36,6,True,True,True,True,True,True,True,182620,1322157393101466657,4710,PASS
+B,pdc_500k_brand,42,6,36,6,True,True,True,True,True,True,True,734389,13401684596112743341,10199,PASS
+C,pdc_250k_catprice,42,6,36,6,True,True,True,True,True,True,True,3386934,9356982100155204171,6214,PASS

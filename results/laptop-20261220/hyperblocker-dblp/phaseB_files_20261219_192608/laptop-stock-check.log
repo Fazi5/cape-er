@@ -1,0 +1,12 @@
+/home/faizan/hb-replica/HyperBlocker-audit/check-53f5u0g7
+tiny raw pairs 10 expected 2
+tiny PASS 2 exact candidate pairs
+dblp1 raw pairs 16384 expected 125
+dblp1 PASS 125 exact candidate pairs
+dblp4 raw pairs 16384 expected 125
+dblp4 PASS 125 exact candidate pairs
+Computing larger CPU reference 2610 2287
+bounded1 raw pairs 5969070 expected 2470
+bounded1 PASS 2470 exact candidate pairs
+bounded8 raw pairs 5969070 expected 2470
+bounded8 PASS 2470 exact candidate pairs
