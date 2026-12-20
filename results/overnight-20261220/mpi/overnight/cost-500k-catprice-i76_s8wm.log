@@ -1,0 +1,18 @@
+/usr/bin/python3 -u -B bench.py --suite scale --sizes 500k --keys catprice --repeats 5 --threads 12 --execute
+New run in /mnt/c/Work/PDC/cape-er-repo/CAPE-Cost/runs/scale-20261220-061823-lt4gnbzk
+pdc_500k_catprice_W1_s1_r1
+pdc_500k_catprice_W2_s1_r1
+pdc_500k_catprice_W3_s1_r1
+pdc_500k_catprice_W1_s1_r2
+pdc_500k_catprice_W2_s1_r2
+pdc_500k_catprice_W3_s1_r2
+pdc_500k_catprice_W1_s1_r3
+pdc_500k_catprice_W2_s1_r3
+pdc_500k_catprice_W3_s1_r3
+pdc_500k_catprice_W1_s1_r4
+pdc_500k_catprice_W2_s1_r4
+pdc_500k_catprice_W3_s1_r4
+pdc_500k_catprice_W1_s1_r5
+pdc_500k_catprice_W2_s1_r5
+pdc_500k_catprice_W3_s1_r5
+exit 0

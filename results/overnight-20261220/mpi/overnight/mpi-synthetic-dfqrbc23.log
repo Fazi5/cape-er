@@ -1,0 +1,43 @@
+/usr/bin/python3 -u -B bench.py synthetic --profiles 3 --repeats 3 --threads 12 --execute
+Building and staging synthetic
+records=123254 partitions=1000 candidate_pairs=72174951 h=1.00 -> /tmp/cape-mpi-13ks8gdk/train.tsv
+records=123254 partitions=1000 candidate_pairs=72174951 h=1.00 -> /tmp/cape-mpi-13ks8gdk/test.tsv
+Output /mnt/c/Work/PDC/cape-er-repo/CAPE-MPI/runs/synthetic-local-20261220-060857-xulhzin7
+calibrate0 1 threads [(0, 4)] weights [1]
+  verified 1 rank rows in 3.7 s
+calibrate0 2 threads [(0, 4)] weights [1]
+  verified 1 rank rows in 3.7 s
+calibrate0 3 threads [(0, 4)] weights [1]
+  verified 1 rank rows in 3.9 s
+calibrate1 1 threads [(1, 8)] weights [1]
+  verified 1 rank rows in 2.7 s
+calibrate1 2 threads [(1, 8)] weights [1]
+  verified 1 rank rows in 2.5 s
+calibrate1 3 threads [(1, 8)] weights [1]
+  verified 1 rank rows in 2.6 s
+profiled 1 threads [(0, 4), (1, 8)] weights [26224.7733700902, 44827.59336882703]
+  verified 8 rank rows in 6.7 s
+local 1 threads [(0, 12)] weights [1]
+  verified 4 rank rows in 6.5 s
+threads 1 threads [(0, 4), (1, 8)] weights [4, 8]
+  verified 8 rank rows in 6.4 s
+equal 1 threads [(0, 4), (1, 8)] weights [1, 1]
+  verified 8 rank rows in 7.8 s
+equal 2 threads [(0, 4), (1, 8)] weights [1, 1]
+  verified 8 rank rows in 7.8 s
+threads 2 threads [(0, 4), (1, 8)] weights [4, 8]
+  verified 8 rank rows in 6.6 s
+profiled 2 threads [(0, 4), (1, 8)] weights [26224.7733700902, 44827.59336882703]
+  verified 8 rank rows in 6.6 s
+local 2 threads [(0, 12)] weights [1]
+  verified 4 rank rows in 6.5 s
+profiled 3 threads [(0, 4), (1, 8)] weights [26224.7733700902, 44827.59336882703]
+  verified 8 rank rows in 6.6 s
+local 3 threads [(0, 12)] weights [1]
+  verified 4 rank rows in 6.5 s
+threads 3 threads [(0, 4), (1, 8)] weights [4, 8]
+  verified 8 rank rows in 6.4 s
+equal 3 threads [(0, 4), (1, 8)] weights [1, 1]
+  verified 8 rank rows in 7.9 s
+Validated all MPI blocks. /mnt/c/Work/PDC/cape-er-repo/CAPE-MPI/runs/synthetic-local-20261220-060857-xulhzin7
+exit 0

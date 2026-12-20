@@ -1,0 +1,23 @@
+2026-12-20T04:45:03+05:00 Queue /mnt/c/Work/PDC/cape-er-repo/CAPE-MPI/runs/overnight
+2026-12-20T04:45:03+05:00 [1/7] START mpi-pdc
+2026-12-20T04:45:14+05:00 OUTPUT /mnt/c/Work/PDC/cape-er-repo/CAPE-MPI/runs/pdc-local-20261220-044514-9u9z9zlh
+2026-12-20T06:08:50+05:00 PASS mpi-pdc
+2026-12-20T06:08:50+05:00 [2/7] START mpi-synthetic
+2026-12-20T06:08:57+05:00 OUTPUT /mnt/c/Work/PDC/cape-er-repo/CAPE-MPI/runs/synthetic-local-20261220-060857-xulhzin7
+2026-12-20T06:10:38+05:00 PASS mpi-synthetic
+2026-12-20T06:10:38+05:00 [3/7] START replay-H1-seed2
+2026-12-20T06:10:39+05:00 OUTPUT /mnt/c/Work/PDC/cape-er-repo/CAPE-Replay/runs/H1-20261220-061039-7q8__upd
+2026-12-20T06:13:25+05:00 PASS replay-H1-seed2
+2026-12-20T06:13:25+05:00 [4/7] START replay-H1-seed3
+2026-12-20T06:13:25+05:00 OUTPUT /mnt/c/Work/PDC/cape-er-repo/CAPE-Replay/runs/H1-20261220-061325-sgy945uk
+2026-12-20T06:15:58+05:00 PASS replay-H1-seed3
+2026-12-20T06:15:58+05:00 [5/7] START replay-H0-seed2
+2026-12-20T06:15:58+05:00 OUTPUT /mnt/c/Work/PDC/cape-er-repo/CAPE-Replay/runs/H0-20261220-061558-e0r020bh
+2026-12-20T06:17:10+05:00 PASS replay-H0-seed2
+2026-12-20T06:17:10+05:00 [6/7] START replay-H0-seed3
+2026-12-20T06:17:11+05:00 OUTPUT /mnt/c/Work/PDC/cape-er-repo/CAPE-Replay/runs/H0-20261220-061711-9fh9uus5
+2026-12-20T06:18:23+05:00 PASS replay-H0-seed3
+2026-12-20T06:18:23+05:00 [7/7] START cost-500k-catprice
+2026-12-20T06:18:23+05:00 OUTPUT /mnt/c/Work/PDC/cape-er-repo/CAPE-Cost/runs/scale-20261220-061823-lt4gnbzk
+2026-12-20T08:19:42+05:00 PASS cost-500k-catprice
+2026-12-20T08:19:42+05:00 COMPLETE all seven stages validated.

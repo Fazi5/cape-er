@@ -1,0 +1,167 @@
+/usr/bin/python3 -u -B run.py H1 --seed 3 --repeats 6 --threads 12 --execute
+W2 ['synthetic_h1_s4', 'synthetic_h1_s5', 'synthetic_h1_s6'] 12 threads 6 repeats
+Output /mnt/c/Work/PDC/cape-er-repo/CAPE-Replay/runs/H1-20261220-061325-sgy945uk
+Preparing synthetic_h1_s4
+records=123254 partitions=1000 candidate_pairs=72174951 h=1.00 -> /tmp/replay-2rfua7n7/synthetic_h1_s4.tsv
+Planning globalSparse
+Planning fixed
+Planning capeCost
+Planning costPoint
+Planning auditSelected
+Warmup 0/6 globalSparse
+Warmup 0/6 capeCost
+Warmup 0/6 fixed
+Warmup 0/6 costPoint
+Warmup 0/6 auditSelected
+Warmup 0/6 globalReplay
+Replay 1/6 costPoint
+Replay 1/6 auditSelected
+Replay 1/6 globalReplay
+Replay 1/6 capeCost
+Replay 1/6 fixed
+Replay 1/6 globalSparse
+Replay 2/6 auditSelected
+Replay 2/6 globalReplay
+Replay 2/6 capeCost
+Replay 2/6 fixed
+Replay 2/6 globalSparse
+Replay 2/6 costPoint
+Replay 3/6 globalReplay
+Replay 3/6 capeCost
+Replay 3/6 fixed
+Replay 3/6 globalSparse
+Replay 3/6 costPoint
+Replay 3/6 auditSelected
+Replay 4/6 capeCost
+Replay 4/6 fixed
+Replay 4/6 globalSparse
+Replay 4/6 costPoint
+Replay 4/6 auditSelected
+Replay 4/6 globalReplay
+Replay 5/6 fixed
+Replay 5/6 globalSparse
+Replay 5/6 costPoint
+Replay 5/6 auditSelected
+Replay 5/6 globalReplay
+Replay 5/6 capeCost
+Replay 6/6 globalSparse
+Replay 6/6 costPoint
+Replay 6/6 auditSelected
+Replay 6/6 globalReplay
+Replay 6/6 capeCost
+Replay 6/6 fixed
+globalReplay    execution saved +0.07%   one-use net +0.81 ms
+fixed           execution saved -0.11%   one-use net +11.66 ms
+capeCost        execution saved +14.95%   one-use net +174.05 ms
+costPoint       execution saved +14.96%   one-use net +176.28 ms
+auditSelected   execution saved +14.84%   one-use net -1631.94 ms
+Preparing synthetic_h1_s5
+records=123254 partitions=1000 candidate_pairs=72174951 h=1.00 -> /tmp/replay-2rfua7n7/synthetic_h1_s5.tsv
+Planning globalSparse
+Planning fixed
+Planning capeCost
+Planning costPoint
+Planning auditSelected
+Warmup 0/6 globalSparse
+Warmup 0/6 capeCost
+Warmup 0/6 fixed
+Warmup 0/6 costPoint
+Warmup 0/6 auditSelected
+Warmup 0/6 globalReplay
+Replay 1/6 costPoint
+Replay 1/6 auditSelected
+Replay 1/6 globalReplay
+Replay 1/6 capeCost
+Replay 1/6 fixed
+Replay 1/6 globalSparse
+Replay 2/6 auditSelected
+Replay 2/6 globalReplay
+Replay 2/6 capeCost
+Replay 2/6 fixed
+Replay 2/6 globalSparse
+Replay 2/6 costPoint
+Replay 3/6 globalReplay
+Replay 3/6 capeCost
+Replay 3/6 fixed
+Replay 3/6 globalSparse
+Replay 3/6 costPoint
+Replay 3/6 auditSelected
+Replay 4/6 capeCost
+Replay 4/6 fixed
+Replay 4/6 globalSparse
+Replay 4/6 costPoint
+Replay 4/6 auditSelected
+Replay 4/6 globalReplay
+Replay 5/6 fixed
+Replay 5/6 globalSparse
+Replay 5/6 costPoint
+Replay 5/6 auditSelected
+Replay 5/6 globalReplay
+Replay 5/6 capeCost
+Replay 6/6 globalSparse
+Replay 6/6 costPoint
+Replay 6/6 auditSelected
+Replay 6/6 globalReplay
+Replay 6/6 capeCost
+Replay 6/6 fixed
+globalReplay    execution saved +0.08%   one-use net +0.84 ms
+fixed           execution saved +0.05%   one-use net +12.75 ms
+capeCost        execution saved +15.48%   one-use net +158.63 ms
+costPoint       execution saved +15.49%   one-use net +158.99 ms
+auditSelected   execution saved +16.19%   one-use net -1660.41 ms
+Preparing synthetic_h1_s6
+records=123254 partitions=1000 candidate_pairs=72174951 h=1.00 -> /tmp/replay-2rfua7n7/synthetic_h1_s6.tsv
+Planning globalSparse
+Planning fixed
+Planning capeCost
+Planning costPoint
+Planning auditSelected
+Warmup 0/6 globalSparse
+Warmup 0/6 capeCost
+Warmup 0/6 fixed
+Warmup 0/6 costPoint
+Warmup 0/6 auditSelected
+Warmup 0/6 globalReplay
+Replay 1/6 costPoint
+Replay 1/6 auditSelected
+Replay 1/6 globalReplay
+Replay 1/6 capeCost
+Replay 1/6 fixed
+Replay 1/6 globalSparse
+Replay 2/6 auditSelected
+Replay 2/6 globalReplay
+Replay 2/6 capeCost
+Replay 2/6 fixed
+Replay 2/6 globalSparse
+Replay 2/6 costPoint
+Replay 3/6 globalReplay
+Replay 3/6 capeCost
+Replay 3/6 fixed
+Replay 3/6 globalSparse
+Replay 3/6 costPoint
+Replay 3/6 auditSelected
+Replay 4/6 capeCost
+Replay 4/6 fixed
+Replay 4/6 globalSparse
+Replay 4/6 costPoint
+Replay 4/6 auditSelected
+Replay 4/6 globalReplay
+Replay 5/6 fixed
+Replay 5/6 globalSparse
+Replay 5/6 costPoint
+Replay 5/6 auditSelected
+Replay 5/6 globalReplay
+Replay 5/6 capeCost
+Replay 6/6 globalSparse
+Replay 6/6 costPoint
+Replay 6/6 auditSelected
+Replay 6/6 globalReplay
+Replay 6/6 capeCost
+Replay 6/6 fixed
+globalReplay    execution saved +0.15%   one-use net +1.85 ms
+fixed           execution saved +0.15%   one-use net +14.54 ms
+capeCost        execution saved +17.10%   one-use net +208.02 ms
+costPoint       execution saved +16.87%   one-use net +205.35 ms
+auditSelected   execution saved +17.50%   one-use net -1591.23 ms
+Validated /mnt/c/Work/PDC/cape-er-repo/CAPE-Replay/runs/H1-20261220-061325-sgy945uk
+exit 0

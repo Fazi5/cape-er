@@ -1,0 +1,86 @@
+{
+  "options": {
+    "suite": "synthetic",
+    "threads": 12,
+    "repeats": 3,
+    "profiles": 3,
+    "peer": null,
+    "peer_dir": null,
+    "peer_data": null,
+    "peer_threads": 20,
+    "local_ip": null,
+    "subnet": null,
+    "worker": false,
+    "execute": true
+  },
+  "nodes": [
+    {
+      "folder": "/tmp/cape-mpi-13ks8gdk",
+      "host": "DESKTOP-PJKJHSJ",
+      "cores": 12,
+      "sources": {
+        "src/cape_mpi.cpp": "51492034501b37fb5a88734986067cf213ae84c7b2a98039290bdce2f1c22955",
+        "CAPE-Cost/src/cape.cpp": "e27e57b6e8f6bbb703533aa7e058dfde2bedd253ccb200b361b1b8b51076b8f9",
+        "CAPE-Cost/src/cost.hpp": "e1d612cef0d014e7be851b98b58f3dca7d558a1ca4c02d44fc6617695553e2e7",
+        "CAPE-Cost/src/discovery.hpp": "1765e84d7bbb25028b5f6b092c2c57edbc38a66480e71bb8910ad025b1a9b0e6",
+        "CAPE-Cost/gen/gen_synth.py": "cca4252ba36b930f59076a27874f68eb5d7ef8d68b5e31dd567b111b5200e5c6",
+        "CAPE-MPI/driver.cpp": "972d3d18bab500d3c45b4654db696e2719e57b3f9b1b0ccf0c6f999be3b7f214",
+        "CAPE-MPI/build.py": "08525770b255b253f707a69462eef39ef517b202af06b836ab519abbd7008454",
+        "CAPE-MPI/bench.py": "2baae9e49b3f7d739a8559f4dd8e606a9474b31b864ad2380d58866ad7d52078",
+        "CAPE-MPI/slices.hpp": "28d5221da4d0a9ec5591cc1d26676f988096b42733f82ec69fe408c5bbb01bf9"
+      },
+      "inputs": {
+        "train": {
+          "name": "synthetic_h1_s4",
+          "sha256": "e50c5c4650f05f52db8c96b298fefd0cd82a34d6854215a9886292cc7fe39923"
+        },
+        "test": {
+          "name": "synthetic_h1_s6",
+          "sha256": "9288f3e7b2f52d792f636e9e51e6a38deed43f0fb815c8f1e9dea3d8cc43684d"
+        }
+      },
+      "binary": "df36719cae868cca3804ee27c026cd48798fed2b8fa4331b2b5ac8e88f14e771",
+      "mpi": "mpicxx: Open MPI 5.0.10 (Language: C++)",
+      "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen 5 5600X 6-Core Processor\nCPU family:                              25\nModel:                                   33\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                2\nBogoMIPS:                                7386.18\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nVirtualization:                          AMD-V\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                3 MiB (6 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Mitigation; Clear CPU buffers\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+    },
+    {
+      "folder": "/tmp/cape-mpi-13ks8gdk",
+      "host": "DESKTOP-PJKJHSJ",
+      "cores": 12,
+      "sources": {
+        "src/cape_mpi.cpp": "51492034501b37fb5a88734986067cf213ae84c7b2a98039290bdce2f1c22955",
+        "CAPE-Cost/src/cape.cpp": "e27e57b6e8f6bbb703533aa7e058dfde2bedd253ccb200b361b1b8b51076b8f9",
+        "CAPE-Cost/src/cost.hpp": "e1d612cef0d014e7be851b98b58f3dca7d558a1ca4c02d44fc6617695553e2e7",
+        "CAPE-Cost/src/discovery.hpp": "1765e84d7bbb25028b5f6b092c2c57edbc38a66480e71bb8910ad025b1a9b0e6",
+        "CAPE-Cost/gen/gen_synth.py": "cca4252ba36b930f59076a27874f68eb5d7ef8d68b5e31dd567b111b5200e5c6",
+        "CAPE-MPI/driver.cpp": "972d3d18bab500d3c45b4654db696e2719e57b3f9b1b0ccf0c6f999be3b7f214",
+        "CAPE-MPI/build.py": "08525770b255b253f707a69462eef39ef517b202af06b836ab519abbd7008454",
+        "CAPE-MPI/bench.py": "2baae9e49b3f7d739a8559f4dd8e606a9474b31b864ad2380d58866ad7d52078",
+        "CAPE-MPI/slices.hpp": "28d5221da4d0a9ec5591cc1d26676f988096b42733f82ec69fe408c5bbb01bf9"
+      },
+      "inputs": {
+        "train": {
+          "name": "synthetic_h1_s4",
+          "sha256": "e50c5c4650f05f52db8c96b298fefd0cd82a34d6854215a9886292cc7fe39923"
+        },
+        "test": {
+          "name": "synthetic_h1_s6",
+          "sha256": "9288f3e7b2f52d792f636e9e51e6a38deed43f0fb815c8f1e9dea3d8cc43684d"
+        }
+      },
+      "binary": "df36719cae868cca3804ee27c026cd48798fed2b8fa4331b2b5ac8e88f14e771",
+      "mpi": "mpicxx: Open MPI 5.0.10 (Language: C++)",
+      "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen 5 5600X 6-Core Processor\nCPU family:                              25\nModel:                                   33\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                2\nBogoMIPS:                                7386.18\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nVirtualization:                          AMD-V\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                3 MiB (6 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Mitigation; Clear CPU buffers\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+    }
+  ],
+  "flags": [
+    "mpicxx",
+    "-std=c++17",
+    "-march=native",
+    "-O3",
+    "-fopenmp"
+  ],
+  "workload": "W2",
+  "rules": "3,4,5;0,1,4;2,5,6",
+  "planner_seed": 1
+}

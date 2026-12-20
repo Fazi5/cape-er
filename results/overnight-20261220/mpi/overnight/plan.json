@@ -1,0 +1,122 @@
+{
+  "sources": {
+    "src/cape_mpi.cpp": "51492034501b37fb5a88734986067cf213ae84c7b2a98039290bdce2f1c22955",
+    "CAPE-Cost/src/cape.cpp": "e27e57b6e8f6bbb703533aa7e058dfde2bedd253ccb200b361b1b8b51076b8f9",
+    "CAPE-Cost/src/cost.hpp": "e1d612cef0d014e7be851b98b58f3dca7d558a1ca4c02d44fc6617695553e2e7",
+    "CAPE-Cost/src/discovery.hpp": "1765e84d7bbb25028b5f6b092c2c57edbc38a66480e71bb8910ad025b1a9b0e6",
+    "CAPE-Cost/gen/gen_synth.py": "cca4252ba36b930f59076a27874f68eb5d7ef8d68b5e31dd567b111b5200e5c6",
+    "CAPE-MPI/driver.cpp": "972d3d18bab500d3c45b4654db696e2719e57b3f9b1b0ccf0c6f999be3b7f214",
+    "CAPE-MPI/build.py": "08525770b255b253f707a69462eef39ef517b202af06b836ab519abbd7008454",
+    "CAPE-MPI/bench.py": "2baae9e49b3f7d739a8559f4dd8e606a9474b31b864ad2380d58866ad7d52078",
+    "CAPE-MPI/slices.hpp": "28d5221da4d0a9ec5591cc1d26676f988096b42733f82ec69fe408c5bbb01bf9"
+  },
+  "extras": {
+    "/mnt/c/Work/PDC/cape-er-repo/CAPE-MPI/overnight.py": "f731ce6f6a8769fee52725ae776f8fad216048192a8ecb8f00b853ce2efeee89",
+    "/mnt/c/Work/PDC/cape-er-repo/CAPE-Replay/run.py": "36a36016f5fe3a14eac06c0a3db0c7b12cd0d74856a42c74caf0db7e0e891673",
+    "/mnt/c/Work/PDC/cape-er-repo/CAPE-Replay/replay.cpp": "e5ddebcac1fca0c0f07736988d26b495fe65df4affb6e163c86b909791a6e025",
+    "/mnt/c/Work/PDC/cape-er-repo/CAPE-Cost/report.py": "9fbc8004660a8d48b92f26fa0ddfdfc6db9837990559a1ecd45e5d4ed0c2b92a"
+  },
+  "commands": [
+    [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "bench.py",
+      "pdc",
+      "--profiles",
+      "3",
+      "--repeats",
+      "3",
+      "--threads",
+      "12",
+      "--execute"
+    ],
+    [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "bench.py",
+      "synthetic",
+      "--profiles",
+      "3",
+      "--repeats",
+      "3",
+      "--threads",
+      "12",
+      "--execute"
+    ],
+    [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "run.py",
+      "H1",
+      "--seed",
+      "2",
+      "--repeats",
+      "6",
+      "--threads",
+      "12",
+      "--execute"
+    ],
+    [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "run.py",
+      "H1",
+      "--seed",
+      "3",
+      "--repeats",
+      "6",
+      "--threads",
+      "12",
+      "--execute"
+    ],
+    [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "run.py",
+      "H0",
+      "--seed",
+      "2",
+      "--repeats",
+      "6",
+      "--threads",
+      "12",
+      "--execute"
+    ],
+    [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "run.py",
+      "H0",
+      "--seed",
+      "3",
+      "--repeats",
+      "6",
+      "--threads",
+      "12",
+      "--execute"
+    ],
+    [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "bench.py",
+      "--suite",
+      "scale",
+      "--sizes",
+      "500k",
+      "--keys",
+      "catprice",
+      "--repeats",
+      "5",
+      "--threads",
+      "12",
+      "--execute"
+    ]
+  ]
+}
